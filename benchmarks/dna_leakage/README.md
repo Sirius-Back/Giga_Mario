@@ -76,3 +76,7 @@ Report ZSV and G = validation − ZSV per task and head. For losses use ZSV − 
 ## Matched MLP
 
 `python "$B/matched.py" --out runs/matched` runs seeds 301–310 on CPU, paired as in train_probe.py. The first epoch with train macro-F1 ≥0.995 on every active head is the matched endpoint. Retain epochs 30 and 60 for equal-budget comparisons. Do not select by evaluation scores. Include only complete pairs at each endpoint and report failures. Scores are computed on all roles each epoch for diagnosis. Reload selected weights before accepting predictions. This comparison matches fitted accuracy, not the optimization trajectory or pretraining.
+
+## Rare sites
+
+`python "$B/rare.py" --root "$REALISTIC" --windows runs/windows --out runs/rare` reloads the 20 MLPs and fits matched versions with positive weight equal to the negative/positive ratio in train. Check every hard prediction against the saved checkpoint. Requires scikit-learn. The decision threshold remains 0.5. AP is average precision with prevalence as reference. Validation rows carry the primary gap, test rows the secondary gap.

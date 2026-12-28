@@ -126,7 +126,7 @@ def split_pair(groups, seed):
     return {"random":baseline, "component":grouped}, seed+j
 
 
-def run_models(records, split, dest):
+def run_models(records, split, dest, *, weighted=False):
     import torch
     from torch import nn
     from replay_site import nearest
@@ -141,12 +141,17 @@ def run_models(records, split, dest):
     if any(len(torch.unique(y[t])) != 2 for t in idx.values()):
         raise ValueError("Missing class")
     tr = idx["train"]
-    nn_scores = {}
-    for role, q in idx.items():
-        matches = nearest(x, tr, q) if role != "train" else tr
-        nn_scores[role] = macro_f1(y[q].numpy(), y[matches].numpy(), 2)
-        np.save(dest/f"neighbor_{role}.npy", matches.numpy())
-    yield "1nn", metrics(**nn_scores)
+    weight = None
+    if weighted:
+        counts = torch.bincount(y[tr].flatten())
+        weight = torch.tensor([1., counts[0]/counts[1]])
+    else:
+        nn_scores = {}
+        for role, q in idx.items():
+            matches = nearest(x, tr, q) if role != "train" else tr
+            nn_scores[role] = macro_f1(y[q].numpy(), y[matches].numpy(), 2)
+            np.save(dest/f"neighbor_{role}.npy", matches.numpy())
+        yield "1nn", metrics(**nn_scores)
     torch.manual_seed(42)
     model = nn.Sequential(nn.Linear(1024, 512), nn.ReLU(), nn.Linear(512, 512),
                           nn.Unflatten(1, (256, 2)))
@@ -157,7 +162,7 @@ def run_models(records, split, dest):
         model.train()
         for b in tr[rng.permutation(len(tr))].split(64):
             opt.zero_grad(set_to_none=True)
-            loss = nn.functional.cross_entropy(model(x[b]).flatten(0, 1), y[b].flatten())
+            loss = nn.functional.cross_entropy(model(x[b]).flatten(0, 1), y[b].flatten(), weight=weight)
             if not torch.isfinite(loss):
                 raise ValueError("Non-finite training loss")
             loss.backward()

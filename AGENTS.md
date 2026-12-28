@@ -99,3 +99,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Always report ZSV score and validation minus ZSV together, plus test gap and separate val/test training-relative counts. Reverse the sign for losses. Check ZSV against all other partitions, including RC, ancestry and all available interval and similarity information. Reject contaminated ZSV for ranking.
 - For archived genomic windows, join overlapping intervals, linked loci and exact 41-mers on either strand across all damage levels before freezing ZSV. This retrospective screen cannot certify remote homology absence.
 - Use train-only fit gates per active head and report all unmatched seeds. Retain fixed-budget endpoints and the unexposed arm. Never substitute a later ZSV maximum.
+- Report rare-site prevalence, positive-class recall/F1, average precision and macro-F1 by role. Flag zero recall even if the ZSV gap is small. Compute class weights only on training rows.
