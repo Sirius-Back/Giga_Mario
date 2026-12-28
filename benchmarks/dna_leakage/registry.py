@@ -28,6 +28,7 @@ RUNS = {
     "windows": Experiment("augmented_windows", SITE, ("1nn","mlp"), ("random","component")),
     "rescore": Experiment("augmented_windows", SITE, ("archive_rule","local_cnn"), ("component",)),
     "coding": Experiment("orthology_proteins", ("family_code","distal_gc3"), ("aa_nn","aa_ridge","gc3_ols","gc3_ridge"), ("random","hashfrag","translation","combined","union5","union45","oracle","chromosome_out")),
+    "rna_graph": Experiment("unseen_orthologues", ("tissue_rna","family_code"), ("aa_nn","aa_ridge","rna_ridge","species_mean"), ("mgi","k4","vgae")),
     "expression": Experiment("unseen_orthologues", ("tissue_rna","family_code"), ("aa_nn","aa_ridge","rna_ridge","species_mean"), ("random","hashfrag","translation","combined","oracle","chromosome_out")),
     "local_sites": Experiment("augmented_windows", SITE, ("local_cnn","archive_rule"), ("random","component")),
     "rare": Experiment("augmented_windows", SITE, ("mlp",), ("random","component")),
