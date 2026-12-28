@@ -161,3 +161,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Do not call assembly units chromosomes until chromosome arms have been reconciled. Record the role of ZSV separately.
 - Treat real locus isolation as a proxy and reserve independent target families before fitting any source or adaptation step.
 - Strip both 15-base adapters before searching both strands. A 32-base match alone is insufficient.
+- Record uncovered bigWig bases. Never treat smoothed fold-enrichment tracks as original count data.

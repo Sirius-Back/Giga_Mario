@@ -236,3 +236,5 @@ Run `python clade_chrom.py --source EXPANDED --results CLADE --out OUT`. Histori
 The [v0.5 transfer study](TRANSFER.md) fixes the simulation interventions and assay outcomes. Do not select by evaluation scores.
 
 Run `k562_map.py --mpra K562_averaged.tsv --genome hg38.2bit --out MAP` with Biopython and ahocorasick-rs. Take 48,000 forward rows without looking at outcomes. Only unique full inserts on chr1–22/X/Y are retained.
+
+Run `k562_assays.py --root RUN --out OUT` after mapping. Put map under RUN/map, upstream human_legnet under RUN/input/legnet, released ENCODE experiment JSON and accession.bigWig files under RUN/input. Use pyBigWig 0.3.30. Exclude old human intervals, source genes and chr22 before taking up to 16,000 records. Use the central 100 positions in insert orientation. Uncovered positions are zero with counts logged. CTCF uses the second lab for rescoring. ATAC uses replicates 2 and 3. MPRA uses the average of orientations once.
