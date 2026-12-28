@@ -34,9 +34,9 @@ class GlobalCNN(nn.Module):
         return torch.stack((self.head[0](h),self.head[1](aux)),1).reshape(len(x),2,2,WIDTH)
 
 
-def run_arm(data,initial,seed,arm,folder,*,encoder=None,freeze=False):
+def run_arm(data,initial,seed,arm,folder,*,encoder=None,freeze=False,factory=None):
     torch.manual_seed(initial)
-    model = GlobalCNN(arm=="separate")
+    model = GlobalCNN(arm=="separate") if factory is None else factory()
     if encoder is not None:
         model.encode.load_state_dict(encoder)
     if freeze:
@@ -78,7 +78,7 @@ def run_arm(data,initial,seed,arm,folder,*,encoder=None,freeze=False):
         for tag in tags:
             path = folder/(tag+".pt")
             torch.save(model.state_dict(),path)
-            check = GlobalCNN(arm=="separate")
+            check = GlobalCNN(arm=="separate") if factory is None else factory()
             check.load_state_dict(torch.load(path,weights_only=True))
             check.eval()
             with torch.no_grad():

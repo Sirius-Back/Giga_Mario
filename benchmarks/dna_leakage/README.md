@@ -224,3 +224,5 @@ Run `python pretrain_control.py --baseline GLOBAL_HEADS --out OUT` on seeds 1457
 The syntax test compiles all benchmark modules even when optional runtime tests are skipped.
 
 The pretraining exclusion check normalizes base codes to uint8 and limits corpus generation to ten times the requested count. Abort on insufficient capacity.
+
+Run `python spatial.py --out OUT`. Five global_heads panels, two exposure conditions, three objectives, two architectures. A two-level 1D U-Net with 16/32/64 channels and a residual CNN with dilations 1 through 16 use the same optimizer and checkpoints. Neither is a pretrained or profile-count model.

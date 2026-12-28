@@ -16,6 +16,7 @@ class Experiment(NamedTuple):
 SITE = ("seq2site",)
 ALL = ("seq2seq", "seq2site", "seq2expression", "seq2function")
 RUNS = {
+    "spatial": Experiment("random", SITE, ("unet1d","dilated_cnn"), ("absent","present")),
     "pretrain_control": Experiment("random", SITE, ("global_cnn",), ("absent","present")),
     "calibrate": Experiment("random", ALL[:3], ("lookup","gc_ols","1nn","kernel"), ("absent","present")),
     "tandem": Experiment("synthetic_families", ("family_code",), ("k4_nn",), ("hashfrag","masked_hashfrag")),
@@ -44,6 +45,8 @@ RUNS = {
     "replay_site": Experiment("archived_pairs", SITE, ("1nn","mlp"), ("saved","fixed_test")),
 }
 MODELS = {
+    "unet1d": "Two-level U-Net with concatenated skip connections",
+    "dilated_cnn": "Five residual layers with exponentially spaced dilations",
     "k4_nn": "Forward 4-mer cosine nearest neighbour",
     "lookup": "Shared substitution counts at fixed coordinates",
     "gc_ols": "Intercept and GC count",
@@ -66,7 +69,7 @@ MODELS = {
     "kernel": "Kernel ridge on direct positional matches",
 }
 PLANNED = {
-    "models": ["dilated_cnn","unet1d","bpnet","legnet","caduceus","nucleotide_transformer"],
+    "models": ["bpnet","legnet","caduceus","nucleotide_transformer"],
     "sources": ["short_genomes","experimental_profiles"],
     "splits": ["paralog_graph"],
 }
