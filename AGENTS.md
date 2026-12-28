@@ -213,3 +213,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Reuse one Poisson multiplicity per component across species, roles, arms and tissues. Do not equate repeated fits with independent evidence. Save null skill failures in the output.
 - For the new cohort report all BLAST HSPs and the predeclared coverage screens. Keep exact sequence, identity and annotation checks separate.
 - Require skill within 0.05 on withheld source promoters for both comparisons of joint and separate heads. Expose unmatched rows alongside the interactions. Only compare architectures within the same feature representation.
+- If any external promoter has a BLAST HSP, remove all members of that component in the secondary screen. Keep the primary analysis fixed.
