@@ -29,9 +29,12 @@ def primary(sp,loc):
     if len(fields)!=6:
         return False
     label,assembly,chrom,a,b,strand=fields
+    valid=(chrom in {"Z","W"} or (chrom.isdigit() and 1<=int(chrom)<=40))
+    if sp=="gasterosteus_aculeatus":
+        valid=chrom in "I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX XXI Y".split()
     return (label in {"primary_assembly","chromosome"} and
             assembly==COHORT[sp][0].split(".",1)[1] and
-            (chrom in {"Z","W"} or (chrom.isdigit() and 1<=int(chrom)<=40)) and
+            valid and
             1<=int(a)<=int(b) and strand in {"1","-1"})
 
 

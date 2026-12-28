@@ -169,3 +169,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Use k562_verify.py after all three runs. Check alternate assays separately and require one prediction per insert and final epoch.
 - Screen previous Compara, RNA, fly/worm and K562 data before sampling new pairs. Retain the graph-specific crossing audit and capacity per relation.
 - Never attribute the entire cross-domain validation gap to leakage. Replay matched memory ablations and the same-domain external counterfactual.
+- Validate species-specific chromosome labels against assembly headers before family sampling.
