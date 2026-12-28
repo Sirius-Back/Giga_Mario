@@ -298,3 +298,5 @@ See [cross-genome protocol](TISSUES.md). Run tissue_features.py --source RUN/pan
 Run tissue_fit.py --root RUN --arm ARM --out RUN/ARM after grouping. The fixed output array has eight columns. Single-task runs only update one four-output block. Shared runs optimize all eight outputs. Normalize covariates and outcomes on source training data only, upweight the first five low-dimensional features by 5, clip at 20. Match at the first training epoch when every standardized output MSE is at most 0.01. Evaluate clipped probabilities by Brier loss.
 
 After 7/25, apply tissue_groups.py to hf_w7_t45 and hf_w7_t60 as secondary comparisons. Require the exact same FASTA in the exact same order. Group using the original processed hashFrag hits. The primary matched-source failure is specific to this replacement design.
+
+Run tissue_adapt.py --root RUN --out RUN/adaptation. Use both unfiltered and annotation-filtered shared checkpoints, 10 AdamW updates on 16 or 64 fixed target families. Never select by target metrics. The labels for all four tissues of both assays are available for each support promoter.
