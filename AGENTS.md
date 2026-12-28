@@ -134,3 +134,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Average assignment repeats within the original panel. Canonicalize component IDs before random tie breaking and never modify frozen external families.
 - Run original pipeline integration tests in a fresh git archive via io_fixture.py. Keep all synthetic target values and repeated loci out of biological evaluation, benchmark inputs and real data paths.
 - For tiny splits verify file identity on one filesystem and across devices. Keep a copy fallback when links are forbidden.
+- Read EXPRESSION.md before any external RNA evaluation. Keep external families, assays, species effects and assignment seeds distinct.

@@ -182,3 +182,5 @@ This uses git archive HEAD, requires Python 3.12+ and hard links, and refuses an
 The test contract fixes 37,791 rows, 30,611/3,779/3,401 training/test/validation records and a specific E. coli locus. Preserve authentic K-12 gene coordinates and IDs for the first block. Explicitly prefix additional blocks with IOrepeat. Unique synthetic fractional values exercise the join for every key. Real pipeline stages generate all matrices, windows, IDs and split files. IO_ONLY.json records input hashes and counts. This checks software I/O. It cannot reproduce historical measured MPRA, biological diversity or original row identities. Do not use any output for model evaluation.
 
 The tiny-split integration test expects the destination to reference the source. When running on separate filesystems the shared split helper attempts symlinks after hard links. On hosts blocking both, the copy fallback preserves bytes. Use one filesystem for the file-identity test on those hosts.
+
+The independent orthologue evaluation and its pre-fit capacity amendment are specified in [EXPRESSION.md](EXPRESSION.md). This is separate from the 0.3 confirmation criteria.
