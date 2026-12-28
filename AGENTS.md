@@ -189,3 +189,4 @@ More `splits/*.md` files will be added; keep this structure.
 - For the tissue comparison exclude prior connected families from ZSV. Reserve identical evaluation queries across interventions. Do not mix tissue or direction counts into the panel count.
 - Keep target val/test/ZSV fixed and screen replacement families before using them. Count non-comparable arms explicitly.
 - Use the 0.6 capacity amendment (60 external pairs in each of five panels) instead of shrinking the entire experiment to 300 pairs.
+- Follow TISSUES.md before scoring. Tissue labels must come only from the corresponding ENCODE peak sets.
