@@ -92,3 +92,7 @@ Run `python "$B/coordinates.py" --root "$REALISTIC" --out runs/corrected` on Lin
 ## Independent stress follow-up
 
 `OPENBLAS_NUM_THREADS=1 python "$B/challenge.py" --out runs/challenge` repeats the 40% substitution case with seeds 501–505, hashFrag words 5,7 and thresholds 15,20,25, a fixed 50% aligned identity threshold, and row-random allocation. A second arm circularly shifts one family member by ten positions, retaining a family-specific output code. Use 1-NN and kernel ridge with exp(−15 × mismatch fraction), penalty 0.01 and fixed zero decision boundary on ±1 targets. All predictors use direct, gapless inputs and can miss the shifted relationship. The ancestry audit is independent. Count failed quotas explicitly.
+
+## Cross-validation controls
+
+`OPENBLAS_NUM_THREADS=1 python "$B/leave_out.py" --out runs/loo` evaluates row LOO (255 training rows), matched row LOO (254 after removing one additional unrelated row), and family deletion (254). Each validation row and corresponding independent test and ZSV query use the same fitted predictor. Macro-F1 pools the 256 out-of-fold predictions per role. Ten seeds 601–610. Exact kernel deletion uses exp(−5 × mismatch fraction) and penalties 0.01 and 10. The mixed control is intentionally oracle-assisted on 80% of positions. The 50% copied ZSV control is deliberately invalid and must never enter a ranking. LOO is an evaluation policy, not a regularizer.
