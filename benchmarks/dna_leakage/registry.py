@@ -26,6 +26,7 @@ RUNS = {
     "challenge": Experiment("shifted", SITE, ("1nn","kernel"), ("random","hashfrag","aligned")),
     "windows": Experiment("augmented_windows", SITE, ("1nn","mlp"), ("random","component")),
     "rescore": Experiment("augmented_windows", SITE, ("archive_rule","local_cnn"), ("component",)),
+    "coding": Experiment("orthology_proteins", ("family_code","distal_gc3"), ("aa_nn","aa_ridge","gc3_ols","gc3_ridge"), ("random","hashfrag","translation","combined","oracle")),
     "local_sites": Experiment("augmented_windows", SITE, ("local_cnn","archive_rule"), ("random","component")),
     "rare": Experiment("augmented_windows", SITE, ("mlp",), ("random","component")),
     "upstream": Experiment("archived_pairs", SITE, ("1nn",), ("hashfrag_two_stage",)),
@@ -39,11 +40,15 @@ MODELS = {
     "local_cnn": "Three width-seven convolutions",
     "cyclic_1nn": "Maximum direct matches over circular shifts",
     "archive_rule": "Audit original chr22 labels from the archived definition",
+    "aa_nn": "Tripeptide cosine nearest neighbor",
+    "aa_ridge": "Tripeptide kernel ridge",
+    "gc3_ols": "Distal GC3 on visible GC3",
+    "gc3_ridge": "GC3 regression with a tripeptide ridge residual",
     "kernel": "Kernel ridge on direct positional matches",
 }
 PLANNED = {
     "models": ["dilated_cnn","unet1d","bpnet","legnet","caduceus","nucleotide_transformer"],
-    "sources": ["orthology_proteins","short_genomes","experimental_profiles","measured_expression"],
+    "sources": ["short_genomes","experimental_profiles","measured_expression"],
     "splits": ["chromosome_out","ortholog_paralog_graph","vae_gcn"],
 }
 
