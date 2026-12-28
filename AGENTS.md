@@ -157,3 +157,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Use 1 byte per nucleotide for byte-based substring screening and test both 8- and 64-bit inputs.
 - For spatial networks retain unmatched training outcomes and report the active-head threshold per exposure.
 - Check accepted species counts before model fitting. Match CDS and peptide coordinates and preserve the original locus string.
+- Record infeasibility and heuristic failure separately. Keep the original result beside any exact rerun.

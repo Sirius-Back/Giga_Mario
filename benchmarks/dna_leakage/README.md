@@ -228,3 +228,5 @@ The pretraining exclusion check normalizes base codes to uint8 and limits corpus
 Run `python spatial.py --out OUT`. Five global_heads panels, two exposure conditions, three objectives, two architectures. A two-level 1D U-Net with 16/32/64 channels and a residual CNN with dilations 1 through 16 use the same optimizer and checkpoints. Neither is a pretrained or profile-count model.
 
 For the expanded cohort require BDGP6.46 primary_assembly arms and WBcel235 chromosomes with identical CDS and peptide coordinates. Store source_locus alongside the normalized chromosome key. Use the corrected cohort only.
+
+For small block sets, exact_roles.exact(groups,seed) finds an intact assignment minimizing squared count errors within 80/10/10 tolerances. It returns None only if exact feasibility fails. Randomize witness ties without external scores.
