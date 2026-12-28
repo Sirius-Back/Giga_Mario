@@ -8,7 +8,7 @@ from stress import hashfrag
 from zsv import save
 
 DIRECTIONS=("human","mouse")
-ARMS=("naive","family","hf_w7_t25","hf_w5_t20")
+ARMS=("naive","family","hf_w7_t25","hf_w5_t20","hf_w7_t45","hf_w7_t60")
 
 
 def assign(rows,g,source,n):
@@ -44,10 +44,31 @@ def run(source,out,panel,arm):
     if arm in ("naive","family"):
         g={i:i if arm=="naive" else rows[i]["mgi"] for i in order}
     else:
-        word,t=(7,25) if arm=="hf_w7_t25" else (5,20)
-        (name,groups),=hashfrag(out/"blast",[rows[i]["dna"] for i in order],word,(t,))
-        if name!=arm:
-            raise ValueError("Grouping")
+        if arm in ("hf_w7_t45","hf_w7_t60"):
+            from types import SimpleNamespace
+            from hashFrag.modules import identify_homologous_groups_module
+            original=out.parent/"hf_w7_t25"
+            old,_=verified(original)
+            if old["cohort"]!=meta["scores_sha256"]:
+                raise ValueError("Cohort mismatch")
+            blast=original/"blast"
+            if (blast/"panel.fa").read_text()!="".join(f">s{j}\n{rows[i]['dna']}\n" for j,i in enumerate(order)):
+                raise ValueError("Query order")
+            path=out/"groups.tsv"
+            identify_homologous_groups_module.run(SimpleNamespace(hits_path=str(blast/"hits.tsv"),
+                threshold=int(arm[-2:]),output_path=str(path)))
+            groups={}
+            for line in path.read_text().splitlines():
+                token,group=line.split("\t")
+                if not token.endswith("_Reversed"):
+                    groups[int(token[1:])]=group
+            if set(groups)!=set(range(len(order))):
+                raise ValueError("Grouping IDs")
+        else:
+            word,t=(7,25) if arm=="hf_w7_t25" else (5,20)
+            (name,groups),=hashfrag(out/"blast",[rows[i]["dna"] for i in order],word,(t,))
+            if name!=arm:
+                raise ValueError("Grouping")
         g={i:groups[j] for j,i in enumerate(order)}
     stats=[]
     ids={}

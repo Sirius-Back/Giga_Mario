@@ -296,3 +296,5 @@ Capacity amendment before modelling. There were 327 eligible unseen components a
 See [cross-genome protocol](TISSUES.md). Run tissue_features.py --source RUN/panels --meme realistic_panel/raw/jaspar_vertebrates_meme.txt --out RUN/features with the archived JASPAR digest. ENCODE tests concern binary peak detection. These scores are not comparable to the 0.5 scalar enrichment losses.
 
 Run tissue_fit.py --root RUN --arm ARM --out RUN/ARM after grouping. The fixed output array has eight columns. Single-task runs only update one four-output block. Shared runs optimize all eight outputs. Normalize covariates and outcomes on source training data only, upweight the first five low-dimensional features by 5, clip at 20. Match at the first training epoch when every standardized output MSE is at most 0.01. Evaluate clipped probabilities by Brier loss.
+
+After 7/25, apply tissue_groups.py to hf_w7_t45 and hf_w7_t60 as secondary comparisons. Require the exact same FASTA in the exact same order. Group using the original processed hashFrag hits. The primary matched-source failure is specific to this replacement design.
