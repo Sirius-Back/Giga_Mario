@@ -165,3 +165,4 @@ More `splits/*.md` files will be added; keep this structure.
 - For fixed queries replace exposed source records at equal size. Report signed weak effect recovery separately from aggregate error.
 - For K562 check both the broad locus proxy and strict overlap plus 41-mers. Separate the external screen from development grouping.
 - Check upstream ENCODE experiment audits before fitting. Treat missing profile support separately from low signal.
+- Use train-only continuous target scaling and profile baselines. Evaluate each epoch and read back every fixed final checkpoint. Never mix pooled fold signals with raw counts.
