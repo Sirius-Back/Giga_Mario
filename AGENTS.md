@@ -204,3 +204,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Treat pooled tissue fits as follow-up analyses of the same families. Hide all target support and both source controls from grouping. Never count the five initializations as independent datasets.
 - Report all three ordinary validation losses and their own signed and absolute gaps on pooled tissues. Separate random source selection optimism from the matched chromosome and target references.
 - Treat the twenty pooled source permutations as dependent sensitivity checks. Lock the network initialization and target cohorts, and disclose the capacity of each pool.
+- For the new tissue audit exclude every 0.6 role and prior homologous family. Keep historical development and unseen target components distinct. Apply NEW_FAMILIES.md before reading scores.
