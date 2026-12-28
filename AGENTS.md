@@ -107,3 +107,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Register every active benchmark in registry.py and put regression tests under benchmarks/dna_leakage/tests. Report planned or incompatible combinations explicitly. Run the critical CLI examples and the main suite separately before integration.
 - Use cyclic identity only on synthetic circular controls. Reuse fixed folds and report infeasible allocations.
 - For multi-task comparisons freeze the stress folds, validate saved neighbors and compare signed gaps only within the same metric. The binary proxy has no biological interpretation.
+- Change one random stream at a time in the archived replay and inspect the composition agreement histogram for all rows.

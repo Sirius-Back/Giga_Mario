@@ -20,7 +20,7 @@ def nearest(x, train, query):
     return torch.cat([train[(x[idx] @ ref).argmax(1)] for idx in query.split(256)])
 
 
-def run(x, y, indices, dest):
+def run(x, y, indices, dest, stream):
     train = indices["train"]
     results = {"nearest": {}, "epochs": []}
     for r, idx in indices.items():
@@ -32,7 +32,7 @@ def run(x, y, indices, dest):
     model = nn.Sequential(nn.Linear(400, 1024), nn.ReLU(), nn.Linear(1024, 1024),
                           nn.ReLU(), nn.Linear(1024, 200), nn.Unflatten(1, (100, 2)))
     opt = torch.optim.Adam(model.parameters(), lr=.001)
-    rng = np.random.default_rng(42)
+    rng = np.random.default_rng(stream)
     for epoch in range(1, 21):
         model.train()
         total = 0.
@@ -64,6 +64,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--paired", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--streams", choices=("legacy","labels","separate"), default="legacy")
     args = parser.parse_args()
     torch.set_num_threads(2)
     torch.use_deterministic_algorithms(True)
@@ -83,18 +84,30 @@ def main():
             raise ValueError(f"Unmatched size: {role}")
     args.out.mkdir(parents=True, exist_ok=False)
     here = Path(__file__).parent
+    # Archive DNA, fold IDs and initialization stay fixed for all comparisons.
+    labels_rng, batch_rng = np.random.SeedSequence([1392,42]).spawn(2)
+    if args.streams == "legacy":
+        labels_rng = 42
+    if args.streams != "separate":
+        batch_rng = 42
     meta = dict(commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=here, text=True).strip(),
                 python=platform.python_version(), numpy=np.__version__, torch=torch.__version__,
-                counts=counts, seed=42, epochs=20, mask="legacy RNG, first-seen pair order",
+                counts=counts, seed=42, epochs=20, mask="first-seen pair order", streams=args.streams,
+                rng=dict(root=[1392,42], mask_child=0, batch_child=1, legacy_seed=42),
                 sha256={str(q): hashlib.sha256(q.read_bytes()).hexdigest()
                         for q in (p, f, s, Path(__file__), here/"audit.py", here/"controls.py")})
     (args.out / "manifest.json").write_text(json.dumps(meta, indent=2) + "\n")
     x = torch.tensor([["ACGT".index(b) for b in r["sequence"]] for r in records.values()])
     x = nn.functional.one_hot(x, 4).flatten(1).float()
-    # Deliberately replay the old seed coupling here. New panels use spawned streams.
-    masks = np.random.default_rng(42).integers(0, 2, size=(len(pairs), 100))
+    gt = x.reshape(len(x),100,4).argmax(-1) >= 2
+    masks = np.random.default_rng(labels_rng).integers(0, 2, size=(len(pairs), 100))
     by_id = {i: j for j, pair in enumerate(pairs) for i in pair}
     y = torch.from_numpy(masks[[by_id[i] for i in records]]).long()
+    equal = (gt == y).sum(1)
+    report = dict(rows=len(y), mean_agreement=float(equal.double().mean()/100),
+                  perfect=int((equal==100).sum()), histogram=torch.bincount(equal,minlength=101).tolist(),
+                  first=int(equal[0]))
+    (args.out/"composition.json").write_text(json.dumps(report,indent=2)+"\n")
     for arm, a in arms.items():
         dest = args.out / arm
         dest.mkdir()
@@ -102,7 +115,7 @@ def main():
             "".join(f"{i}|{a[i]}|{groups[i]}\n" for i in records))
         indices = {r: torch.tensor([j for j, i in enumerate(records) if a[i] == r])
                    for r in ROLES}
-        run(x, y, indices, dest)
+        run(x, y, indices, dest, batch_rng)
 
 
 if __name__ == "__main__":
