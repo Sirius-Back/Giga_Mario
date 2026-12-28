@@ -60,3 +60,7 @@ Plan for at least 10 independent panels and 3 paired initialization seeds per re
 Require a positive lower bound for the paired reduction in optimism against hierarchical hashFrag separately for test and validation, and external utility above a preregistered noninferiority margin. Require acceptable coverage and balance. Report trade-offs. At a floor test equivalence with a prespecified margin and report any utility gain separately.
 
 Use per-position macro-F1 and exact sequence accuracy for RC, positive-class AUPRC and macro-F1 for masks, profile likelihood and count correlation for profiles, Spearman and error for activity. Resample independent panels then families, recomputing nonlinear scores on all retained records. Keep paired arms together and average optimization seeds within panels. Use paired 95% intervals, Holm correction for confirmatory contrasts and explicit equivalence intervals for evidence of negligible effect. Set biological tolerances before opening confirmation results.
+
+## Read back a completed pilot
+
+Run `python "$B/verify_pilot.py" runs/replay "$PAIRED" runs/neural` in the training environment with the default seed sets and the historical models_hashfrag_ratios/summary.json available. This independently recomputes binary macro-F1, reloads every tensor checkpoint, checks all stored class predictions and held query identities, compares archived nearest-neighbor scores and spot-checks first-tie selection by exhaustive Hamming search. Do not run with assertions disabled.
