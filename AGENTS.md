@@ -220,3 +220,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Rebuild groups when increasing input width. A coordinate screen only provides an upper bound on the number of clean queries. Include both flanks and the maximum shift on both sides.
 - Run matched_protocol.matched before a paired comparison and audit_coordinates on the entire input plus possible shifts. Separate native and matched protocols. Unknown pretraining overlap limits claims to supervised roles.
 - Report a mixed test by candidate similarity and observed kin. A within-query association across reused source orders is descriptive and cannot identify the effect of replacing one row.
+- Treat swap tests on previously viewed queries as exploratory. Preserve the same 549 background examples and initialization per pair. Compare the focal error change against unaffected queries and external error. Never remove failed fits.
