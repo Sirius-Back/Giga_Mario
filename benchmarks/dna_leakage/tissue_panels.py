@@ -97,21 +97,21 @@ def run(root,out):
     for i in ids:
         reps.setdefault(uf.find(i),i)
     new=[i for k,i in reps.items() if k not in history]
-    n=min(1000,len(new)//50*50,len(reps)//250*50)
+    n=850
     print("pairs, components, new, panel",len(accepted),len(reps),len(new),n,flush=True)
-    if n<500:
+    if len(new)<300 or len(reps)<5*n:
         raise ValueError("Insufficient independent panels")
-    z=new[:n]
+    z=new[:300]
     used=set(z)
     pool=[i for i in reps.values() if i not in used]
     rng.shuffle(pool)
     result=[]
     for j in range(5):
-        d=4*n//5
-        zz=z[j*(n//5):(j+1)*(n//5)]
+        d=n-60
+        zz=z[j*60:(j+1)*60]
         other=pool[j*d:(j+1)*d]
         for k,i in enumerate(zz+other):
-            role=("zsv" if k<n//5 else "val" if k<3*n//10 else "test" if k<4*n//10
+            role=("zsv" if k<60 else "val" if k<145 else "test" if k<230
                   else "support" if k<5*n//10 else "reserve" if k<7*n//10 else "source")
             for r in sorted(accepted[i],key=lambda r:r["species"]):
                 result.append(dict(panel=j,role=role,block=uf.find(i),past=int(uf.find(i) in history),**r))
