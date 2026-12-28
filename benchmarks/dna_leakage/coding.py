@@ -46,7 +46,7 @@ def protein_graph(aa,dest):
     return {i:uf.find(i) for i in range(len(aa))}
 
 
-def methods(seq,aa,oracle,dest,chromosomes):
+def methods(seq,aa,oracle,dest,chromosomes,extra=False):
     yield "random",dict(enumerate(range(len(seq)))),0.
     controls={}
     for word,thresholds in ((7,(25,45)),(5,(15,20))):
@@ -58,6 +58,9 @@ def methods(seq,aa,oracle,dest,chromosomes):
     protein=protein_graph(aa,dest)
     yield "translation",protein,time.perf_counter()-start
     yield "combined",union(protein,controls["hf_w7_t25"]),time.perf_counter()-start
+    if extra:
+        yield "union5",union(protein,controls["hf_w5_t20"]),time.perf_counter()-start
+        yield "union45",union(protein,controls["hf_w7_t45"]),time.perf_counter()-start
     yield "oracle",oracle,0.
     yield "chromosome",chromosomes,0.
 
@@ -95,7 +98,8 @@ def predict(g,visible,truth,distal,tr):
 def panel(rows,kind,idx,dest):
     from Bio.Seq import Seq
     dest.mkdir()
-    seed=7310+idx+(100 if kind=="paralog" else 0)
+    extra=any(r["species"]=="danio_rerio" for r in rows)
+    seed=(9310 if extra else 7310)+idx+(100 if kind=="paralog" else 0)
     rng,mask=map(np.random.default_rng,np.random.SeedSequence(seed).spawn(2))
     rows=[rows[i] for i in rng.permutation(len(rows))]
     dna={i:r["dna"] for i,r in enumerate(rows)}
@@ -116,7 +120,7 @@ def panel(rows,kind,idx,dest):
                         gc3=distal,visible=visible)
     for method,groups,elapsed in methods([dna[i] for i in dev],[aa[i] for i in dev],
                                        {j:family[i] for j,i in enumerate(dev)},dest,
-                                       {j:locus(rows[i])[0] for j,i in enumerate(dev)}):
+                                       {j:locus(rows[i])[0] for j,i in enumerate(dev)},extra):
         roles,info=allocate_checked(groups,seed)
         base=dict(kind=kind,panel=idx,seed=seed,method=method,**info,elapsed=elapsed)
         if not roles:
@@ -125,6 +129,7 @@ def panel(rows,kind,idx,dest):
         roles={dev[i]:r for i,r in roles.items()}|dict.fromkeys(held,"zsv")
         check=integrity(dna,family,roles)
         indices={r:np.array([i for i in dna if roles[i]==r]) for r in ("train","val","test","zsv")}
+        base["null_mse"]=float(np.mean((distal[indices["zsv"]]-distal[indices["train"]].mean())**2))
         predictions={"roles":[roles[i] for i in dna],"group":[str(groups.get(j)) for j in range(len(dev))],
                      "dev":dev}
         for name,task,pred in predict(g,visible,truth,distal,indices["train"]):

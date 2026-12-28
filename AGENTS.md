@@ -127,3 +127,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Read PROTOCOL.md before ranking splitters. Freeze a new confirmation cohort and record the commit before opening any scores. Prior panels remain exploratory.
 - Use organism and assembly with chromosome keys. Validate closed genomic spans. Development chromosome holdout and external family holdout are distinct claims.
 - Keep full-protein identity as an auditor-only covariate. Compare pre-allocation recovery within identical family sets and report links across annotated components.
+- For the zebrafish extension exclude every development component via the full three-species graph, plus all previous prefixes, overlaps and shared 41-mers. Study the stronger union as an exploratory extension only.
