@@ -356,3 +356,5 @@ Use matched_protocol.py --root R08 --out R08/matched after both frozen encoder s
 Use external_strata.py --root R08 --out R08/strata. For naive source sampling, bin maximum recorded hashFrag candidate scores and family exposure separately. Compare the same query across training orders. Positive contrasts indicate lower error with a relative. The extra adjusted contrast subtracts each order's ZSV error before differencing. Its crossed family and order weighting conditions on the original ZSV cohort.
 
 Run external_swap.py --root R08 --out R08/swap --workers 6. Include every test promoter with a relative in the permitted source pool. Replace one GC-matched family-eligible control with that relative while keeping 549 examples, initial weights and source evaluation set identical. Resample a fresh background per query using seed 1578 plus its index. Both the single and shared networks reselect their own epochs.
+
+Read [EVIDENCE.md](EVIDENCE.md) and run python registry.py --references for the task-to-model map. Only --list enumerates runnable experiments. The references track published protocols without claiming local execution.

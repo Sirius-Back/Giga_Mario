@@ -221,3 +221,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Run matched_protocol.matched before a paired comparison and audit_coordinates on the entire input plus possible shifts. Separate native and matched protocols. Unknown pretraining overlap limits claims to supervised roles.
 - Report a mixed test by candidate similarity and observed kin. A within-query association across reused source orders is descriptive and cannot identify the effect of replacing one row.
 - Treat swap tests on previously viewed queries as exploratory. Preserve the same 549 background examples and initialization per pair. Compare the focal error change against unaffected queries and external error. Never remove failed fits.
+- Keep the reference panel separate from the model registry. An unexecuted architecture is a benchmark target. Use fold-specific availability checks and separate native performance from matched comparisons.

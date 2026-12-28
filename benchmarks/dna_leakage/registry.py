@@ -89,12 +89,31 @@ PLANNED = {
 }
 
 
+# Evidence targets are not executable registrations.
+REFERENCE_PANEL = {
+    "seq2site": ("spliceai", "pangolin", "segmentnt", "ntv3"),
+    "seq2seq": ("segmentnt", "ntv3", "unet1d", "bpnet"),
+    "seq2expression": ("borzoi", "alphagenome1", "alphagenome2_fold1", "cis_elastic_net"),
+    "seq2function": ("crested", "ntv3", "alphagenome2_fold1"),
+    "mpra": ("legnet", "ag1_mpra"),
+    "chip": ("bpnet", "alphagenome2_fold1", "ntv3"),
+    "atac": ("chrombpnet", "crested", "alphagenome2_fold1", "ntv3"),
+}
+PLANNED["models"].extend(sorted({name for names in REFERENCE_PANEL.values()
+                                 for name in names} - set(MODELS) - set(PLANNED["models"])))
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--references", action="store_true")
     parser.add_argument("--list", action="store_true")
     parser.add_argument("name", choices=RUNS, nargs="?")
     parser.add_argument("options", nargs=argparse.REMAINDER)
     args = parser.parse_args()
+    if args.references:
+        for task,names in REFERENCE_PANEL.items():
+            for n in names:
+                print(task,n,"implemented in some runs" if n in MODELS else "reference only",sep="\t")
+        return
     if args.list:
         for name, run in RUNS.items():
             print(name,run.source,*(",".join(col) for col in run[1:]),sep="\t")
