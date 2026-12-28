@@ -184,3 +184,5 @@ The test contract fixes 37,791 rows, 30,611/3,779/3,401 training/test/validation
 The tiny-split integration test expects the destination to reference the source. When running on separate filesystems the shared split helper attempts symlinks after hard links. On hosts blocking both, the copy fallback preserves bytes. Use one filesystem for the file-identity test on those hosts.
 
 The independent orthologue evaluation and its pre-fit capacity amendment are specified in [EXPRESSION.md](EXPRESSION.md). This is separate from the 0.3 confirmation criteria.
+
+Run rna_panel.py --history PREVIOUS_ROOT --inputs INPUTS --out rna with pyBigWig 0.3.30 and Biopython. Obtain the two RNA tissue archives from https://v25.proteinatlas.org/download/tsv/, the M21 TPM track, categories and facets from https://hgdownload.soe.ucsc.edu/gbdb/mm10/mouseDevTimecourse/ and HOM_MouseHumanSequence.rpt from https://www.informatics.jax.org/downloads/reports/. File hashes in the script refer to the archived versions. The panel includes per-gene measurements and stays outside Git.

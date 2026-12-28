@@ -135,3 +135,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Run original pipeline integration tests in a fresh git archive via io_fixture.py. Keep all synthetic target values and repeated loci out of biological evaluation, benchmark inputs and real data paths.
 - For tiny splits verify file identity on one filesystem and across devices. Keep a copy fallback when links are forbidden.
 - Read EXPRESSION.md before any external RNA evaluation. Keep external families, assays, species effects and assignment seeds distinct.
+- Never use a missing assay as zero. Check facet order, identifier uniqueness, prior components, spans and both crop orientations before any fit.
