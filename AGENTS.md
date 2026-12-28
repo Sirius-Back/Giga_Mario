@@ -230,3 +230,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Keep inspected cohorts separate from the prospective PH replication. Enforce the predefined track, donor, exposure, composition and power requirements in REPLICATION.md. Record infeasible designs and amendments explicitly.
 - Keep the ENCODE tissue and primary-cell screens separate. Count distinct biological replicates inside each released file and report audit exclusions before processing peak labels. Do not combine donors ad hoc.
 - Bound the number of eligible new test pairs before running the replication. Count unused gene families before merging into blocks. Do not recover nominal power by resampling donors or transcripts of a used gene.
+- In the external liver sensitivity keep the age-filtered samples separate from published all-donor consensus. Group repeated mouse IDs and require reciprocal assembly checks. Never treat these new experiments as unseen gene families.
