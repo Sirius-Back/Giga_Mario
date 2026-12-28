@@ -85,3 +85,12 @@ More `splits/*.md` files will be added; keep this structure.
 ## Conditional rules
 
 - **Model training** — read and follow [`.cursor/rules/model-train.mdc`](.cursor/rules/model-train.mdc) when asked to train or fine-tune a model (e.g. Caduceus).
+
+## DNA leakage benchmark
+
+- Read [the protocol](benchmarks/dna_leakage/README.md) before changing a split, task or model. Extend this section, the protocol and regression tests in the same commit when adding an evaluation pathway.
+- Check every input ID exactly once, actual sizes, classes, sample origin, fixed holdout and train exposure in validation and test separately. For random controls, declare permitted family overlap. For chromosome-out, isolate chromosomes before windowing, verify coordinates, crossing intervals, reverse complements, aliases and linked labels. A one-chromosome panel cannot support this test.
+- Distinguish upstream hashFrag from this repository's legacy per-ID validation carve and from a replay of saved groups. Save groups and assignments. Keep a failed/infeasible split in the denominator. Never silently switch to random.
+- Freeze targets, independent RNG streams, evaluation IDs, budgets and selection criteria. Require an attainable control and task-specific training check before interpreting a small effect. Flag underfit, ceiling, shift and inconclusive results separately. Never tune on test or external metrics.
+- For architecture comparisons pair the initial weights within architecture, example order, exposure arms and queries. Report each output head separately and record which labels the model saw. Separate pretraining overlap from supervised leakage.
+- Record commands, commit, environment, manifests, per-epoch traces, predictions and final weights in a fresh run directory. Keep protected materials, large artifacts and credentials outside Git. Register reproducibility or split defects on the project board as soon as found.
