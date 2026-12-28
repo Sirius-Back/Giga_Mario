@@ -225,3 +225,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Build the model matrix from digested results. Distinguish score rows from independent units, infeasible allocations and proposed models.
 - Match all case, control, family and background identities across representations. Extend embeddings only for missing sources and check common sequences numerically before training.
 - Keep simple composition baselines at the same head width. Fit any residualization on training records only. Multiple downstream seeds do not replace independent random encoder draws.
+- In a random-encoder sensitivity analysis pin the seed and verify distinct feature matrices and model digests. Cross each encoder draw with identical supervised seeds and roles. Summarize the spread across encoders separately from head initialization.

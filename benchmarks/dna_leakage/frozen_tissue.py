@@ -93,10 +93,10 @@ def nt_model(path,random):
     return f
 
 
-def run(root,encoder,out,random,batch,threads):
+def run(root,encoder,out,random,batch,threads,seed=1559):
     import torch
     torch.set_num_threads(threads)
-    torch.manual_seed(1559)
+    torch.manual_seed(seed)
     rows,groups=load(root)
     idx=visible(groups)
     path=root/"input"/encoder
@@ -122,7 +122,7 @@ def run(root,encoder,out,random,batch,threads):
     np.savez(out/"features.npz",index=idx,x=x)
     sha=hashlib.sha256((out/"features.npz").read_bytes()).hexdigest()
     save(out,[dict(rows=len(idx),width=x.shape[1],sha=sha)],external=EXTERNAL,cohort=COHORT,
-         model=json.loads((path/"model.json").read_text()),random=random,seed=1559,
+         model=json.loads((path/"model.json").read_text()),random=random,seed=seed,
          seconds=time.monotonic()-t,torch=torch.__version__,threads=threads,batch=batch)
 
 
@@ -131,6 +131,7 @@ if __name__=="__main__":
     for name in ("root","out"):
         p.add_argument("--"+name,type=Path,required=True)
     p.add_argument("--encoder",choices=("nt","cad"),required=True)
+    p.add_argument("--seed",type=int,default=1559)
     p.add_argument("--random",action="store_true")
     p.add_argument("--threads",type=int,default=2)
     p.add_argument("--batch",type=int,default=32)

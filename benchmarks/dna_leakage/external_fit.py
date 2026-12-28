@@ -17,7 +17,7 @@ ROLES=("train","source_val","val","test","zsv")
 MODELS=("tissue_mlp","nt_pre","nt_random","cad","cad_random")
 
 
-def dataset(root,model):
+def dataset(root,model,*,snapshot=None):
     rows,groups=load(root)
     y=np.array([[int(r[a+"_"+t]) for a in ASSAYS for t in TISSUES] for r in rows],dtype=float)
     if model=="tissue_mlp":
@@ -27,6 +27,8 @@ def dataset(root,model):
         x=np.vstack([u[2] for u in panels]+[sequence_features([r["dna"] for r in rows[8500:]],mats)])
     else:
         p=root/("cad_pre" if model=="cad" else model)
+        if snapshot is not None:
+            p=snapshot
         meta,info=verified(p)
         if meta["external"]!=EXTERNAL or meta["cohort"]!=COHORT or meta["random"]!=model.endswith("_random"):
             raise ValueError("Frozen cohort")

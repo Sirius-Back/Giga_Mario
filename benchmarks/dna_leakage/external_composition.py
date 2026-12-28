@@ -5,6 +5,7 @@ import numpy as np
 from external_fit import dataset,design,fit,COHORT,EXTERNAL
 from frozen_tissue import source_order
 from zsv import save
+from intervention import verified
 
 
 def residual(x,c,tr):
@@ -20,7 +21,16 @@ def pad(x):
     return np.pad(x,((0,0),(0,256-x.shape[1])))
 
 
-def run(root,out):
+def check_draw(meta,reference,weights,prior):
+    if (meta["model"]!=reference["model"] or not meta["random"] or
+        meta["seed"] in prior or not np.isfinite(weights).all()):
+        raise ValueError("Invalid or repeated PH draw")
+    for previous in prior.values():
+        if np.array_equal(weights,previous):
+            raise ValueError("Repeated PH features")
+
+
+def run(root,out,extra=()):
     import torch
     torch.use_deterministic_algorithms(True)
     torch.set_num_threads(2)
@@ -34,6 +44,18 @@ def run(root,out):
         assert r==rows and z.shape==(len(rows),256)
         np.testing.assert_array_equal(y,t)
         enc[m]=z
+    reference,_=verified(root/"cad_random")
+    idx=np.isfinite(enc["cad_random"]).all(1)
+    draws={reference["seed"]:enc["cad_random"][idx]}
+    digests={reference["seed"]:reference["scores_sha256"]}
+    for path in extra:
+        meta,_=verified(path)
+        _,_,z,t=dataset(root,"cad_random",snapshot=path)
+        np.testing.assert_array_equal(y,t)
+        check_draw(meta,reference,z[idx],draws)
+        draws[meta["seed"]]=z[idx]
+        digests[meta["seed"]]=meta["scores_sha256"]
+        enc["cad_random_"+str(meta["seed"])]=z
     out.mkdir()
     records=[]
     for sp,groups in g.items():
@@ -49,11 +71,13 @@ def run(root,out):
                         records.append(dict(source=sp,method=arm,model=model,network=seed,**rec))
             print(sp,arm,len(records),flush=True)
     save(out,records,external=EXTERNAL,cohort=COHORT,allocation=155400,
-         note="Five supervised seeds on one encoder snapshot each. Linear residuals fit on source train only.")
+         random_ph=digests,
+         note="Five supervised seeds per encoder. Linear residuals fit on source train only.")
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for name in ("root","out"):
         p.add_argument("--"+name,type=Path,required=True)
+    p.add_argument("--extra",nargs="*",type=Path,default=[])
     run(**vars(p.parse_args()))
