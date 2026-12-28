@@ -25,6 +25,13 @@ def make_panel(seed):
     rng = np.random.default_rng(edits)
     mutant = (parents + (rng.random(parents.shape) < .1) *
               rng.integers(1, 4, parents.shape)) % 4
+    # Condition on at least one substitution, excluding the exact-copy control.
+    empty = np.flatnonzero((mutant == parents).all(axis=1))
+    while len(empty):
+        shape = (len(empty), WIDTH)
+        mutant[empty] = (parents[empty] + (rng.random(shape) < .1) *
+                         rng.integers(1, 4, shape)) % 4
+        empty = empty[(mutant[empty] == parents[empty]).all(axis=1)]
     shuffle = np.random.default_rng(batch)
     orders = np.stack([shuffle.permutation(2*N) for _ in range(EPOCHS)])
     return parents, mutant, mask, orders, int(init.generate_state(1)[0])
@@ -120,6 +127,12 @@ def main():
     args = parser.parse_args()
     torch.set_num_threads(2)
     torch.use_deterministic_algorithms(True)
+    if len(set(args.seeds)) != len(args.seeds):
+        raise ValueError("Duplicate seed")
+    for seed in args.seeds:
+        panel = make_panel(seed)
+        for exposure in (False, True):
+            partition(panel, exposure)
     args.out.mkdir(parents=True, exist_ok=False)
     here = Path(__file__).parent
     meta = dict(python=platform.python_version(), numpy=np.__version__, torch=torch.__version__,

@@ -27,3 +27,11 @@ class TestProbe(unittest.TestCase):
         x = torch.nn.functional.one_hot(torch.tensor([[0, 1], [1, 1], [3, 1], [0, 1]]), 4).flatten(1).float()
         matches = nearest(x, torch.tensor([1, 0]), torch.tensor([2, 3]))
         self.assertEqual(matches.tolist(), [1, 0])
+
+    def test_all_panels_before_fitting(self):
+        from train_probe import make_panel, partition
+        for seed in range(201, 206):
+            panel = make_panel(seed)
+            self.assertTrue((panel[0] != panel[1]).any(axis=1).all())
+            for exposure in (False, True):
+                partition(panel, exposure)
