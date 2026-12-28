@@ -72,3 +72,7 @@ Report ZSV and G = validation − ZSV per task and head. For losses use ZSV − 
 ## Archived genomic windows
 
 `python "$B/windows.py" --root "$REALISTIC" --out runs/windows` reconstructs each original from the supplied reference and requires an exact match. Group equal loci, overlapping 256-base intervals and shared 41-mers on either strand across all five versions. Pick the best size error over 64 deterministic block orders, with a one-percentage-point limit. Keep all rows for historical comparability. Random shuffles only non-ZSV labels at identical sizes. Refit the historical one-hidden-layer MLP for six fixed epochs and score exact Hamming 1-NN (resubstitution on train). Characterize class support and training fit before interpretation. Five damage levels share families. Sequence links use archived descendants for conservative quarantine and do not establish absence of more remote homology.
+
+## Matched MLP
+
+`python "$B/matched.py" --out runs/matched` runs seeds 301–310 on CPU, paired as in train_probe.py. The first epoch with train macro-F1 ≥0.995 on every active head is the matched endpoint. Retain epochs 30 and 60 for equal-budget comparisons. Do not select by evaluation scores. Include only complete pairs at each endpoint and report failures. Scores are computed on all roles each epoch for diagnosis. Reload selected weights before accepting predictions. This comparison matches fitted accuracy, not the optimization trajectory or pretraining.
