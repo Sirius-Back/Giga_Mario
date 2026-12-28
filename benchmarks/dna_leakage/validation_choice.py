@@ -12,11 +12,11 @@ def weight(x,y):
     return float(np.clip(x@y/norm,0.,1.)) if norm else 0.
 
 
-def run(source,out):
+def run(source,out,seeds=range(14830,14850)):
     base,records=verified(source)
     rows=[]
     out.mkdir()
-    for seed in range(14830,14850):
+    for seed in seeds:
         with np.load(source/str(seed)/"world.npz") as f:
             a={k:f[k] for k in f.files if k!="predictions"}
         x=a["x"]
