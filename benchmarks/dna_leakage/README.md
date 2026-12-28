@@ -254,3 +254,5 @@ Fetch Ensembl release 113 with `from nine_species import COHORT,fetch,Path; fetc
 After new_domain, run `python domain_audit.py --source RUN/new_domain --out RUN/domain_parts`. Verify every saved query prediction against the manifest scores. Decompose the signed gap into changes due to retrieval on validation and external records, the change in domain on identical external families under the plain predictor, and source sampling. The target-domain test isolates transfer to related records. This diagnostic is exploratory.
 
 Use Roman I through XXI and Y on GAculeatus_UGA_version5. Exclude unplaced JACDQR scaffolds.
+
+Run clade.py on RUN/nine as source, with output RUN/nine_coding. Then run nine_contrasts.py --source RUN/nine_coding --out RUN/nine_effects. Pair 20 technical repeats by seed before giving each independent panel equal weight. Primary candidate combines protein edges with 7/25. Compare against both hashFrag 7/25 and 5/20. Other comparisons are descriptive. Positive reductions denote lower exposure, lower error or smaller gaps as labelled. Family code is a negative transfer control.

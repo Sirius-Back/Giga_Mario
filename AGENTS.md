@@ -170,3 +170,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Screen previous Compara, RNA, fly/worm and K562 data before sampling new pairs. Retain the graph-specific crossing audit and capacity per relation.
 - Never attribute the entire cross-domain validation gap to leakage. Replay matched memory ablations and the same-domain external counterfactual.
 - Validate species-specific chromosome labels against assembly headers before family sampling.
+- Average matched assignment seeds within panels and report coverage even if some quota attempts failed.
