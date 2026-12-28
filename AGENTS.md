@@ -117,3 +117,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Freeze ZSV using source information alone. Fail on any new post-augmentation link to development. Never select a different holdout in response to a score.
 - Do not use the historical chr22 ZSV to rank methods. Deduplicate development inputs on both strands, restore membership before assigning groups, and retain every failed setting.
 - Use one exclusion list across all versions, preserve all original ZSV IDs, and check remaining components before training. An incomplete run is excluded in full.
+- Keep inherited and rescanned masks as different outcomes. Original masks and logged edit replays must agree before fitting.

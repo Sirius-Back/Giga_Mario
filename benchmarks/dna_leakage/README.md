@@ -137,3 +137,5 @@ Run windows.py with --source-first on corrected inputs. Only source windows and 
 Run audit_mmseqs.py --root corrected --old realistic_panel --windows source_first --out audit_mmseqs. Keep all historical roles as diagnostics. For each of five corrected levels, remove the source-first ZSV, collapse exact/RC sequences, run identity/coverage (0.8,0), (0.8,0.8), (0.9,0.8), expand groups and require the 81/10/9 train/test/val quotas. No ranking by holdout score.
 
 Run windows.py --source-first --quarantine with fresh output. Only if the audit finds a new cross-boundary link, remove all development rows in affected components across all levels. Preserve every frozen external ID. Reallocate intact development components at matched record quotas and record the exclusions in *_excluded.txt.
+
+Use rescore.py --old realistic_panel --root corrected --windows frozen --out rescore. Audit every inherited label by nominal level and presence of short or long indels using replayed archived states. Gain and loss count positive positions relative to inheritance. Fit the fixed local CNN at 0.10 with fresh labels and unmodified internal and external assignments.
