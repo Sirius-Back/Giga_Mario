@@ -122,3 +122,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Never feed Compara family labels into sequence-only splitters. Freeze families across replicate panels, verify exact translations and quarantine identical prefixes, strand matches and shared 41-mers across families.
 - Keep sequence-only methods blind to Compara. Compare all eligible arms on the same external families. Report failures and directional gaps by task and relation separately.
 - Store legacy scripts, source data and report downloads privately. Capture historical inputs once, verify digests and every aggregate against archived JSON from a clean checkout.
+- For the coding control remove only validation relatives, match same-species controls outside all evaluation families, and average repeats within each panel.
