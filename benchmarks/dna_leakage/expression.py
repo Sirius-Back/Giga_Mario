@@ -24,6 +24,9 @@ def gram(dna, aa):
         x = np.array([[s.count(a) for a in vocab] for s in strings],float)
         x /= np.linalg.norm(x,axis=1,keepdims=True)
         return x @ x.T
+    if aa is None:
+        from tss import promoter_gram
+        return promoter_gram(dna)
     g = kernel(aa)
     return g,(g+cosine(aa,"ACDEFGHIKLMNPQRSTVWY")+cosine(dna,"ACGT"))/3
 
@@ -67,11 +70,11 @@ def arrays(rows,crop,j):
     rng = np.random.default_rng(144600+j)
     rec = [rows[i] for i in rng.permutation(len(rows))]
     dna = [r[crop] for r in rec]
-    aa = [str(Seq(s).translate()) for s in dna]
+    aa = None if crop=="promoter" else [str(Seq(s).translate()) for s in dna]
     family = np.array([r["family"] for r in rec])
     sp = np.array([int(r["species"]=="mus_musculus") for r in rec])
     dev = [i for i,r in enumerate(rec) if int(r["external"])==0]
-    if (set(Counter(family).values())!={2} or len(dev)*5!=4*len(rec)
+    if (set(Counter(family).values())!={2} or (crop!="promoter" and len(dev)*5!=4*len(rec))
         or len(set(zip(family,sp)))!=len(rec) or any(len(s)!=300 for s in dna)):
         raise ValueError("Invalid pair contract")
     c = {k:rng.integers(0,2,64) for k in sorted(set(family))}
@@ -108,14 +111,14 @@ def run(source,inputs,out,factory=base_groups):
     meta,rows = verified(source)
     out.mkdir(parents=True,exist_ok=False)
     results = []
-    for crop in ("dna","offset"):
+    for crop in (("promoter",) if "promoter" in rows[0] else ("dna","offset")):
         for j in range(5):
             rec,dna,aa,sp,family,dev,code,y,z = arrays(rows,crop,j)
             grams = gram(dna,aa)
             dest = out/f"{crop}_{j}"
             dest.mkdir()
             np.savez_compressed(dest/"truth.npz",gene=[r["gene"] for r in rec],dev=dev,code=code,y=y,z=z)
-            for name,start,groups,elapsed in factory([dna[i] for i in dev],[aa[i] for i in dev],
+            for name,start,groups,elapsed in factory([dna[i] for i in dev],None if aa is None else [aa[i] for i in dev],
                                                     [rec[i] for i in dev],dest,inputs):
                 stored = []
                 for seed in SEEDS:
@@ -137,7 +140,7 @@ def run(source,inputs,out,factory=base_groups):
                 np.savez_compressed(dest/f"{name}_{start}.npz",group=[str(groups[i]) for i in range(len(dev))],
                                     **{k:np.stack([r[k] for r in stored]) for k in (stored[0] if stored else {})})
             print(crop,j,len(results),flush=True)
-    save(out,results,source=meta["scores_sha256"],seeds=list(SEEDS),protocol="49c2dc3")
+    save(out,results,source=meta["scores_sha256"],seeds=list(SEEDS),protocol="posthoc_tss" if "promoter" in rows[0] else "49c2dc3")
 
 
 def main(factory=base_groups):

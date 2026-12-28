@@ -34,7 +34,7 @@ def audit(source,runs,out):
                 if seed in blocks[key]:
                     raise ValueError("Repeated assignment")
                 blocks[key][seed] = r
-        for crop in ("dna","offset"):
+        for crop in (("promoter",) if "promoter" in rows[0] else ("dna","offset")):
             for j in range(5):
                 rec,dna,aa,sp,family,dev,code,y,z = arrays(rows,crop,j)
                 grams = gram(dna,aa)

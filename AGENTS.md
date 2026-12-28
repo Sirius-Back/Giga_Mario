@@ -141,3 +141,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Replay all predictions before matched deletion. Remove controls from train-only families and record remaining GC distance and zero-exposure panels.
 - Distinguish neighbour averaging from projection and latent compression. The post hoc skip variant is exploratory and cannot be selected on ZSV.
 - Before promoter training verify assembly digests and cDNA start concordance. Exclude linked families as a unit and report lost external records.
+- Use nucleotide rather than peptide features on TSS windows. Report the exact retained panel and any changes relative to coding experiments.
