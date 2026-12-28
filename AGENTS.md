@@ -148,3 +148,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Keep mixed graph panel seeds 14605–14609 held out from parameter choice. Count all pairs, including incorrect joins.
 - Require a separate external skill check for tissue specificity, including both species and assay versions.
 - Repeat masking changes only the splitter input. Keep raw predictor, ZSV membership, and thresholds fixed.
+- Preserve internal dots in invertebrate IDs. Audit components again whenever taxa are added.
