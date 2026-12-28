@@ -26,7 +26,7 @@ def dataset(root,model):
         mats=matrices(root.parent.parent/"realistic_panel/raw/jaspar_vertebrates_meme.txt")
         x=np.vstack([u[2] for u in panels]+[sequence_features([r["dna"] for r in rows[8500:]],mats)])
     else:
-        p=root/model
+        p=root/("cad_pre" if model=="cad" else model)
         meta,info=verified(p)
         if meta["external"]!=EXTERNAL or meta["cohort"]!=COHORT or meta["random"]!=model.endswith("_random"):
             raise ValueError("Frozen cohort")

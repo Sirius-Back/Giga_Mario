@@ -212,3 +212,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Exercise non-square channel and sequence dimensions against the reference before scheduling a full CPU run.
 - Reuse one Poisson multiplicity per component across species, roles, arms and tissues. Do not equate repeated fits with independent evidence. Save null skill failures in the output.
 - For the new cohort report all BLAST HSPs and the predeclared coverage screens. Keep exact sequence, identity and annotation checks separate.
+- Require skill within 0.05 on withheld source promoters for both comparisons of joint and separate heads. Expose unmatched rows alongside the interactions. Only compare architectures within the same feature representation.
