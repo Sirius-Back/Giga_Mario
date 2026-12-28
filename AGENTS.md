@@ -123,3 +123,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Keep sequence-only methods blind to Compara. Compare all eligible arms on the same external families. Report failures and directional gaps by task and relation separately.
 - Store legacy scripts, source data and report downloads privately. Capture historical inputs once, verify digests and every aggregate against archived JSON from a clean checkout.
 - For the coding control remove only validation relatives, match same-species controls outside all evaluation families, and average repeats within each panel.
+- Exact copies are permitted only in named controls, verified by exposure counts. Never combine this curve with realistic estimates.

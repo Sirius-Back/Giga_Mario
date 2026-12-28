@@ -18,6 +18,7 @@ ALL = ("seq2seq", "seq2site", "seq2expression", "seq2function")
 RUNS = {
     "controls": Experiment("random", ALL[:3], ("lookup","gc_ols","1nn"), ("absent","present")),
     "train_probe": Experiment("random", SITE, ("mlp","local_cnn"), ("absent","present")),
+    "copies": Experiment("intentional_copies", SITE, ("1nn","known_rule"), ("exposure_fraction",)),
     "matched": Experiment("random", SITE, ("mlp",), ("absent","present")),
     "leave_out": Experiment("random", SITE, ("1nn","kernel"), ("row","row_matched","family")),
     "matrix": Experiment("random", ALL, ("1nn","kernel","lookup","gc_ols"), ("random","hashfrag","pangenome","aligned","oracle")),
@@ -44,6 +45,7 @@ MODELS = {
     "aa_ridge": "Tripeptide kernel ridge",
     "gc3_ols": "Distal GC3 on visible GC3",
     "gc3_ridge": "GC3 regression with a tripeptide ridge residual",
+    "known_rule": "Supplied adenine rule, diagnostic only",
     "kernel": "Kernel ridge on direct positional matches",
 }
 PLANNED = {
