@@ -135,3 +135,5 @@ For new panels quota.py rejects empty roles, deviations beyond 1 percentage poin
 Run windows.py with --source-first on corrected inputs. Only source windows and the planned number of records enter grouping and allocation. Descendants can veto a run. The same ZSV IDs apply across all levels and policies. Without this option the historical retrospective audit remains available.
 
 Run audit_mmseqs.py --root corrected --old realistic_panel --windows source_first --out audit_mmseqs. Keep all historical roles as diagnostics. For each of five corrected levels, remove the source-first ZSV, collapse exact/RC sequences, run identity/coverage (0.8,0), (0.8,0.8), (0.9,0.8), expand groups and require the 81/10/9 train/test/val quotas. No ranking by holdout score.
+
+Run windows.py --source-first --quarantine with fresh output. Only if the audit finds a new cross-boundary link, remove all development rows in affected components across all levels. Preserve every frozen external ID. Reallocate intact development components at matched record quotas and record the exclusions in *_excluded.txt.

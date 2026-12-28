@@ -116,3 +116,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Use quota.allocate_checked before new benchmark fits. Track actual and target sizes, largest block, prevalence and infeasibility. Never reroute a failed quota to a row split.
 - Freeze ZSV using source information alone. Fail on any new post-augmentation link to development. Never select a different holdout in response to a score.
 - Do not use the historical chr22 ZSV to rank methods. Deduplicate development inputs on both strands, restore membership before assigning groups, and retain every failed setting.
+- Use one exclusion list across all versions, preserve all original ZSV IDs, and check remaining components before training. An incomplete run is excluded in full.

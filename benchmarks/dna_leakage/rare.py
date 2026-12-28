@@ -42,6 +42,12 @@ def main():
         org, level, arm = d.name.rsplit("_", 2)
         rec, _ = read_panel(args.root/"panels"/f"{org}_damage_{level}.jsonl")
         labels, groups = read_assignments(path)
+        excluded = args.windows/f"{org}_excluded.txt"
+        if excluded.exists():
+            dropped = set(excluded.read_text().splitlines())
+            if dropped != rec.keys()-labels.keys():
+                raise ValueError("Unexplained exclusions")
+            rec = {i:r for i,r in rec.items() if i not in dropped}
         integrity({i:r["sequence"] for i,r in rec.items()}, groups, labels)
         weighted = args.out/d.name
         weighted.mkdir()

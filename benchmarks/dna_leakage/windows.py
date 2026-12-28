@@ -128,6 +128,23 @@ def split_pair(groups, seed):
     return {"random":baseline, "component":grouped}, seed+j
 
 
+def quarantine(groups, audited, frozen, seed):
+    from quota import allocate_checked
+    external = {audited[i] for i in frozen}
+    drop = {i for i in groups if i not in frozen and audited[i] in external}
+    kept = {i:g for i,g in audited.items() if i not in drop}
+    dev = {i:g for i,g in kept.items() if i not in frozen}
+    roles, info = allocate_checked(dev,seed,(.81,.10,.09))
+    if not roles:
+        raise ValueError(f"Infeasible after quarantine: {info}")
+    ids = sorted(dev)
+    shuffled = ids.copy()
+    random.Random(seed).shuffle(shuffled)
+    z = dict.fromkeys(frozen,"zsv")
+    return kept, {"random":z | {i:roles[j] for i,j in zip(ids,shuffled)},
+                  "component":z | roles}, drop
+
+
 def run_models(records, split, dest, *, weighted=False):
     import torch
     from torch import nn
@@ -191,13 +208,17 @@ def main():
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--source-first",action="store_true")
+    parser.add_argument("--quarantine",action="store_true")
     args = parser.parse_args()
+    if args.quarantine and not args.source_first:
+        parser.error("--quarantine requires --source-first")
     args.out.mkdir(parents=True, exist_ok=False)
     rows, digests = [], {}
     for org in ("human_chr22", "ecoli"):
         paths = [args.root/"panels"/f"{org}_damage_{level}.jsonl" for level in LEVELS]
         groups = components(paths[:1], args.root/"raw", org, parents_only=True) if args.source_first else components(paths, args.root/"raw", org)
         arms, seed = split_pair(groups, 4200)
+        dropped = set()
         if args.source_first:
             # No derived bases or scores influence membership. Use descendants only to veto.
             frozen = {i:r for i,r in arms["component"].items() if r=="zsv"}
@@ -205,12 +226,16 @@ def main():
             if set(groups)!=set(audited):
                 raise ValueError("ID drift")
             if {audited[i] for i in frozen} & {g for i,g in audited.items() if i not in frozen}:
-                raise ValueError("Post-augmentation link crosses frozen ZSV")
+                if not args.quarantine:
+                    raise ValueError("Post-augmentation link crosses frozen ZSV")
+                groups,arms,dropped = quarantine(groups,audited,frozen,seed)
+            (args.out/f"{org}_excluded.txt").write_text("".join(i+"\n" for i in sorted(dropped)))
             (args.out/f"{org}_zsv.txt").write_text("".join(i+"\n" for i in sorted(frozen)))
         print(org, len(set(groups.values())), Counter(arms["component"].values()), flush=True)
         for level, path in zip(LEVELS, paths):
             digests[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
             records, _ = read_panel(path)
+            records = {i:r for i,r in records.items() if i not in dropped}
             seq = {i:r["sequence"] for i,r in records.items()}
             family = {i:r["pair_id"] for i,r in records.items()}
             for arm, labels in arms.items():
@@ -226,13 +251,13 @@ def main():
                         f.write(f"{i}|{labels[i]}|{groups[i]}\n")
                 for name, result in run_models(records, labels, dest):
                     rows.append(dict(panel=org, level=level, split=arm, model=name,
-                                     grouping_seed=seed, groups=len(set(groups.values())),
+                                     excluded=len(dropped), grouping_seed=seed, groups=len(set(groups.values())),
                                      train_n=sum(v=="train" for v in labels.values()), **stats,
                                      val_group=group_check["val_kin"], test_group=group_check["test_kin"],
                                      **result))
                 print(dest.name, result, flush=True)
     import torch
-    save(args.out, rows, source_first=args.source_first, sha256=digests, torch=torch.__version__, train_seed=42)
+    save(args.out, rows, source_first=args.source_first, quarantine=args.quarantine, sha256=digests, torch=torch.__version__, train_seed=42)
 
 
 if __name__ == "__main__":
