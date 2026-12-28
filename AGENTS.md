@@ -174,3 +174,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Screen capped survey hits again using uncapped reporting before accepting isolation.
 - Never accept a partially written survey audit unless its signed score manifest verifies.
 - rev=0 still contains separate reverse-oriented IDs. Enforce one coordinate and one canonical 200-mer per insert before selecting K562 panels.
+- Use unique/ as the experiment root for all reported K562 training and replay. Require exact strand-independent uniqueness across all roles.

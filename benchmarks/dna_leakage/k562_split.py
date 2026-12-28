@@ -1,5 +1,6 @@
 """Indivisible external components and label-blind K562 assignments."""
 import argparse
+import hashlib
 from collections import Counter,defaultdict
 from pathlib import Path
 import random
@@ -85,9 +86,18 @@ def run(source,out):
     base,rows=verified(source)
     out.mkdir(parents=True,exist_ok=False)
     seq=[r["dna"] for r in rows]
-    strict=neighbours(rows,41,0)
-    links=strong(out/"survey",seq)
-    graph=union(links,neighbours(rows))
+    if "survey" in base:
+        path=source/"survey.npz"
+        if hashlib.sha256(path.read_bytes()).hexdigest()!=base["survey"]:
+            raise ValueError("Survey digest")
+        if len(set(min(s,s.translate(RC)[::-1]) for s in seq))!=len(seq):
+            raise ValueError("Repeated insert")
+        with np.load(path) as f:
+            strict,links,graph=({i:int(v) for i,v in enumerate(f[k])} for k in ("strict","high","group"))
+    else:
+        strict=neighbours(rows,41,0)
+        links=strong(out/"survey",seq)
+        graph=union(links,neighbours(rows))
     count=Counter(graph.values())
     n=min(1500,(sum(v for v in count.values() if v<=25)//125)*25)
     if n<1000:

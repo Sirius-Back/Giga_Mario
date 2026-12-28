@@ -38,6 +38,9 @@ def compare(y,p,role,result):
 def run(root,out):
     base,rows=verified(root/"assays")
     fm,folds=verified(root/"folds")
+    if "survey" in base:
+        from unique_loci import select
+        check(len(select(rows,{}))==len(rows),"Replicated insert")
     keys={(str(i),m) for i in range(5) for m in ARMS}
     check(len(folds)==20 and {(f["panel"],f["method"]) for f in folds}==keys,"Missing fold")
     expected={(f["panel"],f["method"]) for f in folds if f["status"]=="ok"}

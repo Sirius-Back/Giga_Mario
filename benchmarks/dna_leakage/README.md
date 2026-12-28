@@ -262,3 +262,5 @@ Run uncapped.py --root RUN --out RUN/uncapped after graph creation. Re-query any
 The uncapped check writes Python integer counts. Ignore any output missing its manifest, including the first failed attempt.
 
 Superseding K562 protocol. First use the original folds solely as the screening graph and name the validated cap audit uncapped_full. Run unique_loci.py --root RUN --out RUN/unique/assays. Check the reference orientation, activity and all four profiles at every repeated locus. Take the first representative in the frozen random order and retain the original graph closure. Only the subsequent unique panels count as primary.
+
+Run k562_split.py with RUN/unique/assays and output RUN/unique/folds, then use RUN/unique for k562_train and k562_verify, linking input to RUN/input. The precomputed survey must match its digest. All candidate groups and assignment quotas are recomputed. Historical raw-row training is excluded.
