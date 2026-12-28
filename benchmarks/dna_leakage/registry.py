@@ -20,6 +20,7 @@ RUNS = {
     "train_probe": Experiment("random", SITE, ("mlp","local_cnn"), ("absent","present")),
     "matched": Experiment("random", SITE, ("mlp",), ("absent","present")),
     "leave_out": Experiment("random", SITE, ("1nn","kernel"), ("row","row_matched","family")),
+    "matrix": Experiment("random", ALL, ("1nn","kernel","lookup","gc_ols"), ("random","hashfrag","pangenome","aligned","oracle")),
     "stress": Experiment("random", SITE, ("1nn",), ("random","hashfrag","pangenome","aligned","oracle")),
     "cyclic": Experiment("shifted", SITE, ("cyclic_1nn",), ("random","hashfrag","aligned","cyclic")),
     "challenge": Experiment("shifted", SITE, ("1nn","kernel"), ("random","hashfrag","aligned")),
