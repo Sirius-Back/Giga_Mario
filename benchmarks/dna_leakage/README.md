@@ -165,3 +165,5 @@ Run coding_qc.py --coding coding --out quality for each cohort. This rechecks ex
 Run edge_audit.py --source compara --coding coding --out edge_audit. Compare the maximum score per unordered pair to the inclusive threshold, then verify every group against the original hashFrag output. Cross counts direct edges between different sampled families.
 
 Run nested.py --source compara --match fish --out nested then coding.py --source nested --out nested_coding --extra-unions and the standard intervention, identity, coding_qc and edge_audit stages on nested. This draws within each original role, using only the number of families from the second cohort. The mammal panels overlap the original experiment. Use the same allocation seeds as the larger mammal runs.
+
+Run reassign.py --source compara --coding coding --out reassign, analogously for fish and nested. All feasible groupings are fixed. The seed range 144100–144119 changes only group allocation after canonical relabelling. Average absolute gaps inside panels separately from signed gaps. Never treat these twenty fits as new families.
