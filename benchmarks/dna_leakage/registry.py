@@ -16,6 +16,7 @@ class Experiment(NamedTuple):
 SITE = ("seq2site",)
 ALL = ("seq2seq", "seq2site", "seq2expression", "seq2function")
 RUNS = {
+    "pretrain_control": Experiment("random", SITE, ("global_cnn",), ("absent","present")),
     "calibrate": Experiment("random", ALL[:3], ("lookup","gc_ols","1nn","kernel"), ("absent","present")),
     "tandem": Experiment("synthetic_families", ("family_code",), ("k4_nn",), ("hashfrag","masked_hashfrag")),
     "mixed_graph": Experiment("synthetic_families", ("family_code",), ("k4_nn",), ("random","oracle","hashfrag","k4","vgae")),

@@ -34,9 +34,13 @@ class GlobalCNN(nn.Module):
         return torch.stack((self.head[0](h),self.head[1](aux)),1).reshape(len(x),2,2,WIDTH)
 
 
-def run_arm(data,initial,seed,arm,folder):
+def run_arm(data,initial,seed,arm,folder,*,encoder=None,freeze=False):
     torch.manual_seed(initial)
     model = GlobalCNN(arm=="separate")
+    if encoder is not None:
+        model.encode.load_state_dict(encoder)
+    if freeze:
+        model.encode.requires_grad_(False)
     opt = torch.optim.Adam(model.parameters(),lr=.001)
     order = np.random.default_rng([1457,seed])
     noise = np.random.default_rng([seed,1457,1])
@@ -102,7 +106,7 @@ def main():
             checks = preflight(data)
             for arm in ARMS:
                 folder = args.out/f"{seed}_{int(exposure)}_{arm}"
-                for r in run_arm(data,panel[-1],seed,arm,folder):
+                for r in run_arm(data,panel[-1],seed,arm,folder,*,encoder=None,freeze=False):
                     rows.append(dict(seed=seed,exposure=int(exposure),**checks,**r))
                 print(folder.name,len(rows),flush=True)
     save(args.out,rows,torch=torch.__version__,target=TARGET,limit=LIMIT)
