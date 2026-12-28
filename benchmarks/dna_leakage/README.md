@@ -96,3 +96,7 @@ Run `python "$B/coordinates.py" --root "$REALISTIC" --out runs/corrected` on Lin
 ## Cross-validation controls
 
 `OPENBLAS_NUM_THREADS=1 python "$B/leave_out.py" --out runs/loo` evaluates row LOO (255 training rows), matched row LOO (254 after removing one additional unrelated row), and family deletion (254). Each validation row and corresponding independent test and ZSV query use the same fitted predictor. Macro-F1 pools the 256 out-of-fold predictions per role. Ten seeds 601–610. Exact kernel deletion uses exp(−5 × mismatch fraction) and penalties 0.01 and 10. The mixed control is intentionally oracle-assisted on 80% of positions. The 50% copied ZSV control is deliberately invalid and must never enter a ranking. LOO is an evaluation policy, not a regularizer.
+
+## Minimal dispatcher
+
+Run `python "$B/registry.py" --list` for the supported source, task, model and split sets of each experiment. Use `python "$B/registry.py" controls --out runs/controls` to execute. Task-specific controls run only on compatible heads. `PLANNED` is a backlog, excluded from executable combinations. Source adapters build arrays, splitters assign IDs, models see training labels only, and zsv.py checks isolation and computes signed gaps. Existing archive adapters stay separate. Tests live under `tests/` in this directory.

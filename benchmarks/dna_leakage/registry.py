@@ -1,0 +1,61 @@
+"""Small executable registry. Run with --list or NAME followed by the script options."""
+import argparse
+from pathlib import Path
+import subprocess
+import sys
+from typing import NamedTuple
+
+
+class Experiment(NamedTuple):
+    source: str
+    tasks: tuple
+    models: tuple
+    splits: tuple
+
+
+SITE = ("seq2site",)
+ALL = ("seq2seq", "seq2site", "seq2expression", "seq2function")
+RUNS = {
+    "controls": Experiment("random", ALL[:3], ("lookup","gc_ols","1nn"), ("absent","present")),
+    "train_probe": Experiment("random", SITE, ("mlp","local_cnn"), ("absent","present")),
+    "matched": Experiment("random", SITE, ("mlp",), ("absent","present")),
+    "leave_out": Experiment("random", SITE, ("1nn","kernel"), ("row","row_matched","family")),
+    "stress": Experiment("random", SITE, ("1nn",), ("random","hashfrag","pangenome","aligned","oracle")),
+    "challenge": Experiment("shifted", SITE, ("1nn","kernel"), ("random","hashfrag","aligned")),
+    "windows": Experiment("augmented_windows", SITE, ("1nn","mlp"), ("random","component")),
+    "rare": Experiment("augmented_windows", SITE, ("mlp",), ("random","component")),
+    "replay_site": Experiment("archived_pairs", SITE, ("1nn","mlp"), ("saved","fixed_test")),
+}
+MODELS = {
+    "lookup": "Shared substitution counts at fixed coordinates",
+    "gc_ols": "Intercept and GC count",
+    "1nn": "Exact Hamming nearest neighbor",
+    "mlp": "One-hot feedforward network, architecture fixed per experiment",
+    "local_cnn": "Three width-seven convolutions",
+    "kernel": "Kernel ridge on direct positional matches",
+}
+PLANNED = {
+    "models": ["dilated_cnn","unet1d","bpnet","legnet","caduceus","nucleotide_transformer"],
+    "sources": ["orthology_proteins","short_genomes","experimental_profiles","measured_expression"],
+    "splits": ["chromosome_out","ortholog_paralog_graph","vae_gcn"],
+}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--list", action="store_true")
+    parser.add_argument("name", choices=RUNS, nargs="?")
+    parser.add_argument("options", nargs=argparse.REMAINDER)
+    args = parser.parse_args()
+    if args.list:
+        for name, run in RUNS.items():
+            print(name,run.source,*(",".join(col) for col in run[1:]),sep="\t")
+        return
+    if not args.name:
+        parser.error("Choose --list or an experiment")
+    script = Path(__file__).with_name(args.name+".py")
+    subprocess.run([sys.executable,str(script),*args.options],check=True)
+
+
+if __name__ == "__main__":
+    main()
