@@ -38,7 +38,7 @@ def apply(m,x,scan):
     y=torch.empty_like(u)
     args=(dt,a,b.contiguous(),c.contiguous(),u,y)
     check_shapes(*args)
-    scan(*u.shape,*(v.data_ptr() for v in args))
+    scan(u.shape[0],u.shape[2],u.shape[1],*(v.data_ptr() for v in args))
     y=(y+m.D[None,:,None]*u)*F.silu(gate)
     return m.out_proj(y.transpose(1,2))
 
