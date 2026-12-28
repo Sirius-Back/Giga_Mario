@@ -232,3 +232,5 @@ For the expanded cohort require BDGP6.46 primary_assembly arms and WBcel235 chro
 For small block sets, exact_roles.exact(groups,seed) finds an intact assignment minimizing squared count errors within 80/10/10 tolerances. It returns None only if exact feasibility fails. Randomize witness ties without external scores.
 
 Run `python clade_chrom.py --source EXPANDED --results CLADE --out OUT`. Historical clade.py chromosome labels are assembly units, including separate fly arms. This audit supersedes that interpretation. Use the exact witness on assembly units and whole fly chromosomes. The development split holds out chromosomes while ZSV always holds out families.
+
+The [v0.5 transfer study](TRANSFER.md) fixes the simulation interventions and assay outcomes. Do not select by evaluation scores.

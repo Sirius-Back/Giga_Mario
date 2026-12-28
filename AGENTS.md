@@ -159,3 +159,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Check accepted species counts before model fitting. Match CDS and peptide coordinates and preserve the original locus string.
 - Record infeasibility and heuristic failure separately. Keep the original result beside any exact rerun.
 - Do not call assembly units chromosomes until chromosome arms have been reconciled. Record the role of ZSV separately.
+- Treat real locus isolation as a proxy and reserve independent target families before fitting any source or adaptation step.
