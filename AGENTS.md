@@ -156,3 +156,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Check all modules without imports before pushing optional model changes and run actual training tests with Torch on CTLab.
 - Use 1 byte per nucleotide for byte-based substring screening and test both 8- and 64-bit inputs.
 - For spatial networks retain unmatched training outcomes and report the active-head threshold per exposure.
+- Check accepted species counts before model fitting. Match CDS and peptide coordinates and preserve the original locus string.

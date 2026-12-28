@@ -16,6 +16,15 @@ CHROM = {"caenorhabditis_elegans":set("I II III IV V X".split()),
          "drosophila_melanogaster":set("2L 2R 3L 3R 4 X Y".split())}
 
 
+def primary(sp,loc):
+    fields=loc.split(":")
+    if len(fields)!=6:
+        return False
+    label="primary_assembly" if sp=="drosophila_melanogaster" else "chromosome"
+    return (fields[0]==label and fields[1]==NEW[sp][0].split(".",1)[1] and fields[2] in CHROM[sp]
+            and 1<=int(fields[3])<=int(fields[4]) and fields[5] in ("1","-1"))
+
+
 def raw_proteins(paths,ids):
     from Bio.Seq import Seq
     from Bio.SeqIO.FastaIO import SimpleFastaParser
@@ -26,24 +35,27 @@ def raw_proteins(paths,ids):
                 pid,_,loc,*fields = title.split()
                 if pid not in ids or len(aa)<150 or set(aa)-set("ACDEFGHIKLMNPQRSTVWY"):
                     continue
-                if not loc.startswith("chromosome:") or loc.split(":")[2] not in CHROM[sp]:
+                if not primary(sp,loc):
                     continue
                 tags = dict(v.split(":",1) for v in fields if ":" in v)
                 tx = tags["transcript"]
                 if tx in trans:
                     raise ValueError("Transcript collision")
-                trans[tx] = tags["gene"],pid,aa
+                trans[tx] = tags["gene"],pid,aa,loc
         with gzip.open(paths[sp,"cds"],"rt") as f:
             for title,seq in SimpleFastaParser(f):
                 tx,_,loc,*fields = title.split()
                 if tx not in trans or len(seq)%3 or set(seq)-set("ACGT"):
                     continue
-                gene,pid,aa = trans[tx]
+                gene,pid,aa,protein_loc = trans[tx]
+                if protein_loc!=loc:
+                    continue
                 if "gene:"+gene not in fields or str(Seq(seq).translate()).removesuffix("*")!=aa:
                     continue
-                if not loc.startswith("chromosome:") or loc.split(":")[2] not in CHROM[sp]:
+                if not primary(sp,loc):
                     continue
-                yield (gene,pid),dict(species=sp,gene=gene,protein=pid,transcript=tx,locus=loc,dna=seq[:300],
+                yield (gene,pid),dict(species=sp,gene=gene,protein=pid,transcript=tx,
+                                      source_locus=loc,locus="chromosome:"+loc.split(":",1)[1],dna=seq[:300],
                                       aa=aa[:100],length=len(aa),gc3=sum(b in "GC" for b in seq[302:450:3])/50)
 
 
@@ -109,7 +121,7 @@ def run(history,inputs,out):
             for r in rec:
                 result.append(dict(kind=kind,panel=i//n,family=group,homology_id=hid,
                                    min_identity=identity,external=int(i%n<n//5),**r))
-    stats=dict(sources=a|b,previous=history_hashes,capacity=capacity,prior_crossings=audit,
+    stats=dict(species_rows=dict(Counter(r["species"] for r in result)),sources=a|b,previous=history_hashes,capacity=capacity,prior_crossings=audit,
                candidates=dict(Counter(edges[p][0] for p in candidates)),verified=len(records),seed=1463)
     print({k:v for k,v in stats.items() if k not in ("sources","previous")},flush=True)
     out.mkdir(parents=True,exist_ok=False)
