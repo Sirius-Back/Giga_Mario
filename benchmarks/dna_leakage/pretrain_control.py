@@ -15,6 +15,9 @@ from zsv import save
 
 
 def words(row):
+    if row.ndim!=1 or len(row)<16 or row.min()<0 or row.max()>3:
+        raise ValueError('Expected codes 0 through 3')
+    row=row.astype(np.uint8,copy=False)
     return {s[i:i+16] for s in (row.tobytes(),(3-row[::-1]).tobytes()) for i in range(len(row)-15)}
 
 
@@ -25,12 +28,16 @@ def corpus(panel,seed,n=1024):
             forbidden.update(words(row))
     rng=np.random.default_rng([1467,seed])
     rows=[]
-    while len(rows)<n:
+    for _ in range(10*n):
+        if len(rows)==n:
+            break
         row=rng.integers(4,size=WIDTH,dtype=panel[0].dtype)
         w=words(row)
         if not w&forbidden:
             rows.append(row)
             forbidden.update(w)
+    if len(rows)!=n:
+        raise ValueError('Corpus sampling exhausted')
     return np.stack(rows)
 
 

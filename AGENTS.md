@@ -154,3 +154,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Inspect predictive variance, mean bias and covariance before attributing a negative regression gap to leakage.
 - Check parent and descendant corpora on both strands. Require identical scratch replays before interpreting transfer.
 - Check all modules without imports before pushing optional model changes and run actual training tests with Torch on CTLab.
+- Use 1 byte per nucleotide for byte-based substring screening and test both 8- and 64-bit inputs.
