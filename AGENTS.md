@@ -185,3 +185,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Verify script entry points as well as direct module calls when joining secondary measurements.
 - Report scalar skill and profile shape skill independently. Do not rank BPNet profile transfer when it fails the mean-profile comparator.
 - Maintain REQUESTS.md alongside the Vikunja task history. Record uncovered requests and defects before interpreting evidence.
+- For tissue panels verify primary assemblies, curated transcripts, track processing and MD5. Screen family identity before splitting. A peak call is a binary endpoint.

@@ -284,3 +284,5 @@ The few-label script must run as a CLI. The target library reader checks equalit
 After verified replay, run profile_check.py --root RUN/unique --out RUN/unique/shape. Independently compute squared SciPy Jensen-Shannon distances per normalized nonempty profile. Compare with mean normalized training shape and uniform, reporting the number of fits that beat each comparator.
 
 See [request register](REQUESTS.md) for links between experiments and the project backlog.
+
+tissue_data.py --root INPUT --hg38 hg38.2bit --mgi HOM_MouseHumanSequence.rpt --out tissue. INPUT contains mm10.2bit, hg38.refseq.gz and mm10.refseq.gz (UCSC ncbiRefSeqCurated.txt.gz), experiment JSON and accession.bed.gz from ENCODE. See tracks.tsv. Select the longest spliced NM transcript listed for each unique MGI pair by exact symbol and accession. Measure overlap of 300 bp oriented TSS windows with released IDR calls. Human chromosome 22 is excluded.
