@@ -216,3 +216,4 @@ More `splits/*.md` files will be added; keep this structure.
 - If any external promoter has a BLAST HSP, remove all members of that component in the secondary screen. Keep the primary analysis fixed.
 - Keep PAV decomposition diagnostic. Fit calibration parameters on separate support only. Never pool repeated orders as independent data.
 - Estimate head sensitivity with shared family multiplicities and matched weight seeds. Preserve failed fits and compare all draws before interpreting any matched subset.
+- Retain 7/25 as locked. Label the paper-informed 7/60 follow-up exploratory on already scored families. Distinguish shared allocation from a native workflow.
