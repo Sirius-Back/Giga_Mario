@@ -31,6 +31,7 @@ RUNS = {
     "challenge": Experiment("shifted", SITE, ("1nn","kernel"), ("random","hashfrag","aligned")),
     "windows": Experiment("augmented_windows", SITE, ("1nn","mlp"), ("random","component")),
     "rescore": Experiment("augmented_windows", SITE, ("archive_rule","local_cnn"), ("component",)),
+    "clade": Experiment("invertebrates", ("family_code","distal_gc3"), ("aa_nn","aa_ridge","gc3_ols","gc3_ridge"), ("random","hashfrag","translation","combined","union5","union45","oracle","chromosome_out")),
     "coding": Experiment("orthology_proteins", ("family_code","distal_gc3"), ("aa_nn","aa_ridge","gc3_ols","gc3_ridge"), ("random","hashfrag","translation","combined","union5","union45","oracle","chromosome_out")),
     "rna_graph": Experiment("unseen_orthologues", ("tissue_rna","family_code"), ("aa_nn","aa_ridge","rna_ridge","species_mean"), ("mgi","k4","vgae")),
     "tss": Experiment("unseen_promoters", ("tissue_rna","family_code"), ("nt_nn","nt_ridge","promoter_ridge","species_mean"), ("random","hashfrag","k4","mgi","vgae","oracle","chromosome_out")),

@@ -149,3 +149,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Require a separate external skill check for tissue specificity, including both species and assay versions.
 - Repeat masking changes only the splitter input. Keep raw predictor, ZSV membership, and thresholds fixed.
 - Preserve internal dots in invertebrate IDs. Audit components again whenever taxa are added.
+- Check transfer skill and training recovery separately for each eligible clade. Preserve all failed assignments.
