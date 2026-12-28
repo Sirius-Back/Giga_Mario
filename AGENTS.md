@@ -108,3 +108,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Use cyclic identity only on synthetic circular controls. Reuse fixed folds and report infeasible allocations.
 - For multi-task comparisons freeze the stress folds, validate saved neighbors and compare signed gaps only within the same metric. The binary proxy has no biological interpretation.
 - Change one random stream at a time in the archived replay and inspect the composition agreement histogram for all rows.
+- Verify weights and every saved 50k prediction for each stream policy. Compare archived nearest-neighbour metrics only for historical labels.

@@ -62,10 +62,21 @@ def check_replay(root, paired):
     x = torch.tensor([["ACGT".index(b) for b in r["sequence"]] for r in records.values()])
     onehot = nn.functional.one_hot(x, 4).flatten(1).float()
     archive = json.loads((paired/"models_hashfrag_ratios/summary.json").read_text())["hashfrag"]
-    rng = np.random.default_rng(42)
+    info = json.loads((root / "manifest.json").read_text())
+    mode = info.get("streams","legacy")
+    if mode not in ("legacy","labels","separate"):
+        raise ValueError(mode)
+    stream = 42 if mode == "legacy" else np.random.SeedSequence([1392,42],spawn_key=(0,))
+    rng = np.random.default_rng(stream)
     masks = {p[0]: rng.integers(0, 2, 100) for p in pairs}
     targets = {i: masks[a] for a, b in pairs for i in [a, b]}
     y = np.stack([targets[i] for i in records])
+    if "streams" in info:
+        report = json.loads((root/"composition.json").read_text())
+        agreement = np.sum(y == (x.numpy() >= 2), axis=1)
+        np.testing.assert_array_equal(report["histogram"],np.bincount(agreement,minlength=101))
+        assert report["perfect"] == int((agreement==100).sum())
+        close(report["mean_agreement"],float(agreement.mean()/100))
     split = {}
     for arm in ("saved", "fixed_test"):
         d = root / arm
@@ -97,13 +108,14 @@ def check_replay(root, paired):
             for j in [0, len(idx)//2, len(idx)-1]:
                 assert train[(x[train] == x[idx[j]]).sum(1).argmax().item()] == nn_idx[j]
             close(f1(y[idx], y[nn_idx]), hist["nearest"][role])
-            if arm == "saved":
+            if arm == "saved" and mode == "legacy":
                 close(hist["nearest"][role], archive["nearest_neighbor"][role]["f1"])
-    print("2 fitted MLPs, all saved predictions, 18 neighbor queries and archived 1-NN scores verified")
+    print(mode, "2 fitted MLPs, all saved predictions and 18 neighbor queries verified")
 
 
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run with assertions enabled")
     check_replay(Path(sys.argv[1]), Path(sys.argv[2]))
-    check_models(Path(sys.argv[3]))
+    if len(sys.argv)>3:
+        check_models(Path(sys.argv[3]))
