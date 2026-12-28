@@ -234,3 +234,5 @@ For small block sets, exact_roles.exact(groups,seed) finds an intact assignment 
 Run `python clade_chrom.py --source EXPANDED --results CLADE --out OUT`. Historical clade.py chromosome labels are assembly units, including separate fly arms. This audit supersedes that interpretation. Use the exact witness on assembly units and whole fly chromosomes. The development split holds out chromosomes while ZSV always holds out families.
 
 The [v0.5 transfer study](TRANSFER.md) fixes the simulation interventions and assay outcomes. Do not select by evaluation scores.
+
+Run `k562_map.py --mpra K562_averaged.tsv --genome hg38.2bit --out MAP` with Biopython and ahocorasick-rs. Take 48,000 forward rows without looking at outcomes. Only unique full inserts on chr1–22/X/Y are retained.

@@ -160,3 +160,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Record infeasibility and heuristic failure separately. Keep the original result beside any exact rerun.
 - Do not call assembly units chromosomes until chromosome arms have been reconciled. Record the role of ZSV separately.
 - Treat real locus isolation as a proxy and reserve independent target families before fitting any source or adaptation step.
+- Strip both 15-base adapters before searching both strands. A 32-base match alone is insufficient.
