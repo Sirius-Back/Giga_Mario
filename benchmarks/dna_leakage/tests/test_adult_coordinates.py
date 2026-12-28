@@ -1,6 +1,8 @@
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
-from adult_coordinates import index,translate,reciprocal
+from adult_coordinates import index,translate,reciprocal,write_intervals
 
 
 class Lift(unittest.TestCase):
@@ -24,3 +26,9 @@ class Lift(unittest.TestCase):
         self.assertIsNone(translate(index(self.make()*2),("chr1",10,11)))
         with self.assertRaises(ValueError):
             index(self.make()[:1])
+
+    def test_line_endings(self):
+        with TemporaryDirectory() as d:
+            f=Path(d)/"out"
+            write_intervals(f,[(1,"chr1",10,20)])
+            self.assertEqual(f.read_bytes(),b"index\tchrom\tstart\tend\n1\tchr1\t10\t20\n")

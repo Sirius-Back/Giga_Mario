@@ -200,3 +200,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Compute discrimination before adapting. Retain one-class strata without imputing AUC. Separate between-species prevalence shifts from excess loss on individual loci.
 - For the real tuning sensitivity pair heads only if both source skills are positive and within five percentage points in each exposure arm. Report coverage before interpreting the subset.
 - For the adult Figshare matrix retain only full, unique and reciprocal same-autosome chain blocks under the provisional mm9 coordinate convention. Keep raw counts separate from IDR calls.
+- Compare the exact interval digest across platforms. Round only exported descriptive replicate correlations to ten decimals, never the counts or coordinates.

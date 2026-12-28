@@ -90,6 +90,13 @@ def reciprocal(fw,rv,loc):
     return "retained",lifted
 
 
+def write_intervals(path,items):
+    with path.open("w",encoding="ascii",newline="\n") as f:
+        f.write("index\tchrom\tstart\tend\n")
+        for r in items:
+            f.write("\t".join(map(str,r))+"\n")
+
+
 def run(root,out):
     for name,digest in DIGEST.items():
         if hashlib.sha256((root/name).read_bytes()).hexdigest()!=digest:
@@ -137,12 +144,9 @@ def run(root,out):
             raise ValueError("Replicate mismatch")
         for group,idx in [("all",slice(None)),("retained",[v[0] for v in retained])]:
             corr=np.corrcoef(np.log1p(x[idx,i:i+2]).T)[0,1]
-            rows.append(dict(sample=name,subset=group,log1p_pearson=float(corr)))
+            rows.append(dict(sample=name,subset=group,log1p_pearson=f"{corr:.10f}"))
     out.mkdir()
-    with (out/"intervals.tsv").open("w") as f:
-        f.write("index\tchrom\tstart\tend\n")
-        for r in retained:
-            f.write("\t".join(map(str,r))+"\n")
+    write_intervals(out/"intervals.tsv",retained)
     save(out,rows,inputs=DIGEST,out_of_bounds=dict(bad),status=dict(status),intervals=len(seen),
          columns=len(header)-1,assumption="mm9, zero-based half-open",
          mapped_sha256=hashlib.sha256((out/"intervals.tsv").read_bytes()).hexdigest())
