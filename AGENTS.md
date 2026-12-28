@@ -132,3 +132,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Audit giant components even when infeasible. Count each non-self edge once after merging both strands and both directions.
 - Use nested panels as size controls only. Never count them as new independent replicates.
 - Average assignment repeats within the original panel. Canonicalize component IDs before random tie breaking and never modify frozen external families.
+- Run original pipeline integration tests in a fresh git archive via io_fixture.py. Keep all synthetic target values and repeated loci out of biological evaluation, benchmark inputs and real data paths.

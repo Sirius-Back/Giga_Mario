@@ -167,3 +167,16 @@ Run edge_audit.py --source compara --coding coding --out edge_audit. Compare the
 Run nested.py --source compara --match fish --out nested then coding.py --source nested --out nested_coding --extra-unions and the standard intervention, identity, coding_qc and edge_audit stages on nested. This draws within each original role, using only the number of families from the second cohort. The mammal panels overlap the original experiment. Use the same allocation seeds as the larger mammal runs.
 
 Run reassign.py --source compara --coding coding --out reassign, analogously for fish and nested. All feasible groupings are fixed. The seed range 144100–144119 changes only group allocation after canonical relabelling. Average absolute gaps inside panels separately from signed gaps. Never treat these twenty fits as new families.
+
+## Full pipeline I/O tests
+
+From the repository root in an environment with the pipeline dependencies run
+
+```sh
+python benchmarks/dna_leakage/io_fixture.py /path/to/raw /new/local/temp/tree
+(cd /new/local/temp/tree && python -m pytest -q -rs tests)
+```
+
+This uses git archive HEAD, requires Python 3.12+ and hard links, and refuses an existing output tree. Use a fast local temporary filesystem for the many short-lived files. The raw directory needs two files from the archived K-12 NC_000913.3 reference for GCF_000005845.2, ecoli.gff.gz (SHA256 afdf03dc1d06e423d874ee29d9e0df14f5d32baf893f4da9f93aa721eb5f495e) and ecoli.fna.gz (a96d3cfa58c88d477013c768f90a11d2386d42a70d566abfb6d9013dcbd24255). Run the original tests without editing any test or silently substituting missing input in production. CTLab used Python 3.13.2, pytest 8.4.2, torch 2.9.1, pyfaidx 0.9.5, transformers 4.48.3, torchmetrics 1.9.0, tensorboard 2.22.0, NumPy 2.3.5 and CPU execution.
+
+The test contract fixes 37,791 rows, 30,611/3,779/3,401 training/test/validation records and a specific E. coli locus. Preserve authentic K-12 gene coordinates and IDs for the first block. Explicitly prefix additional blocks with IOrepeat. Unique synthetic fractional values exercise the join for every key. Real pipeline stages generate all matrices, windows, IDs and split files. IO_ONLY.json records input hashes and counts. This checks software I/O. It cannot reproduce historical measured MPRA, biological diversity or original row identities. Do not use any output for model evaluation.
