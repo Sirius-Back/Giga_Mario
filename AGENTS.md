@@ -211,3 +211,4 @@ More `splits/*.md` files will be added; keep this structure.
 - For external_fit require positive skill against the training mean across all roles and AUROC above 0.5 on validation, test and ZSV. Preserve failures and distinguish target from source validation. Never select by test or external score.
 - Exercise non-square channel and sequence dimensions against the reference before scheduling a full CPU run.
 - Reuse one Poisson multiplicity per component across species, roles, arms and tissues. Do not equate repeated fits with independent evidence. Save null skill failures in the output.
+- For the new cohort report all BLAST HSPs and the predeclared coverage screens. Keep exact sequence, identity and annotation checks separate.
