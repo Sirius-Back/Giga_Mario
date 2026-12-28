@@ -272,3 +272,5 @@ Run nested_pairs.py --source RUN/nine --results RUN/nine_coding --out RUN/nine_s
 Run gc_diagnosis.py --source RUN/nine_coding --out RUN/gc_qc. Compare training and ZSV errors of both OLS and residual ridge with the training mean. Inspect shifts in observed GC3 and the correlation of the upstream and downstream segments within each panel. Do not select by ZSV.
 
 Post hoc scale check after weak external activity prediction. Run mpra_scale.py --root RUN/unique --out RUN/unique/scale. Freeze each LegNet. Use 256 additional measured inserts per panel, one per component of size at most 25, disjoint across panels and excluded from the entire original analysis. Fit intercept and slope by least squares. The four methods share calibration loci within panel. Report the extra label budget explicitly.
+
+The secondary laboratory and replicate are evaluated with the same primary training mean used for deployment. The audit reconstructs this baseline without using secondary labels to fit a center.

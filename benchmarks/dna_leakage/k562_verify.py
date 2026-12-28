@@ -19,9 +19,9 @@ def check(condition,message):
         raise ValueError(message)
 
 
-def compare(y,p,role,result):
+def compare(y,p,role,result,primary=None):
     check(y.shape==p.shape==role.shape and y.ndim==1,"Invalid prediction shape")
-    null=np.mean(y[role=="train"])
+    null=np.mean((y if primary is None else primary)[role=="train"])
     losses={}
     for k in ("train","val","test","zsv"):
         mask=role==k
@@ -85,7 +85,7 @@ def run(root,out):
                 for subset in (True,False):
                     subset_ids=set(idx[(role=="zsv")==subset])
                     check(frozen.setdefault((i,subset),subset_ids)==subset_ids,"Query drift")
-                losses=compare(tracks[mapping[a]][idx],pred["p"],role,row)
+                losses=compare(tracks[mapping[a]][idx],pred["p"],role,row,tracks[mapping["primary"]][idx])
                 for k in ("train","val","test","zsv"):
                     check(abs(log[-1]["scores"][a][k]["mse"]-losses[k])<1e-10,"Wrong epoch")
             digest=lambda name:hashlib.sha256((d/name).read_bytes()).hexdigest()

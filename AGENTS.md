@@ -179,3 +179,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Do not drop infeasible historical attempts. Report the nested size sensitivity separately without counting its families twice.
 - Audit all panel-specific GC3 null failures at fixed panel membership before interpreting pooled gains.
 - Retain epoch 20 uncalibrated estimates as primary. Report extra calibration labels and predictor attenuation separately.
+- For alternate-track rescoring, the no-label baseline must use the primary training response. Unit-test a shifted alternate assay.
