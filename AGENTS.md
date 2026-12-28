@@ -150,3 +150,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Repeat masking changes only the splitter input. Keep raw predictor, ZSV membership, and thresholds fixed.
 - Preserve internal dots in invertebrate IDs. Audit components again whenever taxa are added.
 - Check transfer skill and training recovery separately for each eligible clade. Preserve all failed assignments.
+- Report calibration intervals on paired differences in gaps and check train fit separately from transfer.
