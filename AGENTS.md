@@ -130,3 +130,4 @@ More `splits/*.md` files will be added; keep this structure.
 - For the zebrafish extension exclude every development component via the full three-species graph, plus all previous prefixes, overlaps and shared 41-mers. Study the stronger union as an exploratory extension only.
 - Check both code classes on train and compare GC3 against the train-only intercept on identical ZSV rows before interpreting any coding-panel gap.
 - Audit giant components even when infeasible. Count each non-self edge once after merging both strands and both directions.
+- Use nested panels as size controls only. Never count them as new independent replicates.

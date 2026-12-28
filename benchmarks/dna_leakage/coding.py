@@ -95,7 +95,7 @@ def predict(g,visible,truth,distal,tr):
     yield "gc3_ridge","distal_gc3",design@w+g[:,tr]@beta
 
 
-def panel(rows,kind,idx,dest):
+def panel(rows,kind,idx,dest,extra_unions=False):
     from Bio.Seq import Seq
     dest.mkdir()
     extra=any(r["species"]=="danio_rerio" for r in rows)
@@ -120,7 +120,7 @@ def panel(rows,kind,idx,dest):
                         gc3=distal,visible=visible)
     for method,groups,elapsed in methods([dna[i] for i in dev],[aa[i] for i in dev],
                                        {j:family[i] for j,i in enumerate(dev)},dest,
-                                       {j:locus(rows[i])[0] for j,i in enumerate(dev)},extra):
+                                       {j:locus(rows[i])[0] for j,i in enumerate(dev)},extra or extra_unions):
         roles,info=allocate_checked(groups,seed)
         base=dict(kind=kind,panel=idx,seed=seed,method=method,**info,elapsed=elapsed)
         if not roles:
@@ -147,6 +147,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--source",type=Path,required=True)
     p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--extra-unions",action="store_true")
     args=p.parse_args()
     args.out.mkdir(parents=True,exist_ok=False)
     path=args.source/"scores.tsv"
@@ -159,7 +160,7 @@ def main():
     for kind in ("ortholog","paralog"):
         for j in range(5):
             subset=[r for r in data if r["kind"]==kind and int(r["panel"])==j]
-            results.extend(panel(subset,kind,j,args.out/f"{kind}_{j}"))
+            results.extend(panel(subset,kind,j,args.out/f"{kind}_{j}",args.extra_unions))
             print(kind,j,len(results),flush=True)
     save(args.out,results,source_sha256=sha,hashfrag=version("hashFrag"),
          blastp=subprocess.check_output(["blastp","-version"],text=True).splitlines()[0])
