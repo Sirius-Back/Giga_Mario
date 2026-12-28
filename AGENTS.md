@@ -202,3 +202,4 @@ More `splits/*.md` files will be added; keep this structure.
 - For the adult Figshare matrix retain only full, unique and reciprocal same-autosome chain blocks under the provisional mm9 coordinate convention. Keep raw counts separate from IDR calls.
 - Compare the exact interval digest across platforms. Round only exported descriptive replicate correlations to ten decimals, never the counts or coordinates.
 - Treat pooled tissue fits as follow-up analyses of the same families. Hide all target support and both source controls from grouping. Never count the five initializations as independent datasets.
+- Report all three ordinary validation losses and their own signed and absolute gaps on pooled tissues. Separate random source selection optimism from the matched chromosome and target references.
