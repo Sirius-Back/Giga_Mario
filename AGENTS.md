@@ -158,3 +158,4 @@ More `splits/*.md` files will be added; keep this structure.
 - For spatial networks retain unmatched training outcomes and report the active-head threshold per exposure.
 - Check accepted species counts before model fitting. Match CDS and peptide coordinates and preserve the original locus string.
 - Record infeasibility and heuristic failure separately. Keep the original result beside any exact rerun.
+- Do not call assembly units chromosomes until chromosome arms have been reconciled. Record the role of ZSV separately.
