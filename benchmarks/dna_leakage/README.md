@@ -161,3 +161,5 @@ Run identity.py --source compara --coding coding --out identity. Use the smaller
 Run compara.py --root ensembl113 --download --exclude compara --out fish. This requires the original cohort digest. Coding and intervention scripts accept this new source directory unchanged. The chromosome list includes GRCz11 chromosomes 1–25. The two additional unions (5/20 and 7/45 with protein edges) are reported only on this follow-up. For every cell compute a train-mean GC3 baseline on the same ZSV.
 
 Run coding_qc.py --coding coding --out quality for each cohort. This rechecks external MSE from the prediction archive and records training class support, recall and train-mean baseline gain. Report all fits and flag a non-positive gain.
+
+Run edge_audit.py --source compara --coding coding --out edge_audit. Compare the maximum score per unordered pair to the inclusive threshold, then verify every group against the original hashFrag output. Cross counts direct edges between different sampled families.
