@@ -20,3 +20,10 @@ class TestProbe(unittest.TestCase):
             self.assertEqual(list(logits.shape), [8, 2, 2, WIDTH])
             logits.mean().backward()
             self.assertTrue(all(torch.isfinite(p.grad).all() for p in model.parameters()))
+
+    def test_exact_neighbor_and_tie_order(self):
+        import torch
+        from replay_site import nearest
+        x = torch.nn.functional.one_hot(torch.tensor([[0, 1], [1, 1], [3, 1], [0, 1]]), 4).flatten(1).float()
+        matches = nearest(x, torch.tensor([1, 0]), torch.tensor([2, 3]))
+        self.assertEqual(matches.tolist(), [1, 0])
