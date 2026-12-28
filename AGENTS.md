@@ -195,3 +195,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Separate target mean, offset recalibration, no adaptation and end-to-end updates. Never use query outcomes for fine-tuning.
 - For the reduced tissue sensitivity retain 125 ranked sources, including reserves. Preserve short and constant cells in the manifest.
 - Before reporting tissue scores, check every candidate pool, failed quota, first match and support permutation with tissue_replay.py. Require exact cohort membership and per-assay Brier replay within 1e-12.
+- Permute only the auxiliary block on training rows. Report the unmodified assay only. Keep the matching threshold on all eight outputs.
