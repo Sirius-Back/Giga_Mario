@@ -114,6 +114,6 @@ def run(root,out):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    for key in ("root","out"):
-        p.add_argument("--"+key,type=Path,required=True)
+    for argument in ("root","out"):
+        p.add_argument("--"+argument,type=Path,required=True)
     run(**vars(p.parse_args()))
