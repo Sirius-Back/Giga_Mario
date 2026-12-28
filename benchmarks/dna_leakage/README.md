@@ -1,0 +1,62 @@
+# DNA leakage benchmark
+
+GigaMario Bench measures whether related training sequences improve evaluation scores. GigaMario supplies split strategies in `src/splits`. The objective is to reduce optimism on new families while preserving transferable signal, coverage and balance. All current experiments are exploratory.
+
+## Reproduce
+
+Run from the root of this checkout. CPU training used Python 3.13.2, NumPy 2.3.5 and PyTorch 2.9.1. The audit requires only Python 3.10+. The standalone controls were also checked under NumPy 2.4.6 and 2.5.3. Use a fresh destination every time. Skipped probe tests indicate missing PyTorch.
+
+```sh
+B=benchmarks/dna_leakage
+python -m unittest discover -s "$B" -v
+python "$B/controls.py" --out runs/controls
+python "$B/train_probe.py" --out runs/neural
+```
+
+The two replay commands require historical inputs, held separately. Set PAIRED to out_splits50k and REALISTIC to realistic_panel. Omit --realistic for a paired-only audit.
+
+```sh
+python "$B/audit.py" --paired "$PAIRED" --realistic "$REALISTIC" --out runs/audit
+python "$B/replay_site.py" --paired "$PAIRED" --out runs/replay
+```
+
+| Input | Contract |
+|---|---|
+| records.jsonl or panels/{organism}_damage_{level}.jsonl | Unique id, pair_id, role (original/mutant), sequence. Exactly two records per family in this adapter. |
+| fold.csv | Pipe-delimited ID and fold. zsv is the locked external set. |
+| splits_hashfrag_ratios/{method}/split.csv | ID, train_test and fold, pipe-delimited. Labels train, val, test, zsv. |
+| splits/hashfrag/hashfrag_work/hashFrag.homologous_groups.tsv | Two columns without header. Forward hf_ tokens must reproduce the archived fold map. |
+| runs/summary.json and runs/{panel}/ | Realistic split status, counts, fold.csv and splits/{method}/split.csv. Keep explicitly failed combinations. |
+
+Original records SHA-256 `0bd0fcaaa0c337ce625ddfcf6296133049259de98a875df693b1640537f7e8ab`. Preserve row order for historical labels and ties. Run the audit first. Verify manifests, counts and projections before training. Neural outputs include predictions, weights, epoch traces and environment metadata. The replay indexes rows from zero. Keep protected materials and large outputs outside Git.
+
+## Current experiments
+
+- **controls.py** draws ten panels, seeds 101–110. A panel has 256 queries, 512 training records, 64 bases and 10% substitution probability, allowing zero changes. A reversed-input learned lookup tests complement mapping, a local lookup predicts A and nearest neighbor copies a label. GC-only least squares estimates standardized GC count, a normal family effect or their normalized sum. These are calibration tasks.
+- **train_probe.py** draws five panels, seeds 201–205, conditioned on nonzero mutation. It fits 60 CPU models. Each panel has 512 training parents, 128 validation and 128 test mutants, and 256 independent external mutants. Replace 256 unrelated parents with relatives of the same validation and test queries. Keep background, initialization and batch order paired. The MLP has two 512-unit hidden layers. The CNN has three width-seven layers with 48 channels. Each model emits a random family mask and the A indicator. Compare individual loss against the sum of both losses. Adam at 0.001, batches of 32, gradient norm cap 5, epoch 30 for every run. Only active heads are scored.
+- **audit.py** compares known partner exposure in saved partitions, fixed-test replay and common allocation. The legacy adapter at 78129af uses hashFrag groups for test, then samples validation IDs from the remaining pool. Fixed-test replay keeps test and zsv membership and samples whole groups for validation. Common allocation shuffles groups, then fills cumulative test, validation, train quotas (4008, 3599, 32393) with possible overshoot. Seeds 42–51 vary allocation on one panel. Random uses singleton groups. GC and k-mer are audited in their saved configurations only. The original-window overlap audit is same-strand only and counts rows including repeated transcripts.
+- **replay_site.py** uses the original mask stream, seed 42, two 1024-unit hidden layers, batches of 64, Adam at 0.001, clipping at 5 and epoch 20. Both arms deliberately retain the historical RNG coupling to isolate allocation. Test membership is fixed, its exposure can change. One-hot dot products give exact Hamming nearest neighbors, ties resolved by first training row.
+
+## Design for confirmation
+
+| Stage | Panel and target | Comparison |
+|---|---|---|
+| S0 | Deterministic RC, A indicator, GC regression, independent label shuffle and shared family labels | Oracle, chance/permutation, lookup, OLS, nearest neighbor and capacity controls |
+| S1 | Families of 2/5/20, lengths 100/256/1024, divergence 0/0.02/0.10/0.20/0.40, partial matching, indels, reverse strand | One-factor sweeps first. Vary transferable and family signal independently. Add seq2seq family-specific recoding, position masks and numeric family effects. |
+| S2 | Genomic backgrounds with known planted labels, then annotated windows with simulated descendants | Rebuild by locus before augmentation. Track isoforms, versions, strand, overlapping windows, repeats, prevalence and annotation source. |
+| S3 | Multi-chromosome measured binding/accessibility profiles and MPRA activities | Hold out components, chromosomes and independent assays in separate tracks. Fit BPNet on profiles, 1D U-Net on masks, LegNet on activity. Include dilated CNN and small transformer. |
+| S4 | Independent cohorts or species, harmonized label definition | Lock all choices. Measure external transfer once. Distinguish species shift and homolog exposure. |
+
+Plan for at least 10 independent panels and 3 paired initialization seeds per retained cell, revised by precision analysis on development data. Separate streams for ancestry, targets, allocation, training and resampling. Freeze an independent confirmation set. Pilot test traces are ineligible for confirmation.
+
+**Candidates.** Compare random, chromosome-out, oracle families, GC/k-mer, MMseqs2, upstream [hashFrag](https://github.com/de-Boer-Lab/hashFrag) run hierarchically for test and validation, [SpanSeq](https://doi.org/10.1093/nargab/lqae106) or [DataSAIL](https://doi.org/10.1038/s41467-025-58606-8). Benchmark pangenome with a preselected k grid, and GCN/VGAE only where their required homology inputs exist. Use the same development search budget. For a new candidate, collapse hard equivalences (replicates, linked windows and RC), weight softer edges by local alignment coverage or shared graph paths and minimize crossing weight subject to sample and stratum limits. Ablate each edge source, then balance penalties. Synthetic ancestry, locked labels and post-fit scores are evaluator-only.
+
+**Gates.** Select the external cohort by complete components before augmentation. For chromosome-out, use a reference assembly and chromosome allowlist, expand intervals to actual receptive fields, purge crossing links and record losses. For random, declare expected overlaps. Reject duplicate IDs, missing predictions, undeclared crossing, external contamination, empty outcomes, missing classes or exceeded size/retention limits. Proposed feasibility targets are ±1 percentage point per split, at least 95% retention and sufficient positive and negative families for the precision target. Keep infeasible cells and reasons. Archive original counts even if a matched-size follow-up is possible.
+
+**Models.** Predeclare training, permutation and positive-control criteria. Flag train macro-F1 below 0.90 on balanced mask pilots as weak fit. This exploratory screen requires calibration before confirmation. Evaluate a transferable rule on unseen families. A ceiling limits sensitivity. Report poor fit, failures, low power and distribution shift separately. Require a paired architecture-by-exposure interaction at comparable fit and check parameter and budget sensitivity. Compare single versus joint losses, auxiliary weights, label availability across heads, and matched random initialization versus pretrained encoders. Evaluate [Caduceus](https://proceedings.mlr.press/v235/schiff24a.html) and [Nucleotide Transformer](https://doi.org/10.1038/s41592-024-02523-z) in a second phase. Separate pretraining overlap. Check [AlphaGenome 2 access](https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/) before planning a fine-tune.
+
+**Decision.** For a higher-is-better score define D = score(present) − score(absent). For losses reverse the subtraction. For each realized split replace train relatives of exposed evaluation families by matched unrelated records. Hold query IDs fixed, match training size and covariates, and recompute scores on the entire evaluation set. Also evaluate all methods on a common independent cohort. The all-present versus all-absent control establishes sensitivity only. Compare full native workflows separately from common allocation on frozen inferred groups.
+
+Require a positive lower bound for the paired reduction in optimism against hierarchical hashFrag separately for test and validation, and external utility above a preregistered noninferiority margin. Require acceptable coverage and balance. Report trade-offs. At a floor test equivalence with a prespecified margin and report any utility gain separately.
+
+Use per-position macro-F1 and exact sequence accuracy for RC, positive-class AUPRC and macro-F1 for masks, profile likelihood and count correlation for profiles, Spearman and error for activity. Resample independent panels then families, recomputing nonlinear scores on all retained records. Keep paired arms together and average optimization seeds within panels. Use paired 95% intervals, Holm correction for confirmatory contrasts and explicit equivalence intervals for evidence of negligible effect. Set biological tolerances before opening confirmation results.
