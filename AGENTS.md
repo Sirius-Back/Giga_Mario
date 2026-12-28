@@ -190,3 +190,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Keep target val/test/ZSV fixed and screen replacement families before using them. Count non-comparable arms explicitly.
 - Use the 0.6 capacity amendment (60 external pairs in each of five panels) instead of shrinking the entire experiment to 300 pairs.
 - Follow TISSUES.md before scoring. Tissue labels must come only from the corresponding ENCODE peak sets.
+- For tissue heads match every output on train alone and retain epoch 250 independently. Never tune on ZSV.

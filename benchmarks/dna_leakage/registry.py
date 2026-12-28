@@ -16,6 +16,7 @@ class Experiment(NamedTuple):
 SITE = ("seq2site",)
 ALL = ("seq2seq", "seq2site", "seq2expression", "seq2function")
 RUNS = {
+    "tissue_fit": Experiment("human_mouse_promoters", ("atac","ctcf"), ("tissue_mlp",), ("naive","family","hf_w7_t25","hf_w5_t20")),
     "k562_train": Experiment("K562", ("mpra","chip","atac"), ("legnet","bpnet"), ("random","hashfrag","union")),
     "new_domain": Experiment("unseen_domain", ("seq2expression",), ("support_ols","support_nn"), ("random","hashfrag","aligned","oracle")),
     "clade_chrom": Experiment("invertebrates", ("family_code","distal_gc3"), ("aa_nn","aa_ridge","gc3_ols","gc3_ridge"), ("assembly_unit","chromosome_out")),
@@ -48,6 +49,7 @@ RUNS = {
     "replay_site": Experiment("archived_pairs", SITE, ("1nn","mlp"), ("saved","fixed_test")),
 }
 MODELS = {
+    "tissue_mlp": "Single or joint four-tissue peak detection per assay",
     "legnet": "Public MPRA-LegNet for K562 reporter activity",
     "bpnet": "BPNet-lite for CTCF and ATAC enrichment",
     "support_ols": "OLS with a target-domain ridge update",
