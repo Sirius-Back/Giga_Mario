@@ -139,3 +139,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Replicate targets never enter fitting. Report primary and replicate gaps separately, with train-only species intercepts. Do not average signed gaps before computing absolute gaps.
 - Separate annotation-assisted MGI groups from the Compara oracle. VGAE sees development sequence counts and an unlabelled kNN graph only, never targets or ZSV.
 - Replay all predictions before matched deletion. Remove controls from train-only families and record remaining GC distance and zero-exposure panels.
+- Distinguish neighbour averaging from projection and latent compression. The post hoc skip variant is exploratory and cannot be selected on ZSV.
