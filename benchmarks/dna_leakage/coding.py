@@ -12,6 +12,7 @@ import time
 import numpy as np
 
 from controls import macro_f1
+from compara import locus
 from quota import allocate_checked
 from stress import hashfrag
 from windows import Components
@@ -45,7 +46,7 @@ def protein_graph(aa,dest):
     return {i:uf.find(i) for i in range(len(aa))}
 
 
-def methods(seq,aa,oracle,dest):
+def methods(seq,aa,oracle,dest,chromosomes):
     yield "random",dict(enumerate(range(len(seq)))),0.
     controls={}
     for word,thresholds in ((7,(25,45)),(5,(15,20))):
@@ -58,6 +59,7 @@ def methods(seq,aa,oracle,dest):
     yield "translation",protein,time.perf_counter()-start
     yield "combined",union(protein,controls["hf_w7_t25"]),time.perf_counter()-start
     yield "oracle",oracle,0.
+    yield "chromosome",chromosomes,0.
 
 
 def kernel(aa):
@@ -113,7 +115,8 @@ def panel(rows,kind,idx,dest):
     np.savez_compressed(dest/"truth.npz",gene=[r["gene"] for r in rows],code=truth,
                         gc3=distal,visible=visible)
     for method,groups,elapsed in methods([dna[i] for i in dev],[aa[i] for i in dev],
-                                       {j:family[i] for j,i in enumerate(dev)},dest):
+                                       {j:family[i] for j,i in enumerate(dev)},dest,
+                                       {j:locus(rows[i])[0] for j,i in enumerate(dev)}):
         roles,info=allocate_checked(groups,seed)
         base=dict(kind=kind,panel=idx,seed=seed,method=method,**info,elapsed=elapsed)
         if not roles:

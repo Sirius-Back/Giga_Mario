@@ -27,7 +27,7 @@ RUNS = {
     "challenge": Experiment("shifted", SITE, ("1nn","kernel"), ("random","hashfrag","aligned")),
     "windows": Experiment("augmented_windows", SITE, ("1nn","mlp"), ("random","component")),
     "rescore": Experiment("augmented_windows", SITE, ("archive_rule","local_cnn"), ("component",)),
-    "coding": Experiment("orthology_proteins", ("family_code","distal_gc3"), ("aa_nn","aa_ridge","gc3_ols","gc3_ridge"), ("random","hashfrag","translation","combined","oracle")),
+    "coding": Experiment("orthology_proteins", ("family_code","distal_gc3"), ("aa_nn","aa_ridge","gc3_ols","gc3_ridge"), ("random","hashfrag","translation","combined","oracle","chromosome_out")),
     "local_sites": Experiment("augmented_windows", SITE, ("local_cnn","archive_rule"), ("random","component")),
     "rare": Experiment("augmented_windows", SITE, ("mlp",), ("random","component")),
     "upstream": Experiment("archived_pairs", SITE, ("1nn",), ("hashfrag_two_stage",)),
@@ -51,7 +51,7 @@ MODELS = {
 PLANNED = {
     "models": ["dilated_cnn","unet1d","bpnet","legnet","caduceus","nucleotide_transformer"],
     "sources": ["short_genomes","experimental_profiles","measured_expression"],
-    "splits": ["chromosome_out","ortholog_paralog_graph","vae_gcn"],
+    "splits": ["ortholog_paralog_graph","vae_gcn"],
 }
 
 

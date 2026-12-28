@@ -153,3 +153,5 @@ Run intervention.py --source compara --coding coding --out intervention. Indepen
 Run copies.py --out copies for 10 fixed panels and 0, 25, 50, 75 and 100 percent intentional exact val/test copies in train. Training size is fixed, queries are unchanged, ZSV remains isolated. The deterministic adenine rule is supplied to show saturation. It is not a learned result.
 
 See [protocol 0.3](PROTOCOL.md) for the frozen development conditions, future independent panel requirements, tolerances and simultaneous decision rule.
+
+For coding.py the chromosome arm assigns whole species/assembly/chromosome blocks among development rows. The same ZSV as all other arms is family-held and can share chromosome names with train. Filter overlapping closed coding spans before forming panels. The chromosome arm is a separate metadata control, excluded from sequence-only rankings.

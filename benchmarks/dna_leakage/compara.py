@@ -1,5 +1,6 @@
 """Curate independent human/mouse families from fixed Ensembl 113 downloads."""
 import argparse
+from bisect import bisect_left,insort
 from collections import defaultdict, Counter
 import csv
 import gzip
@@ -104,10 +105,34 @@ def keys(s):
     return {min(s[j:j+41],rev[len(s)-41-j:len(s)-j]) for j in range(len(s)-40)}
 
 
+def locus(record):
+    typ,assembly,chrom,left,right,strand=record["locus"].split(":")
+    if typ!="chromosome" or int(left)<1 or int(left)>int(right) or strand not in {"1","-1"}:
+        raise ValueError("Invalid closed span")
+    return (record["species"],assembly,chrom),int(left),int(right)
+
+
+def distinct_loci(records,taken):
+    additions=[]
+    for record in records:
+        key,left,right=locus(record)
+        spans=taken.get(key,[])
+        j=bisect_left(spans,(left,))
+        if (j and spans[j-1][1]>=left) or (j<len(spans) and spans[j][0]<=right):
+            return False
+        if any(c==key and a<=right and b>=left for c,a,b in additions):
+            return False
+        additions.append((key,left,right))
+    for key,left,right in additions:
+        insort(taken.setdefault(key,[]),(left,right))
+    return True
+
+
 def select(uf,edges,records,cap):
     # At most one pair per connected component across both tasks and all folds.
     chosen=defaultdict(list)
     used,seen,peptides=set(),set(),set()
+    taken={}
     rng=random.Random(1427)
     candidates=sorted(edges)
     rng.shuffle(candidates)
@@ -122,6 +147,8 @@ def select(uf,edges,records,cap):
                 continue
             words=keys(a["dna"])|keys(b["dna"])
             if words&seen or {a["aa"],b["aa"]}&peptides:
+                continue
+            if not distinct_loci((a,b),taken):
                 continue
             used.add(group)
             seen.update(words)

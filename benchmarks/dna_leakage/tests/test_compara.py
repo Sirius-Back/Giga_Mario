@@ -17,6 +17,8 @@ class Compara(unittest.TestCase):
         x={("a","1"):dict(dna="A"*300,aa="K"*100),
            ("b","2"):dict(dna="C"*300,aa="P"*100),
            ("c","3"):dict(dna="ACG"*100,aa="T"*100)}
+        for i,k in enumerate(x):
+            x[k].update(species='test',locus=f'chromosome:test:{i}:10:30:1')
         a,b,c=x
         groups=select(u,{(a,b):("paralog","12",50),(b,c):("ortholog","23",60)},x,10)
         self.assertEqual(len(groups["paralog"]),1)
