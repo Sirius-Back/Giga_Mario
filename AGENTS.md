@@ -119,3 +119,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Use one exclusion list across all versions, preserve all original ZSV IDs, and check remaining components before training. An incomplete run is excluded in full.
 - Keep inherited and rescanned masks as different outcomes. Original masks and logged edit replays must agree before fitting.
 - For retrospective strata reproduce the source ID order including ties. Use explicit stable ordering in new audits.
+- Never feed Compara family labels into sequence-only splitters. Freeze families across replicate panels, verify exact translations and quarantine identical prefixes, strand matches and shared 41-mers across families.
