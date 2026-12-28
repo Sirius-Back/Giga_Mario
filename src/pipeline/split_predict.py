@@ -280,6 +280,7 @@ def _run_hashfrag_split_predict(
     p_test: float | None,
     threads: int,
     force: bool,
+    hashfrag_validation: str,
 ) -> Path:
     """hashFrag path: MARKED → orthogonal homology splits → split.csv."""
     from src.splits.hashfrag import run_hashfrag_split_assign
@@ -299,6 +300,7 @@ def _run_hashfrag_split_predict(
     summary = run_hashfrag_split_assign(
         outdir=outdir,
         marked=Path(fna_root),
+        hashfrag_validation=hashfrag_validation,
         threshold=float(threshold),
         id_csv=Path(id_csv),
         fold_csv=Path(fold_csv) if fold_csv else None,
@@ -735,6 +737,7 @@ def run_split_predict(
     gcn_model: str | None = None,
     gcn_vgae_root: Path | None = None,
     gcn_force_retrain: bool = False,
+    hashfrag_validation: str = "legacy",
 ) -> Path:
     """
     Write `{outdir}/split.csv` with columns ID|train_test|fold.
@@ -823,6 +826,7 @@ def run_split_predict(
         if fold_csv is None:
             warnings.warn("Warning: folds are not included", UserWarning, stacklevel=2)
         return _run_hashfrag_split_predict(
+            hashfrag_validation=hashfrag_validation,
             outdir=outdir,
             seed=seed,
             id_csv=id_csv,
@@ -1093,6 +1097,7 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="hashFrag homology score threshold (-t); required for type=hashfrag",
     )
+    p.add_argument("--hashfrag-validation", choices=("legacy", "group"), default="legacy")
     p.add_argument(
         "--p-train",
         type=float,
@@ -1365,6 +1370,7 @@ def main(argv: list[str] | None = None) -> int:
         custom_label_column=args.custom_label_column,
         threshold=args.threshold,
         p_train=args.p_train,
+        hashfrag_validation=args.hashfrag_validation,
         p_test=args.p_test,
         threads=int(args.threads),
         force=bool(args.force),

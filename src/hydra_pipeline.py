@@ -245,6 +245,7 @@ def _run_stages(cfg: DictConfig, *, cli_overrides: set[str] | None = None) -> in
             cluster_method=cluster_method,
             threshold=threshold,
             p_train=p_train,
+            hashfrag_validation=str(cfg.get("hashfrag_validation", "legacy")),
             p_test=p_test,
             threads=threads,
             force=force_split,

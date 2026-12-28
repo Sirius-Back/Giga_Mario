@@ -123,3 +123,5 @@ python -m pytest -q tests
 ```
 
 Integration tests read prokaryotes/{gtf,mpra,expr_file_mappings.csv} and output/pipeline_prok from the repository root. Check the original inputs and their matching saved splits before attempting a full reproduction. Generated placeholder files would invalidate these tests.
+
+The hashFrag pipeline accepts `--hashfrag-validation group` or Hydra `hashfrag_validation=group`. This uses the same canonical block shuffle and seed as the paired replay, leaving test and ZSV unchanged. It rejects missing assignments, group crossings and validation overshoot beyond one percent of the train pool (minimum allowance one row). Legacy remains the default. Use fresh output directories to avoid reusing unrelated homology results.

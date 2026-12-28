@@ -45,6 +45,7 @@ log_transform: false
 threshold: null
 # Optional hashFrag train/test proportions (must sum to 1); null → Caduceus-like defaults
 p_train: null
+hashfrag_validation: legacy
 p_test: null
 # BLAST threads for split=hashfrag (null → 2 * n_devices); also kmer feature threads
 threads: null
