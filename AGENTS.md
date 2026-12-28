@@ -140,3 +140,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Separate annotation-assisted MGI groups from the Compara oracle. VGAE sees development sequence counts and an unlabelled kNN graph only, never targets or ZSV.
 - Replay all predictions before matched deletion. Remove controls from train-only families and record remaining GC distance and zero-exposure panels.
 - Distinguish neighbour averaging from projection and latent compression. The post hoc skip variant is exploratory and cannot be selected on ZSV.
+- Before promoter training verify assembly digests and cDNA start concordance. Exclude linked families as a unit and report lost external records.
