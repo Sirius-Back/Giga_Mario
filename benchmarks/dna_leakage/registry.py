@@ -16,6 +16,7 @@ class Experiment(NamedTuple):
 SITE = ("seq2site",)
 ALL = ("seq2seq", "seq2site", "seq2expression", "seq2function")
 RUNS = {
+    "external_fit": Experiment("unseen_target_promoters", ("atac","ctcf"), ("tissue_mlp","nt_pre","nt_random","cad","cad_random"), ("naive","family","hf_w7_t25","family_gc")),
     "tissue_fit": Experiment("human_mouse_promoters", ("atac","ctcf"), ("tissue_mlp",), ("naive","family","hf_w7_t25","hf_w5_t20","hf_w7_t45","hf_w7_t60")),
     "k562_train": Experiment("K562", ("mpra","chip","atac"), ("legnet","bpnet"), ("random","hashfrag","union")),
     "new_domain": Experiment("unseen_domain", ("seq2expression",), ("support_ols","support_nn"), ("random","hashfrag","aligned","oracle")),
@@ -49,6 +50,10 @@ RUNS = {
     "replay_site": Experiment("archived_pairs", SITE, ("1nn","mlp"), ("saved","fixed_test")),
 }
 MODELS = {
+    "nt_pre": "Frozen NT-v2-50m with supervised head",
+    "nt_random": "Untrained NT-v2-50m with supervised head",
+    "cad": "Frozen Caduceus-PH with supervised head",
+    "cad_random": "Untrained Caduceus-PH with supervised head",
     "tissue_mlp": "Single or joint four-tissue peak detection per assay",
     "legnet": "Public MPRA-LegNet for K562 reporter activity",
     "bpnet": "BPNet-lite for CTCF and ATAC enrichment",
@@ -78,7 +83,7 @@ MODELS = {
     "kernel": "Kernel ridge on direct positional matches",
 }
 PLANNED = {
-    "models": ["caduceus","nucleotide_transformer"],
+    "models": ["caduceus_finetuned","nucleotide_transformer_finetuned"],
     "sources": ["short_genomes"],
     "splits": ["paralog_graph"],
 }
