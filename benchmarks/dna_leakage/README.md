@@ -282,3 +282,5 @@ Before generating new outcomes run confirm_choice.py --out RUN/fresh --choice RU
 The few-label script must run as a CLI. The target library reader checks equality of averaged labels across reverse orientations before matching.
 
 After verified replay, run profile_check.py --root RUN/unique --out RUN/unique/shape. Independently compute squared SciPy Jensen-Shannon distances per normalized nonempty profile. Compare with mean normalized training shape and uniform, reporting the number of fits that beat each comparator.
+
+See [request register](REQUESTS.md) for links between experiments and the project backlog.
