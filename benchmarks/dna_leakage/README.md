@@ -350,3 +350,5 @@ Use external_head_boot.py --root R08 --model MODEL --out R08/boot_MODEL --worker
 Run external_sixty.py --root R08 --out R08/sixty. Reuse 7/60 eligibility from R07 and 20 frozen source orders, with the original 550 training size. Use 10000 paired family draws for the selected 7/60 minus annotation contrast only.
 
 Run external_context.py --root R08 --out R08/context. Both reference and query windows widen symmetrically at the original 300 bp midpoint. The zero and 128 bp shift columns are coordinate exposure scenarios. No extended sequence is used and no pretraining or homology clearance is inferred.
+
+Use matched_protocol.py --root R08 --out R08/matched after both frozen encoder screens. It verifies all 90 ordered assignments, cross-role flanks and training histories. Width, scoring, optimizer, normalization and exposure scope are protocol declarations. The unknown pretraining status is a conservative common ceiling. Effective receptive field and FLOPs can differ. This checks supplied settings, not model internals.
