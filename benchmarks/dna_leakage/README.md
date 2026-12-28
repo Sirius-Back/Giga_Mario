@@ -100,3 +100,5 @@ Run `python "$B/coordinates.py" --root "$REALISTIC" --out runs/corrected` on Lin
 ## Minimal dispatcher
 
 Run `python "$B/registry.py" --list` for the supported source, task, model and split sets of each experiment. Use `python "$B/registry.py" controls --out runs/controls` to execute. Task-specific controls run only on compatible heads. `PLANNED` is a backlog, excluded from executable combinations. Source adapters build arrays, splitters assign IDs, models see training labels only, and zsv.py checks isolation and computes signed gaps. Existing archive adapters stay separate. Tests live under `tests/` in this directory.
+
+Run `python cyclic.py --challenge RUN/challenge --out RUN/cyclic`. All 100 rotations enter the direct 1-NN score. Grouping also checks the opposite strand, with at least 50 matching bases. The rows have an inherited random vector independent of the chosen origin. This quadratic control is specific to the circular simulation.

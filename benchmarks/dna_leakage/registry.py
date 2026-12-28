@@ -21,6 +21,7 @@ RUNS = {
     "matched": Experiment("random", SITE, ("mlp",), ("absent","present")),
     "leave_out": Experiment("random", SITE, ("1nn","kernel"), ("row","row_matched","family")),
     "stress": Experiment("random", SITE, ("1nn",), ("random","hashfrag","pangenome","aligned","oracle")),
+    "cyclic": Experiment("shifted", SITE, ("cyclic_1nn",), ("random","hashfrag","aligned","cyclic")),
     "challenge": Experiment("shifted", SITE, ("1nn","kernel"), ("random","hashfrag","aligned")),
     "windows": Experiment("augmented_windows", SITE, ("1nn","mlp"), ("random","component")),
     "rare": Experiment("augmented_windows", SITE, ("mlp",), ("random","component")),
@@ -32,6 +33,7 @@ MODELS = {
     "1nn": "Exact Hamming nearest neighbor",
     "mlp": "One-hot feedforward network, architecture fixed per experiment",
     "local_cnn": "Three width-seven convolutions",
+    "cyclic_1nn": "Maximum direct matches over circular shifts",
     "kernel": "Kernel ridge on direct positional matches",
 }
 PLANNED = {

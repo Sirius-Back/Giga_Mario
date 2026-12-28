@@ -105,3 +105,4 @@ More `splits/*.md` files will be added; keep this structure.
 - For aligned-similarity claims require a shifted-origin negative control, an independent panel and a learner beyond 1-NN. If the learner loses sensitivity after a shift, interpret family overlap independently of the gap.
 - Evaluate LOO against family deletion with an equal-budget control. Log contamination injections separately from valid ZSV. For fold-wise predictions use disjoint test and ZSV families and no threshold selection.
 - Register every active benchmark in registry.py and put regression tests under benchmarks/dna_leakage/tests. Report planned or incompatible combinations explicitly. Run the critical CLI examples and the main suite separately before integration.
+- Use cyclic identity only on synthetic circular controls. Reuse fixed folds and report infeasible allocations.
