@@ -111,3 +111,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Verify weights and every saved 50k prediction for each stream policy. Compare archived nearest-neighbour metrics only for historical labels.
 - Run both benchmark and repository tests. Report missing archive fixtures explicitly and keep failed integration cases visible.
 - For new hashFrag comparisons opt into hashfrag_validation=group and audit ancestry separately. Reproduce historical runs explicitly with legacy. Never divide a group to satisfy a quota.
+- Compare native allocator quotas in tokens and forward records. Preserve input order, verify strand mappings and report the symmetric difference in test IDs.

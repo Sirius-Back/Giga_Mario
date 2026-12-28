@@ -125,3 +125,5 @@ python -m pytest -q tests
 Integration tests read prokaryotes/{gtf,mpra,expr_file_mappings.csv} and output/pipeline_prok from the repository root. Check the original inputs and their matching saved splits before attempting a full reproduction. Generated placeholder files would invalidate these tests.
 
 The hashFrag pipeline accepts `--hashfrag-validation group` or Hydra `hashfrag_validation=group`. This uses the same canonical block shuffle and seed as the paired replay, leaving test and ZSV unchanged. It rejects missing assignments, group crossings and validation overshoot beyond one percent of the train pool (minimum allowance one row). Legacy remains the default. Use fresh output directories to avoid reusing unrelated homology results.
+
+Run `python "$B/upstream.py" --paired "$PAIRED" --out runs/upstream`. Replay the official allocation twice at 90/10, seed 42, on all archived group tokens then on the remaining pool. Report forward IDs only. Benchmark both historical and independent labels with exact 1-NN. Search and grouping are held fixed.

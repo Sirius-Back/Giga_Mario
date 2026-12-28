@@ -26,6 +26,7 @@ RUNS = {
     "challenge": Experiment("shifted", SITE, ("1nn","kernel"), ("random","hashfrag","aligned")),
     "windows": Experiment("augmented_windows", SITE, ("1nn","mlp"), ("random","component")),
     "rare": Experiment("augmented_windows", SITE, ("mlp",), ("random","component")),
+    "upstream": Experiment("archived_pairs", SITE, ("1nn",), ("hashfrag_two_stage",)),
     "replay_site": Experiment("archived_pairs", SITE, ("1nn","mlp"), ("saved","fixed_test")),
 }
 MODELS = {
