@@ -270,3 +270,5 @@ Exploratory adaptation after unique replay. Run few_labels.py --root RUN/unique 
 Run nested_pairs.py --source RUN/nine --results RUN/nine_coding --out RUN/nine_small. Reuse clade.py and nine_contrasts.py for RUN/small_coding and RUN/small_effects. Select 32 development and eight external paralogue pairs per panel in original random order. The exact feasibility check tests the original bounds.
 
 Run gc_diagnosis.py --source RUN/nine_coding --out RUN/gc_qc. Compare training and ZSV errors of both OLS and residual ridge with the training mean. Inspect shifts in observed GC3 and the correlation of the upstream and downstream segments within each panel. Do not select by ZSV.
+
+Post hoc scale check after weak external activity prediction. Run mpra_scale.py --root RUN/unique --out RUN/unique/scale. Freeze each LegNet. Use 256 additional measured inserts per panel, one per component of size at most 25, disjoint across panels and excluded from the entire original analysis. Fit intercept and slope by least squares. The four methods share calibration loci within panel. Report the extra label budget explicitly.

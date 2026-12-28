@@ -178,3 +178,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Use only common training inserts as labelled target support. Distinguish cell-context, laboratory and replicate transfer from simulated population transfer.
 - Do not drop infeasible historical attempts. Report the nested size sensitivity separately without counting its families twice.
 - Audit all panel-specific GC3 null failures at fixed panel membership before interpreting pooled gains.
+- Retain epoch 20 uncalibrated estimates as primary. Report extra calibration labels and predictor attenuation separately.
