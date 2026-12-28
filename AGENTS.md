@@ -207,3 +207,4 @@ More `splits/*.md` files will be added; keep this structure.
 - For the new tissue audit exclude every 0.6 role and prior homologous family. Keep historical development and unseen target components distinct. Apply NEW_FAMILIES.md before reading scores.
 - Report external-family rather than unseen-genome inference for DNA language models. Validate frozen file digests and average strands before fitting heads.
 - Validate all SHA-256 pins for exact length before submitting encoder jobs.
+- Require the CPU scan to agree with the reference through all 16 layers before extracting any Caduceus-PH representation. Never claim pretraining isolation on human sequence.
