@@ -219,3 +219,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Retain 7/25 as locked. Label the paper-informed 7/60 follow-up exploratory on already scored families. Distinguish shared allocation from a native workflow.
 - Rebuild groups when increasing input width. A coordinate screen only provides an upper bound on the number of clean queries. Include both flanks and the maximum shift on both sides.
 - Run matched_protocol.matched before a paired comparison and audit_coordinates on the entire input plus possible shifts. Separate native and matched protocols. Unknown pretraining overlap limits claims to supervised roles.
+- Report a mixed test by candidate similarity and observed kin. A within-query association across reused source orders is descriptive and cannot identify the effect of replacing one row.
