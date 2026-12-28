@@ -258,3 +258,5 @@ Use Roman I through XXI and Y on GAculeatus_UGA_version5. Exclude unplaced JACDQ
 Run clade.py on RUN/nine as source, with output RUN/nine_coding. Then run nine_contrasts.py --source RUN/nine_coding --out RUN/nine_effects. Pair 20 technical repeats by seed before giving each independent panel equal weight. Primary candidate combines protein edges with 7/25. Compare against both hashFrag 7/25 and 5/20. Other comparisons are descriptive. Positive reductions denote lower exposure, lower error or smaller gaps as labelled. Family code is a negative transfer control.
 
 Run uncapped.py --root RUN --out RUN/uncapped after graph creation. Re-query any K562 survey records with 500 hits, allowing up to the database size in both orientations. Inspect the threshold-45 additions and invalidate results if any cross components.
+
+The uncapped check writes Python integer counts. Ignore any output missing its manifest, including the first failed attempt.

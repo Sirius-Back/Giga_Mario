@@ -47,7 +47,7 @@ def run(root,out):
     if sorted(n)!=saturated:
         raise ValueError("Query mismatch")
     rows=[dict(query=i,reported=n[i],added=len(new[i]-old[i]),lost=len(old[i]-new[i]),
-               crossing=sum(group[j]!=group[i] for j in new[i])) for i in saturated]
+               crossing=sum(bool(group[j]!=group[i]) for j in new[i])) for i in saturated]
     save(out,rows,source=meta["scores_sha256"],tested=len(rows),limit=len(records)*2,
          **{k:sum(r[k] for r in rows) for k in ("added","lost","crossing")})
     if any(r["crossing"] for r in rows):

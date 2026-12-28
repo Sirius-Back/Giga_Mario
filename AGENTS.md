@@ -172,3 +172,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Validate species-specific chromosome labels against assembly headers before family sampling.
 - Average matched assignment seeds within panels and report coverage even if some quota attempts failed.
 - Screen capped survey hits again using uncapped reporting before accepting isolation.
+- Never accept a partially written survey audit unless its signed score manifest verifies.
