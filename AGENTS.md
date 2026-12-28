@@ -177,3 +177,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Use unique/ as the experiment root for all reported K562 training and replay. Require exact strand-independent uniqueness across all roles.
 - Use only common training inserts as labelled target support. Distinguish cell-context, laboratory and replicate transfer from simulated population transfer.
 - Do not drop infeasible historical attempts. Report the nested size sensitivity separately without counting its families twice.
+- Audit all panel-specific GC3 null failures at fixed panel membership before interpreting pooled gains.
