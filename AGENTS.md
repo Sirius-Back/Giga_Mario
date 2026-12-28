@@ -206,3 +206,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Treat the twenty pooled source permutations as dependent sensitivity checks. Lock the network initialization and target cohorts, and disclose the capacity of each pool.
 - For the new tissue audit exclude every 0.6 role and prior homologous family. Keep historical development and unseen target components distinct. Apply NEW_FAMILIES.md before reading scores.
 - Report external-family rather than unseen-genome inference for DNA language models. Validate frozen file digests and average strands before fitting heads.
+- Validate all SHA-256 pins for exact length before submitting encoder jobs.
