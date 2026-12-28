@@ -80,3 +80,7 @@ Report ZSV and G = validation − ZSV per task and head. For losses use ZSV − 
 ## Rare sites
 
 `python "$B/rare.py" --root "$REALISTIC" --windows runs/windows --out runs/rare` reloads the 20 MLPs and fits matched versions with positive weight equal to the negative/positive ratio in train. Check every hard prediction against the saved checkpoint. Requires scikit-learn. The decision threshold remains 0.5. AP is average precision with prevalence as reference. Validation rows carry the primary gap, test rows the secondary gap.
+
+## Fixed-origin stress test
+
+`OPENBLAS_NUM_THREADS=1 python "$B/stress.py" --out runs/stress` uses hashFrag 1.0.2 with BLAST+, and builds the native pangenome module. Each of five seeds has 1,000 pairs at each of three substitution probabilities. Parents and masks are shared across rates. Hold 200 pairs out before clustering. Shuffle row order. Compare official hashFrag search, processing and grouping modules (words 7,11 and thresholds 25,45,60), pangenome k=15,21, and exhaustive gapless direct/RC identity components (50%,60%,70%). Only oracle sees family labels. Assign groups identically with a one-point size tolerance. Score 1-NN on random inherited masks. Train resubstitution is trivial. Seeds 401–405 are exploratory. Fixed coordinates favor aligned identity and the prediction model uses the same geometry, so inspect known-family purity independently. Exact dense identity costs quadratic space. Do not extrapolate to unaligned inputs, select thresholds on ZSV or claim full upstream workflow results.
