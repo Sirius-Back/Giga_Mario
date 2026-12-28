@@ -113,3 +113,4 @@ More `splits/*.md` files will be added; keep this structure.
 - For new hashFrag comparisons opt into hashfrag_validation=group and audit ancestry separately. Reproduce historical runs explicitly with legacy. Never divide a group to satisfy a quota.
 - Compare native allocator quotas in tokens and forward records. Preserve input order, verify strand mappings and report the symmetric difference in test IDs.
 - Compare a rule audit with learned models separately. Keep the 0.5 cutoff primary and calibrate diagnostic cutoffs on internal validation only.
+- Use quota.allocate_checked before new benchmark fits. Track actual and target sizes, largest block, prevalence and infeasibility. Never reroute a failed quota to a row split.

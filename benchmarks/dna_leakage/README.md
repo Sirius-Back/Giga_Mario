@@ -129,3 +129,5 @@ The hashFrag pipeline accepts `--hashfrag-validation group` or Hydra `hashfrag_v
 Run `python "$B/upstream.py" --paired "$PAIRED" --out runs/upstream`. Replay the official allocation twice at 90/10, seed 42, on all archived group tokens then on the remaining pool. Report forward IDs only. Benchmark both historical and independent labels with exact 1-NN. Search and grouping are held fixed.
 
 Run `python "$B/local_sites.py" --root runs/corrected --windows runs/corrected_windows --out runs/local_sites`. On corrected chr22 at 0.10, verify every original against the archived forward rule. Inspect disagreement in descendants separately. Fit three width-seven layers with 32 channels for 12 epochs, ordinary and weighted, seed 1419. Threshold 0.5 is primary. A validation-tuned operating point is diagnostic only.
+
+For new panels quota.py rejects empty roles, deviations beyond 1 percentage point (one record minimum) and missing binary classes when supplied. SBS assigns whole blocks with global record quotas and per-stratum tie breaking. One- and two-block outputs are retained for upstream visualization only and rejected for benchmarking.
