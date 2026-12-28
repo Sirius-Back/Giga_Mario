@@ -151,3 +151,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Preserve internal dots in invertebrate IDs. Audit components again whenever taxa are added.
 - Check transfer skill and training recovery separately for each eligible clade. Preserve all failed assignments.
 - Report calibration intervals on paired differences in gaps and check train fit separately from transfer.
+- Inspect predictive variance, mean bias and covariance before attributing a negative regression gap to leakage.
