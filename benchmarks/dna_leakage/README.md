@@ -286,3 +286,5 @@ After verified replay, run profile_check.py --root RUN/unique --out RUN/unique/s
 See [request register](REQUESTS.md) for links between experiments and the project backlog.
 
 tissue_data.py --root INPUT --hg38 hg38.2bit --mgi HOM_MouseHumanSequence.rpt --out tissue. INPUT contains mm10.2bit, hg38.refseq.gz and mm10.refseq.gz (UCSC ncbiRefSeqCurated.txt.gz), experiment JSON and accession.bed.gz from ENCODE. See tracks.tsv. Select the longest spliced NM transcript listed for each unique MGI pair by exact symbol and accession. Measure overlap of 300 bp oriented TSS windows with released IDR calls. Human chromosome 22 is excluded.
+
+Run tissue_panels.py --root RUN --out RUN/panels with 0.3–0.5 as sibling directories. Require both MGI class and high-confidence Ensembl one-to-one orthology. Block nine-species graph components, canonical 41-mers and distances below 1 kb between windows. Sample one pair per block, reserve up to five panels of 1,000 pairs with one fifth external. The first 20% must be absent from prior family registries and K562 overlap checks. Prior families may occur only in development.

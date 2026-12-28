@@ -186,3 +186,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Report scalar skill and profile shape skill independently. Do not rank BPNet profile transfer when it fails the mean-profile comparator.
 - Maintain REQUESTS.md alongside the Vikunja task history. Record uncovered requests and defects before interpreting evidence.
 - For tissue panels verify primary assemblies, curated transcripts, track processing and MD5. Screen family identity before splitting. A peak call is a binary endpoint.
+- For the tissue comparison exclude prior connected families from ZSV. Reserve identical evaluation queries across interventions. Do not mix tissue or direction counts into the panel count.
