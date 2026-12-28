@@ -197,3 +197,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Before reporting tissue scores, check every candidate pool, failed quota, first match and support permutation with tissue_replay.py. Require exact cohort membership and per-assay Brier replay within 1e-12.
 - Permute only the auxiliary block on training rows. Report the unmodified assay only. Keep the matching threshold on all eight outputs.
 - Record each regularization arm separately. Select checkpoints only on ordinary target validation or source support counterparts. Keep a fixed-budget baseline and never use ZSV for selection.
+- Compute discrimination before adapting. Retain one-class strata without imputing AUC. Separate between-species prevalence shifts from excess loss on individual loci.
