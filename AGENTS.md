@@ -115,3 +115,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Compare a rule audit with learned models separately. Keep the 0.5 cutoff primary and calibrate diagnostic cutoffs on internal validation only.
 - Use quota.allocate_checked before new benchmark fits. Track actual and target sizes, largest block, prevalence and infeasibility. Never reroute a failed quota to a row split.
 - Freeze ZSV using source information alone. Fail on any new post-augmentation link to development. Never select a different holdout in response to a score.
+- Do not use the historical chr22 ZSV to rank methods. Deduplicate development inputs on both strands, restore membership before assigning groups, and retain every failed setting.

@@ -133,3 +133,5 @@ Run `python "$B/local_sites.py" --root runs/corrected --windows runs/corrected_w
 For new panels quota.py rejects empty roles, deviations beyond 1 percentage point (one record minimum) and missing binary classes when supplied. SBS assigns whole blocks with global record quotas and per-stratum tie breaking. One- and two-block outputs are retained for upstream visualization only and rejected for benchmarking.
 
 Run windows.py with --source-first on corrected inputs. Only source windows and the planned number of records enter grouping and allocation. Descendants can veto a run. The same ZSV IDs apply across all levels and policies. Without this option the historical retrospective audit remains available.
+
+Run audit_mmseqs.py --root corrected --old realistic_panel --windows source_first --out audit_mmseqs. Keep all historical roles as diagnostics. For each of five corrected levels, remove the source-first ZSV, collapse exact/RC sequences, run identity/coverage (0.8,0), (0.8,0.8), (0.9,0.8), expand groups and require the 81/10/9 train/test/val quotas. No ranking by holdout score.
