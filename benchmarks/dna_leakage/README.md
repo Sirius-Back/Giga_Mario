@@ -260,3 +260,5 @@ Run clade.py on RUN/nine as source, with output RUN/nine_coding. Then run nine_c
 Run uncapped.py --root RUN --out RUN/uncapped after graph creation. Re-query any K562 survey records with 500 hits, allowing up to the database size in both orientations. Inspect the threshold-45 additions and invalidate results if any cross components.
 
 The uncapped check writes Python integer counts. Ignore any output missing its manifest, including the first failed attempt.
+
+Superseding K562 protocol. First use the original folds solely as the screening graph and name the validated cap audit uncapped_full. Run unique_loci.py --root RUN --out RUN/unique/assays. Check the reference orientation, activity and all four profiles at every repeated locus. Take the first representative in the frozen random order and retain the original graph closure. Only the subsequent unique panels count as primary.

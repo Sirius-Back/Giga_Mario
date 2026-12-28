@@ -173,3 +173,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Average matched assignment seeds within panels and report coverage even if some quota attempts failed.
 - Screen capped survey hits again using uncapped reporting before accepting isolation.
 - Never accept a partially written survey audit unless its signed score manifest verifies.
+- rev=0 still contains separate reverse-oriented IDs. Enforce one coordinate and one canonical 200-mer per insert before selecting K562 panels.
