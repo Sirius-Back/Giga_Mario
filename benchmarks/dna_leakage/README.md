@@ -155,3 +155,5 @@ Run copies.py --out copies for 10 fixed panels and 0, 25, 50, 75 and 100 percent
 See [protocol 0.3](PROTOCOL.md) for the frozen development conditions, future independent panel requirements, tolerances and simultaneous decision rule.
 
 For coding.py the chromosome arm assigns whole species/assembly/chromosome blocks among development rows. The same ZSV as all other arms is family-held and can share chromosome names with train. Filter overlapping closed coding spans before forming panels. The chromosome arm is a separate metadata control, excluded from sequence-only rankings.
+
+Run identity.py --source compara --coding coding --out identity. Use the smaller of the two full-protein identities reported by Compara, not local identity. Upper edges are exclusive, except at 100%. For each feasible allocation count intact pairs in inferred groups and rows sharing a component with a different annotated family. Other-family links are not proven biological false positives.
