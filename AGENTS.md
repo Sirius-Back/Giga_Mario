@@ -229,3 +229,4 @@ More `splits/*.md` files will be added; keep this structure.
 - On nodes without g++ stage the portable PH build with a pinned manifest and retain the numerical reference check on the worker. Use a new output directory for each retry and preserve failed logs.
 - Keep inspected cohorts separate from the prospective PH replication. Enforce the predefined track, donor, exposure, composition and power requirements in REPLICATION.md. Record infeasible designs and amendments explicitly.
 - Keep the ENCODE tissue and primary-cell screens separate. Count distinct biological replicates inside each released file and report audit exclusions before processing peak labels. Do not combine donors ad hoc.
+- Bound the number of eligible new test pairs before running the replication. Count unused gene families before merging into blocks. Do not recover nominal power by resampling donors or transcripts of a used gene.
