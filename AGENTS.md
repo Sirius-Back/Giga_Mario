@@ -228,3 +228,4 @@ More `splits/*.md` files will be added; keep this structure.
 - In a random-encoder sensitivity analysis pin the seed and verify distinct feature matrices and model digests. Cross each encoder draw with identical supervised seeds and roles. Summarize the spread across encoders separately from head initialization.
 - On nodes without g++ stage the portable PH build with a pinned manifest and retain the numerical reference check on the worker. Use a new output directory for each retry and preserve failed logs.
 - Keep inspected cohorts separate from the prospective PH replication. Enforce the predefined track, donor, exposure, composition and power requirements in REPLICATION.md. Record infeasible designs and amendments explicitly.
+- Keep the ENCODE tissue and primary-cell screens separate. Count distinct biological replicates inside each released file and report audit exclusions before processing peak labels. Do not combine donors ad hoc.
