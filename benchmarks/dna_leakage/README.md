@@ -202,3 +202,5 @@ Run tss.py --source promoters --inputs INPUTS --out tss then rna_audit.py --sour
 Run global_heads.py --out global_heads. Five new fixed panels with seeds 14570–14574. Two local convolutions feed a global dense readout. Use Adam 0.001, batches of 32 and 60 epochs. Compare first train macro-F1 ≥0.995 on every active task and final budget. The auxiliary target is an adenine rule with loss weight 0.25, 1 or 4, or independent row noise at weight 1. Independent encoders have separate parameters and identical starting values.
 
 Use `python quota_check.py --run RUN --out OUT` on expression or TSS groups. A feasible count does not guarantee both species in training. Pair only panels with complete repeats on both sides.
+
+Run `python balance.py --source PROMOTERS --run TSS --out OUT` after exact quota checks. For MGI, 7/25 and 5/20 compare first feasible assignment vs minimum squared standardized mean deviations of species, GC and CpG fractions and squared fractions over 32 proposals. Keep groups intact and exclude impossible panels in pairs. This exploratory sensitivity is distinct from the original allocator.

@@ -144,3 +144,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Use nucleotide rather than peptide features on TSS windows. Report the exact retained panel and any changes relative to coding experiments.
 - Compare every active global CNN head at the same criterion. Preserve unmatched arms and verify independent encoders reproduce single-task controls.
 - Audit indivisible 80/10/10 quotas exactly and restrict all partial comparisons to common panels.
+- Use development covariates only for allocation. Compare balancing with its own first feasible proposal.
