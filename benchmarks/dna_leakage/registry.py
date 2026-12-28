@@ -16,6 +16,8 @@ class Experiment(NamedTuple):
 SITE = ("seq2site",)
 ALL = ("seq2seq", "seq2site", "seq2expression", "seq2function")
 RUNS = {
+    "mixed_graph": Experiment("synthetic_families", ("family_code",), ("k4_nn",), ("random","oracle","hashfrag","k4","vgae")),
+    "balance": Experiment("unseen_promoters", ("tissue_rna","family_code"), ("nt_nn","nt_ridge","promoter_ridge","species_mean"), ("mgi","hashfrag")),
     "controls": Experiment("random", ALL[:3], ("lookup","gc_ols","1nn"), ("absent","present")),
     "train_probe": Experiment("random", SITE, ("mlp","local_cnn"), ("absent","present")),
     "copies": Experiment("intentional_copies", SITE, ("1nn","known_rule"), ("exposure_fraction",)),
@@ -38,6 +40,7 @@ RUNS = {
     "replay_site": Experiment("archived_pairs", SITE, ("1nn","mlp"), ("saved","fixed_test")),
 }
 MODELS = {
+    "k4_nn": "Forward 4-mer cosine nearest neighbour",
     "lookup": "Shared substitution counts at fixed coordinates",
     "gc_ols": "Intercept and GC count",
     "1nn": "Exact Hamming nearest neighbor",
@@ -60,8 +63,8 @@ MODELS = {
 }
 PLANNED = {
     "models": ["dilated_cnn","unet1d","bpnet","legnet","caduceus","nucleotide_transformer"],
-    "sources": ["short_genomes","experimental_profiles","measured_expression"],
-    "splits": ["ortholog_paralog_graph","vae_gcn"],
+    "sources": ["short_genomes","experimental_profiles"],
+    "splits": ["paralog_graph"],
 }
 
 
