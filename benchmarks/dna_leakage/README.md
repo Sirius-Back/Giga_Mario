@@ -88,3 +88,7 @@ Report ZSV and G = validation − ZSV per task and head. For losses use ZSV − 
 ## Coordinate replay
 
 Run `python "$B/coordinates.py" --root "$REALISTIC" --out runs/corrected` on Linux with the archived script of the exact recorded digest. This checks every archived derivative, then uses the updated post-indel label indices under the identical per-record RNG state. Files are created in a new directory. Rerun windows.py and rare.py with that directory as root. The read-only reference inputs are linked. The original task is an inherited simulated mask, not a rescan of experimentally measured sites.
+
+## Independent stress follow-up
+
+`OPENBLAS_NUM_THREADS=1 python "$B/challenge.py" --out runs/challenge` repeats the 40% substitution case with seeds 501–505, hashFrag words 5,7 and thresholds 15,20,25, a fixed 50% aligned identity threshold, and row-random allocation. A second arm circularly shifts one family member by ten positions, retaining a family-specific output code. Use 1-NN and kernel ridge with exp(−15 × mismatch fraction), penalty 0.01 and fixed zero decision boundary on ±1 targets. All predictors use direct, gapless inputs and can miss the shifted relationship. The ancestry audit is independent. Count failed quotas explicitly.

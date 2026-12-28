@@ -37,7 +37,7 @@ def graph_groups(matches, cutoff):
     return {i:groups.find(i) for i in range(len(matches))}
 
 
-def hashfrag(d, seq, word):
+def hashfrag(d, seq, word, thresholds=(25,45,60)):
     from hashFrag.modules import process_blast_results_module, identify_homologous_groups_module
     d.mkdir()
     with (d/"panel.fa").open("w") as f:
@@ -50,7 +50,7 @@ def hashfrag(d, seq, word):
     hits = str(d/"hits.tsv")
     process_blast_results_module.run(SimpleNamespace(blastn_path=str(d/"hashFrag.blastn.out"),
         processed_blastn_path=hits,reward=1,penalty=-1,gapopen=2,gapextend=1))
-    for t in (25,45,60):
+    for t in thresholds:
         dest = d/f"groups{t}.tsv"
         identify_homologous_groups_module.run(SimpleNamespace(
             hits_path=hits, threshold=t, output_path=str(dest)))
