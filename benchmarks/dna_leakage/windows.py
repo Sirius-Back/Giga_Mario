@@ -59,7 +59,7 @@ class Components:
         self.parent[max(a, b)] = min(a, b)
 
 
-def components(paths, raw, org):
+def components(paths, raw, org, *, parents_only=False):
     records, _ = read_panel(paths[0])
     original = {r["pair_id"]:r["sequence"] for r in records.values() if r["role"] == "original"}
     uf = Components(original)
@@ -85,6 +85,8 @@ def components(paths, raw, org):
             k, s = r["pair_id"], r["sequence"]
             if len(s) != 256 or len(r["sites"]) != 256:
                 raise ValueError("Length mismatch")
+            if parents_only and r["role"] != "original":
+                continue
             if r["role"] == "original":
                 if original[k] != s:
                     raise ValueError("Original changed")
@@ -188,13 +190,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--source-first",action="store_true")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
     rows, digests = [], {}
     for org in ("human_chr22", "ecoli"):
         paths = [args.root/"panels"/f"{org}_damage_{level}.jsonl" for level in LEVELS]
-        groups = components(paths, args.root/"raw", org)
+        groups = components(paths[:1], args.root/"raw", org, parents_only=True) if args.source_first else components(paths, args.root/"raw", org)
         arms, seed = split_pair(groups, 4200)
+        if args.source_first:
+            # No derived bases or scores influence membership. Use descendants only to veto.
+            frozen = {i:r for i,r in arms["component"].items() if r=="zsv"}
+            audited = components(paths,args.root/"raw",org)
+            if set(groups)!=set(audited):
+                raise ValueError("ID drift")
+            if {audited[i] for i in frozen} & {g for i,g in audited.items() if i not in frozen}:
+                raise ValueError("Post-augmentation link crosses frozen ZSV")
+            (args.out/f"{org}_zsv.txt").write_text("".join(i+"\n" for i in sorted(frozen)))
         print(org, len(set(groups.values())), Counter(arms["component"].values()), flush=True)
         for level, path in zip(LEVELS, paths):
             digests[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
@@ -220,7 +232,7 @@ def main():
                                      **result))
                 print(dest.name, result, flush=True)
     import torch
-    save(args.out, rows, sha256=digests, torch=torch.__version__, train_seed=42)
+    save(args.out, rows, source_first=args.source_first, sha256=digests, torch=torch.__version__, train_seed=42)
 
 
 if __name__ == "__main__":

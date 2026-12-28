@@ -131,3 +131,5 @@ Run `python "$B/upstream.py" --paired "$PAIRED" --out runs/upstream`. Replay the
 Run `python "$B/local_sites.py" --root runs/corrected --windows runs/corrected_windows --out runs/local_sites`. On corrected chr22 at 0.10, verify every original against the archived forward rule. Inspect disagreement in descendants separately. Fit three width-seven layers with 32 channels for 12 epochs, ordinary and weighted, seed 1419. Threshold 0.5 is primary. A validation-tuned operating point is diagnostic only.
 
 For new panels quota.py rejects empty roles, deviations beyond 1 percentage point (one record minimum) and missing binary classes when supplied. SBS assigns whole blocks with global record quotas and per-stratum tie breaking. One- and two-block outputs are retained for upstream visualization only and rejected for benchmarking.
+
+Run windows.py with --source-first on corrected inputs. Only source windows and the planned number of records enter grouping and allocation. Descendants can veto a run. The same ZSV IDs apply across all levels and policies. Without this option the historical retrospective audit remains available.
