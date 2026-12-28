@@ -146,3 +146,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Audit indivisible 80/10/10 quotas exactly and restrict all partial comparisons to common panels.
 - Use development covariates only for allocation. Compare balancing with its own first feasible proposal.
 - Keep mixed graph panel seeds 14605–14609 held out from parameter choice. Count all pairs, including incorrect joins.
+- Require a separate external skill check for tissue specificity, including both species and assay versions.

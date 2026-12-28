@@ -206,3 +206,5 @@ Use `python quota_check.py --run RUN --out OUT` on expression or TSS groups. A f
 Run `python balance.py --source PROMOTERS --run TSS --out OUT` after exact quota checks. For MGI, 7/25 and 5/20 compare first feasible assignment vs minimum squared standardized mean deviations of species, GC and CpG fractions and squared fractions over 32 proposals. Keep groups intact and exclude impossible panels in pairs. This exploratory sensitivity is distinct from the original allocator.
 
 Run `python mixed_graph.py --out OUT` on synthetic controls. Ten independent panels per case, 200 families each, 40 external. First five development, last five held. Five assignments. Compare oracle, random, hashFrag 7/25 and 5/20, forward 4-mer mutual neighbours and the same VGAE adapter at seed 1447. Record pair errors and family-code retrieval using 4-mer 1-NN. These artificial signals test exposure only.
+
+Use `python profile_audit.py --source PROMOTERS --run TSS --out OUT` to replay the species-level train and external decomposition. Check agreement against pooled errors before reporting gains.
