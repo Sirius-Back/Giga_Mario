@@ -106,7 +106,7 @@ def main():
             checks = preflight(data)
             for arm in ARMS:
                 folder = args.out/f"{seed}_{int(exposure)}_{arm}"
-                for r in run_arm(data,panel[-1],seed,arm,folder,*,encoder=None,freeze=False):
+                for r in run_arm(data,panel[-1],seed,arm,folder):
                     rows.append(dict(seed=seed,exposure=int(exposure),**checks,**r))
                 print(folder.name,len(rows),flush=True)
     save(args.out,rows,torch=torch.__version__,target=TARGET,limit=LIMIT)

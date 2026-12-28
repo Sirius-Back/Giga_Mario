@@ -220,3 +220,5 @@ Run `python calibrate.py --out OUT` on seeds 14650–14669. Compare 512 equally 
 Run `python noise_audit.py --source CALIBRATE --out OUT`. Verify that the paired change in MSE gap equals the changes in prediction variance, squared mean error and negative twice the target covariance. The fixed target variance cancels.
 
 Run `python pretrain_control.py --baseline GLOBAL_HEADS --out OUT` on seeds 14570–14574. Fit only the adenine objective for 20 epochs on 1,024 random sequences disjoint in 16-mers from the full downstream panel. Transfer the encoder only, resetting both heads. Compare scratch, frozen and fine-tuned encoders on mask and shared1 with the same downstream order and budgets. Check every scratch result against global_heads. Keep failures to attain the joint training threshold.
+
+The syntax test compiles all benchmark modules even when optional runtime tests are skipped.
