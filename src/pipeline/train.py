@@ -10,6 +10,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from src.splits.common import link_or_copy
+
 from .common import (
     assert_matching_artifact_ids,
     ensure_dir,
@@ -135,7 +137,7 @@ def adapt_split_for_caduceus(
 def materialize_tiny_split(
     source_split: Path, *, outdir: Path, counts: dict[str, int]
 ) -> Path:
-    """Hardlink a deterministic real subset of a universal ``SPLIT`` tree."""
+    """Link a deterministic real subset of a universal ``SPLIT`` tree."""
     source_split = Path(source_split)
     if not (source_split / "FASTA").is_dir() or not (source_split / "PREDICT").is_dir():
         raise FileNotFoundError(f"Expected SPLIT tree at {source_split}")
@@ -166,11 +168,11 @@ def materialize_tiny_split(
         fieldnames = list(next(iter(predictions.values())).keys())
         for file in selected:
             row = predictions[file.stem]
-            _link_or_copy(file, destination / "FASTA" / source_fold / file.name)
+            link_or_copy(file, destination / "FASTA" / source_fold / file.name)
             source_prediction = source_predict_dir / file.name
             if not source_prediction.is_file():
                 raise FileNotFoundError(source_prediction)
-            _link_or_copy(
+            link_or_copy(
                 source_prediction, destination / "PREDICT" / source_fold / file.name
             )
             rows.append(row)
