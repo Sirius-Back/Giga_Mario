@@ -124,3 +124,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Store legacy scripts, source data and report downloads privately. Capture historical inputs once, verify digests and every aggregate against archived JSON from a clean checkout.
 - For the coding control remove only validation relatives, match same-species controls outside all evaluation families, and average repeats within each panel.
 - Exact copies are permitted only in named controls, verified by exposure counts. Never combine this curve with realistic estimates.
+- Read PROTOCOL.md before ranking splitters. Freeze a new confirmation cohort and record the commit before opening any scores. Prior panels remain exploratory.

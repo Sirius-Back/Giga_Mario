@@ -151,3 +151,5 @@ Run archive.py --capture DATA_ROOT --snapshot PRIVATE --out AUDIT once. From a c
 Run intervention.py --source compara --coding coding --out intervention. Independently validate the ID and role contract and recompute all predictions and scores. For each allocation, remove training relatives of validation queries versus an equal count of same-species records from training-only families matched by visible GC3. Use three tie-breaking seeds where exposure exists. Delta is exposed G minus clean G, zero by construction in fully isolated arms. These conditional comparisons cannot identify other sources of confounding.
 
 Run copies.py --out copies for 10 fixed panels and 0, 25, 50, 75 and 100 percent intentional exact val/test copies in train. Training size is fixed, queries are unchanged, ZSV remains isolated. The deterministic adenine rule is supplied to show saturation. It is not a learned result.
+
+See [protocol 0.3](PROTOCOL.md) for the frozen development conditions, future independent panel requirements, tolerances and simultaneous decision rule.
