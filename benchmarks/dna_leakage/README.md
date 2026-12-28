@@ -139,3 +139,5 @@ Run audit_mmseqs.py --root corrected --old realistic_panel --windows source_firs
 Run windows.py --source-first --quarantine with fresh output. Only if the audit finds a new cross-boundary link, remove all development rows in affected components across all levels. Preserve every frozen external ID. Reallocate intact development components at matched record quotas and record the exclusions in *_excluded.txt.
 
 Use rescore.py --old realistic_panel --root corrected --windows frozen --out rescore. Audit every inherited label by nominal level and presence of short or long indels using replayed archived states. Gain and loss count positive positions relative to inheritance. Fit the fixed local CNN at 0.10 with fresh labels and unmodified internal and external assignments.
+
+Version 2 of audit_mmseqs.py verifies the original ID order. Use this version for the historical stratum counts. Earlier runs used the order of the cluster file.

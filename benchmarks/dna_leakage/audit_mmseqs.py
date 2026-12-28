@@ -17,8 +17,11 @@ def allocate(groups,rec,held,method,level,archive,out):
     if set(dev)!=set(rec)-held:
         raise ValueError("ID mismatch")
     members = defaultdict(list)
-    for i,g in dev.items():
-        members[g].append(i)
+    # Tied categorical modes depend on first occurrence. The historical adapter
+    # visited IDs in the input panel order. New runs use stable sorted IDs.
+    for i in (rec if archive else sorted(dev)):
+        if i in dev:
+            members[dev[i]].append(i)
     strata = aggregate_stratification_per_fold(members,{i:{"role":r["role"]} for i,r in rec.items()})
     smallest = min(Counter(strata.values()).values())
     roles,info = allocate_checked(dev,42,(.81,.1,.09),strata,
@@ -56,6 +59,9 @@ def run(root,old,windows,out):
         raw,_ = read_panel(old/"panels"/f"human_chr22_damage_{level}.jsonl")
         with (run/"fold.csv").open() as f:
             held = {r["ID"] for r in csv.DictReader(f,delimiter="|") if r["fold"]=="zsv"}
+        with (run/"id.csv").open() as f:
+            if [r["ID"] for r in csv.DictReader(f)]!=list(raw):
+                raise ValueError("ID order drift")
         archive = run/"splits"
         groups = clusters(archive/"mmseqs/mmseqs_work/clu_cluster.tsv")
         if set(groups)!=set(raw):
