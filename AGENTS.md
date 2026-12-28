@@ -142,3 +142,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Distinguish neighbour averaging from projection and latent compression. The post hoc skip variant is exploratory and cannot be selected on ZSV.
 - Before promoter training verify assembly digests and cDNA start concordance. Exclude linked families as a unit and report lost external records.
 - Use nucleotide rather than peptide features on TSS windows. Report the exact retained panel and any changes relative to coding experiments.
+- Compare every active global CNN head at the same criterion. Preserve unmatched arms and verify independent encoders reproduce single-task controls.
