@@ -79,7 +79,7 @@ def experiment(seed):
                            val=val,test=test,zsv=zsv,gap=val-zsv,test_gap=test-zsv)
         # Explicitly forbidden negative control, never used to estimate transfer.
         # Half the ZSV rows are copied from examples present in the corresponding fit.
-        copied = np.array([next(j%n for j in range(i+5,i+n) if kept[i,j]) for i in range(n)])
+        copied = np.array([next(j%n for j in range(i+5,i+n) if kept[i,j%n]) for i in range(n)])
         contaminated = np.arange(2*n,3*n)
         contaminated[::2] = copied[::2]
         check = sum(kept[i,j] for i,j in enumerate(contaminated) if j<n)

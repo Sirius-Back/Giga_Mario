@@ -25,3 +25,12 @@ class DeleteTests(unittest.TestCase):
                 np.testing.assert_allclose(out[i],k[i,keep]@fit,atol=1e-10)
             dist=np.exp(-np.abs(k))
             self.assertFalse((nearest_index(dist,removed)[:,None]==removed).any())
+
+    def test_complete_deletion_example(self):
+        from leave_out import experiment
+        rows=list(experiment(601))
+        self.assertEqual(len(rows),21)
+        invalid=[r for r in rows if r["task"]=="invalid_50pct_copy"]
+        self.assertEqual(len(invalid),3)
+        self.assertTrue(all(.70 < r["zsv"] < .80 for r in invalid))
+        self.assertTrue(all(r["kin"]==int(r["mode"]!="family") for r in rows))
