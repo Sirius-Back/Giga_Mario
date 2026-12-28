@@ -193,3 +193,4 @@ More `splits/*.md` files will be added; keep this structure.
 - For tissue heads match every output on train alone and retain epoch 250 independently. Never tune on ZSV.
 - Do not conflate hashFrag threshold sensitivities with a successful 7/25 or 5/20 run.
 - Separate target mean, offset recalibration, no adaptation and end-to-end updates. Never use query outcomes for fine-tuning.
+- For the reduced tissue sensitivity retain 125 ranked sources, including reserves. Preserve short and constant cells in the manifest.

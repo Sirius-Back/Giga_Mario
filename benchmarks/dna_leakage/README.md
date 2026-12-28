@@ -300,3 +300,5 @@ Run tissue_fit.py --root RUN --arm ARM --out RUN/ARM after grouping. The fixed o
 After 7/25, apply tissue_groups.py to hf_w7_t45 and hf_w7_t60 as secondary comparisons. Require the exact same FASTA in the exact same order. Group using the original processed hashFrag hits. The primary matched-source failure is specific to this replacement design.
 
 Run tissue_adapt.py --root RUN --out RUN/adaptation. Use both unfiltered and annotation-filtered shared checkpoints, 10 AdamW updates on 16 or 64 fixed target families. Never select by target metrics. The labels for all four tissues of both assays are available for each support promoter.
+
+Run `python tissue_small.py --root R --out R/small` after all six groupings. The minimum capacity at 7/25 across ten directions was 133. We locked the largest multiple of 25 within that capacity before fitting this separate screen. Reuse an identical random ordering of all 595 possible sources per direction, the primary queries and the shared model. This changes exposure and selection relative to the 425-source stress test.
