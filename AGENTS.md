@@ -109,3 +109,4 @@ More `splits/*.md` files will be added; keep this structure.
 - For multi-task comparisons freeze the stress folds, validate saved neighbors and compare signed gaps only within the same metric. The binary proxy has no biological interpretation.
 - Change one random stream at a time in the archived replay and inspect the composition agreement histogram for all rows.
 - Verify weights and every saved 50k prediction for each stream policy. Compare archived nearest-neighbour metrics only for historical labels.
+- Run both benchmark and repository tests. Report missing archive fixtures explicitly and keep failed integration cases visible.

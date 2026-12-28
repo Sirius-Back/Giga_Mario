@@ -108,3 +108,18 @@ Run `python matrix.py --stress RUN/stress --out RUN/matrix`. Reuses 75 folds fro
 Replay the same archive with `--streams legacy`, `--streams labels` and `--streams separate` in different output directories. SeedSequence([1392,42]) supplies independent children 0 and 1 for masks and minibatch order. The middle arm changes only labels. All preserve DNA, assignments and model initialization. Inspect composition.json for G/T agreement. The default retains the historical seed.
 
 Run `python "$B/verify_pilot.py" runs/labels "$PAIRED"` for each output directory. Optionally add the neural_v2 folder as a third argument to check the original small probes. Avoid Python -O, which suppresses assertions.
+
+## CPU checks before review
+
+The observed environment used Python 3.13.2, pytest 8.4.2 and PyTorch 2.9.1 on CPU. test-overlay.txt records the extra packages for this particular existing environment. It is not a standalone lockfile. With this environment and a fresh scratch directory RUN, execute from the checkout root.
+
+```bash
+B=benchmarks/dna_leakage
+python -m pip install --no-deps -t "$RUN/overlay" -r "$B/test-overlay.txt"
+export PYTHONPATH="$RUN/overlay:$PWD" CUDA_VISIBLE_DEVICES="" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2
+python -m pytest -q "$B/tests"
+python "$B/registry.py" controls --out "$RUN/controls"
+python -m pytest -q tests
+```
+
+Integration tests read prokaryotes/{gtf,mpra,expr_file_mappings.csv} and output/pipeline_prok from the repository root. Check the original inputs and their matching saved splits before attempting a full reproduction. Generated placeholder files would invalidate these tests.
