@@ -101,3 +101,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Use train-only fit gates per active head and report all unmatched seeds. Retain fixed-budget endpoints and the unexposed arm. Never substitute a later ZSV maximum.
 - Report rare-site prevalence, positive-class recall/F1, average precision and macro-F1 by role. Flag zero recall even if the ZSV gap is small. Compute class weights only on training rows.
 - For aligned identity experiments hide ancestry from group builders, include a threshold sweep for hashFrag, report infeasibility and mark fixed-origin substitution simulations separately from indel or genomic evaluations.
+- For shifted windows track the current label coordinate frame, reproduce historical derivatives first and preserve within-record randomness. Never overwrite archived inputs.
