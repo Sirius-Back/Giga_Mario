@@ -348,3 +348,5 @@ Run external_calibration.py --root R08 --out R08/calibration on selected mouse-t
 Use external_head_boot.py --root R08 --model MODEL --out R08/boot_MODEL --workers 8 on each fixed feature set. For sensitivity rerun the 155400 allocation in 199 paired Poisson family draws with network seeds 156800 through 156998. Train all shared and single models on identical resamples and reselect epochs from source validation. Only aggregate fits and contrasts persist for these secondary runs. This pilot conditions on the feature snapshot and a single source allocation.
 
 Run external_sixty.py --root R08 --out R08/sixty. Reuse 7/60 eligibility from R07 and 20 frozen source orders, with the original 550 training size. Use 10000 paired family draws for the selected 7/60 minus annotation contrast only.
+
+Run external_context.py --root R08 --out R08/context. Both reference and query windows widen symmetrically at the original 300 bp midpoint. The zero and 128 bp shift columns are coordinate exposure scenarios. No extended sequence is used and no pretraining or homology clearance is inferred.
