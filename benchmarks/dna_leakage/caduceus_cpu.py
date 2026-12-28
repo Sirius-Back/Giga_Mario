@@ -1,5 +1,9 @@
 """Caduceus-PH 16-layer CPU inference with a reference-checked Mamba scan."""
 import ctypes
+import hashlib
+import json
+import os
+import shutil
 from pathlib import Path
 import subprocess
 from tissue_data import check
@@ -17,10 +21,41 @@ def check_shapes(dt,a,b,c,u,output):
             raise ValueError("Expected contiguous CPU float32")
 
 
+SOURCE=Path(__file__).with_name("scan16.cpp")
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def build(out,arch):
+    lib=out/"scan16.so"
+    args=["g++","-std=c++17","-fopenmp","-ffast-math","-march="+arch,"-O3","-shared","-fPIC"]
+    subprocess.run([*args,str(SOURCE),"-o",str(lib)],check=True)
+    metadata=dict(source=digest(SOURCE),library=digest(lib),flags=args,
+                  compiler=subprocess.check_output(["g++","-dumpfullversion"],text=True).strip())
+    (out/"scan16.json").write_text(json.dumps(metadata,sort_keys=True)+"\n")
+
+
+def install(source,out,expected):
+    meta=source/"scan16.json"
+    if digest(meta)!=expected:
+        raise ValueError("Unexpected scan manifest")
+    info=json.loads(meta.read_text())
+    if info["source"]!=digest(SOURCE):
+        raise ValueError("Unexpected scan source")
+    shutil.copyfile(source/"scan16.so",out/"scan16.so")
+    if info["library"]!=digest(out/"scan16.so"):
+        raise ValueError("Unexpected scan library")
+    shutil.copyfile(meta,out/"scan16.json")
+
+
 def compiled(out):
     lib=out/"scan16.so"
-    subprocess.run(["g++","-std=c++17","-fopenmp","-ffast-math","-march=native","-O3","-shared",
-                    "-fPIC",str(Path(__file__).with_name("scan16.cpp")),"-o",str(lib)],check=True)
+    if "DNA_SCAN16_DIR" in os.environ:
+        install(Path(os.environ["DNA_SCAN16_DIR"]),out,os.environ["DNA_SCAN16_SHA256"])
+    else:
+        build(out,"native")
     func=ctypes.CDLL(str(lib.resolve())).scan16
     func.argtypes=[ctypes.c_int]*3+[ctypes.c_void_p]*6
     func.restype=None
@@ -105,3 +140,13 @@ def cad_model(path,random,out):
         torch.testing.assert_close(fast,ref,rtol=3e-4,atol=3e-4)
         print("Full PH stack reference max error",float((fast-ref).abs().max()),flush=True)
     return lambda seq: forward(torch.tensor([tokens(s) for s in seq]),False).mean(1)
+
+
+if __name__=="__main__":
+    import argparse
+    parser=argparse.ArgumentParser(description="Build a portable PH scan on a compiler host")
+    parser.add_argument("--out",required=True,type=Path)
+    folder=parser.parse_args().out
+    folder.mkdir()
+    build(folder,"x86-64")
+    print(digest(folder/"scan16.json"))
