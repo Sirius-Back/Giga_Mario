@@ -76,3 +76,9 @@ def test_hydra_train_compose() -> None:
     assert cfg.mode == "direct"
     assert cfg.train.name == "caduceus"
     assert "src.caduceus" in str(cfg.train.direct_cmd)
+    assert "--max-length 512" in str(cfg.train.direct_cmd)
+    assert "--max-length 512" in str(cfg.train.adversarial_cmd)
+    with initialize_config_dir(version_base=None, config_dir=cfg_dir):
+        custom = compose(config_name="train_job", overrides=["train=caduceus", "max_length=256"])
+    assert "--max-length 256" in str(custom.train.direct_cmd)
+    assert "--max-length 256" in str(custom.train.adversarial_cmd)
