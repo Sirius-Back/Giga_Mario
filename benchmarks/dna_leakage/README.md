@@ -280,3 +280,5 @@ Run validation_choice.py --source RUN/new_domain --out RUN/choice. Secondary mec
 Before generating new outcomes run confirm_choice.py --out RUN/fresh --choice RUN/confirm --workers 3 under single-threaded BLAS. Seeds 15050 to 15069 inclusive. Fixed 64 uniform labels, source validation cross-fitted residual weight. Primary comparison aligned55 vs hashFrag 7/25 when family SD is one. Require all 20 matched worlds, positive source training and external skill, and positive lower marginal 95% limits for both reductions in external MSE and mean absolute gap (paired world bootstrap, 20000 draws, seed 1393). Report family SD zero and 5/20 separately. The simulation tests the mechanism only.
 
 The few-label script must run as a CLI. The target library reader checks equality of averaged labels across reverse orientations before matching.
+
+After verified replay, run profile_check.py --root RUN/unique --out RUN/unique/shape. Independently compute squared SciPy Jensen-Shannon distances per normalized nonempty profile. Compare with mean normalized training shape and uniform, reporting the number of fits that beat each comparator.

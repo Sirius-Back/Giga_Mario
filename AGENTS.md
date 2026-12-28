@@ -183,3 +183,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Keep the post hoc validation-tuned unthresholded retrieval probe separate from the locked fixed-threshold experiment.
 - Never pool the exploratory validation-choice worlds and locked replication. Record both endpoints and the no-family control even for a failed replication.
 - Verify script entry points as well as direct module calls when joining secondary measurements.
+- Report scalar skill and profile shape skill independently. Do not rank BPNet profile transfer when it fails the mean-profile comparator.
