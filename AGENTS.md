@@ -176,3 +176,4 @@ More `splits/*.md` files will be added; keep this structure.
 - rev=0 still contains separate reverse-oriented IDs. Enforce one coordinate and one canonical 200-mer per insert before selecting K562 panels.
 - Use unique/ as the experiment root for all reported K562 training and replay. Require exact strand-independent uniqueness across all roles.
 - Use only common training inserts as labelled target support. Distinguish cell-context, laboratory and replicate transfer from simulated population transfer.
+- Do not drop infeasible historical attempts. Report the nested size sensitivity separately without counting its families twice.
