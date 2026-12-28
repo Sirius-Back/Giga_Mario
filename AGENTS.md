@@ -112,3 +112,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Run both benchmark and repository tests. Report missing archive fixtures explicitly and keep failed integration cases visible.
 - For new hashFrag comparisons opt into hashfrag_validation=group and audit ancestry separately. Reproduce historical runs explicitly with legacy. Never divide a group to satisfy a quota.
 - Compare native allocator quotas in tokens and forward records. Preserve input order, verify strand mappings and report the symmetric difference in test IDs.
+- Compare a rule audit with learned models separately. Keep the 0.5 cutoff primary and calibrate diagnostic cutoffs on internal validation only.

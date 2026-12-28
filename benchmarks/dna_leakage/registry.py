@@ -25,6 +25,7 @@ RUNS = {
     "cyclic": Experiment("shifted", SITE, ("cyclic_1nn",), ("random","hashfrag","aligned","cyclic")),
     "challenge": Experiment("shifted", SITE, ("1nn","kernel"), ("random","hashfrag","aligned")),
     "windows": Experiment("augmented_windows", SITE, ("1nn","mlp"), ("random","component")),
+    "local_sites": Experiment("augmented_windows", SITE, ("local_cnn","archive_rule"), ("random","component")),
     "rare": Experiment("augmented_windows", SITE, ("mlp",), ("random","component")),
     "upstream": Experiment("archived_pairs", SITE, ("1nn",), ("hashfrag_two_stage",)),
     "replay_site": Experiment("archived_pairs", SITE, ("1nn","mlp"), ("saved","fixed_test")),
@@ -36,6 +37,7 @@ MODELS = {
     "mlp": "One-hot feedforward network, architecture fixed per experiment",
     "local_cnn": "Three width-seven convolutions",
     "cyclic_1nn": "Maximum direct matches over circular shifts",
+    "archive_rule": "Audit original chr22 labels from the archived definition",
     "kernel": "Kernel ridge on direct positional matches",
 }
 PLANNED = {
