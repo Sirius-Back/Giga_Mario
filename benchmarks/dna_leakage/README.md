@@ -208,3 +208,5 @@ Run `python balance.py --source PROMOTERS --run TSS --out OUT` after exact quota
 Run `python mixed_graph.py --out OUT` on synthetic controls. Ten independent panels per case, 200 families each, 40 external. First five development, last five held. Five assignments. Compare oracle, random, hashFrag 7/25 and 5/20, forward 4-mer mutual neighbours and the same VGAE adapter at seed 1447. Record pair errors and family-code retrieval using 4-mer 1-NN. These artificial signals test exposure only.
 
 Use `python profile_audit.py --source PROMOTERS --run TSS --out OUT` to replay the species-level train and external decomposition. Check agreement against pooled errors before reporting gains.
+
+Run `python tandem.py --out OUT` after mixed_graph. Predeclare seeds 14620–14639 of the complex generator. Compare 7/25, 7/45 and 5/20 with and without masking exact tandem runs of at least four copies and 24 bases for periods 1–12. Five assignments. Count false pairs, lost pairs, feasibility, Z and both gap summaries. No inference about real RNA from the random code endpoint.

@@ -147,3 +147,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Use development covariates only for allocation. Compare balancing with its own first feasible proposal.
 - Keep mixed graph panel seeds 14605–14609 held out from parameter choice. Count all pairs, including incorrect joins.
 - Require a separate external skill check for tissue specificity, including both species and assay versions.
+- Repeat masking changes only the splitter input. Keep raw predictor, ZSV membership, and thresholds fixed.
