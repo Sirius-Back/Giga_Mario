@@ -215,3 +215,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Require skill within 0.05 on withheld source promoters for both comparisons of joint and separate heads. Expose unmatched rows alongside the interactions. Only compare architectures within the same feature representation.
 - If any external promoter has a BLAST HSP, remove all members of that component in the secondary screen. Keep the primary analysis fixed.
 - Keep PAV decomposition diagnostic. Fit calibration parameters on separate support only. Never pool repeated orders as independent data.
+- Estimate head sensitivity with shared family multiplicities and matched weight seeds. Preserve failed fits and compare all draws before interpreting any matched subset.
