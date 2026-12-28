@@ -223,3 +223,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Treat swap tests on previously viewed queries as exploratory. Preserve the same 549 background examples and initialization per pair. Compare the focal error change against unaffected queries and external error. Never remove failed fits.
 - Keep the reference panel separate from the model registry. An unexecuted architecture is a benchmark target. Use fold-specific availability checks and separate native performance from matched comparisons.
 - Build the model matrix from digested results. Distinguish score rows from independent units, infeasible allocations and proposed models.
+- Match all case, control, family and background identities across representations. Extend embeddings only for missing sources and check common sequences numerically before training.

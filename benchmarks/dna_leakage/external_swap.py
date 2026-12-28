@@ -31,7 +31,7 @@ def plans(rows,groups,gc):
 
 
 def draw(args):
-    rows,groups,x,y,gc=STATE
+    rows,groups,x,y,gc,model=STATE
     sp,i,trains=args
     results=[]
     for arm,tr in zip(("control","relative"),trains):
@@ -43,7 +43,7 @@ def draw(args):
         with TemporaryDirectory(prefix="dna_swap_") as folder:
             for mode in MODES:
                 path=Path(folder)/mode
-                fitted=list(fit(x,y,q,mode,15520,True,path,boot=True))
+                fitted=list(fit(x,y,q,mode,15520,model=="tissue_mlp",path,boot=True))
                 with np.load(path/"predictions.npz") as p:
                     np.testing.assert_array_equal(p["ids"][p["test"]],q["test"])
                     for rec in fitted:
@@ -56,14 +56,18 @@ def draw(args):
     return results
 
 
-def run(root,out,workers):
+def run(root,out,workers,model):
     import torch
     global STATE
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
-    rows,groups,x,y=dataset(root,"tissue_mlp")
+    if model=="tissue_mlp":
+        rows,groups,x,y=dataset(root,model)
+    else:
+        from external_extend import expanded
+        rows,groups,x,y=expanded(root,model)
     gc=np.asarray([r["dna"].count("G")+r["dna"].count("C") for r in rows])
-    STATE=rows,groups,x,y,gc
+    STATE=rows,groups,x,y,gc,model
     schedule=list(plans(rows,groups,gc))
     count={sp:sum(u[0]==sp for u in schedule) for sp in groups}
     if not min(count.values()):
@@ -80,12 +84,13 @@ def run(root,out,workers):
                 print(i,len(records),flush=True)
     save(out,records,external=EXTERNAL,cohort=COHORT,counts=count,seed=15520,workers=workers,
          role="fixed test, selected readouts, one source replacement per eligible query",
-         candidates=425,match="nearest GC count in eligible pool. Common base resampled for each pair.")
+         candidates=425,model=model,match="nearest GC count in eligible pool. Common base resampled for each pair.")
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for name in ("root","out"):
         p.add_argument("--"+name,type=Path,required=True)
+    p.add_argument("--model",choices=("tissue_mlp","nt_pre","cad"),default="tissue_mlp")
     p.add_argument("--workers",type=int,default=1)
     run(**vars(p.parse_args()))
