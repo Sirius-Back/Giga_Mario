@@ -463,3 +463,7 @@ The full-budget smoke test in tests/test_quantitative_control.py uses two artifi
 ### Replicate agreement before interpretation (#1548)
 
 Once the complete series passes profile_panel.py, run `python profile_replicates.py --root $D --profiles $R/profiles --targets $COMPLETE --out $NEW`. This is a measurement diagnostic across the original promoter panel per species. It checks every input against the assembled library inventory. Report the 13 within-analysis replicate pairs and five single-library tracks separately. Counts include all windows, shape divergence requires signal in both replicates. The lower raw coverage determines the pair stratum. Never rank models or filter assays by these diagnostics.
+
+### Result publication (#1605)
+
+Use a Git checkout, including a linked worktree, so the benchmark can record the source revision. An archive without Git metadata cannot identify that revision. `zsv.save` checks provenance before publishing the score pair. It stages both files under the destination, creates the complete score file without replacing an earlier result and publishes the manifest last. These operations use same-volume hard links. An interrupted writer may leave a score file without a manifest. Treat that directory as incomplete, keep its evidence and use a new destination. Verify the manifest and score digest before consuming any result.

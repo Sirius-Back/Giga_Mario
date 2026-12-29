@@ -260,3 +260,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Replay every ordered assignment against the 0.12 reference and check half-open intervals and reverse complements across complete role pools before opening quantitative outcomes. Never substitute data in a missing library or an unavailable checkpoint.
 - Keep the numerical positive control independent of experimental measurements. It exercises optimizer and split scoring only. Never count its repeated output channels as biological validations.
 - Measure replicate agreement only within a single locked analysis. Report both the covered intersection and union, retain zero counts in level metrics and never assign perfect agreement to a singleton or an empty comparison.
+- Resolve the tracked code revision before writing scores. Publish the manifest last without overwriting existing files. A manifest is a completion marker only after validating its linked digests. Preserve incomplete runs for diagnosis.

@@ -11,7 +11,7 @@ from frozen_tissue import COHORT, EXTERNAL, load
 from intervention import verified
 from profile_inputs import LOCK
 from tissue_data import ASSAYS, TISSUES, GENOMES
-from zsv import save
+from zsv import save, source_revision
 
 DEFINITION="Unshifted aligned 5-prime ends, MAPQ >=30, exclude 0xF04. No control subtraction."
 TRACKS=tuple((a,t) for a in ASSAYS for t in TISSUES)
@@ -86,6 +86,7 @@ def aggregate(arrays,depth):
 
 
 def run(root,profiles,out,partial=False):
+    source_revision()
     locked=roster()
     rows,_=load(root)
     idx={s:np.array([j for j,r in enumerate(rows) if r["species"]==s]) for s in GENOMES}

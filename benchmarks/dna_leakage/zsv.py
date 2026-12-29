@@ -3,6 +3,8 @@ import csv
 import hashlib
 import json
 import math
+import os
+from tempfile import TemporaryDirectory
 from pathlib import Path
 import platform
 import subprocess
@@ -46,17 +48,43 @@ def integrity(seqs, family, split, *, require_clean=True):
     return out
 
 
-def save(out, rows, **meta):
-    out = Path(out)
-    with (out / "scores.tsv").open("x", newline="") as fh:
-        writer = csv.DictWriter(fh, list(rows[0]), delimiter="\t", lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
+def source_revision():
+    """Reject an unversioned copy, including one unpacked inside a different checkout."""
     here = Path(__file__).resolve().parent
-    meta.update(python=platform.python_version(), numpy=np.__version__,
-                commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=here, text=True).strip(),
-                scores_sha256=hashlib.sha256((out/"scores.tsv").read_bytes()).hexdigest())
-    (out/"manifest.json").write_text(json.dumps(meta, indent=2)+"\n")
+    try:
+        subprocess.run(["git", "ls-files", "--error-unmatch", "--", Path(__file__).name],
+                       cwd=here, capture_output=True, check=True)
+        return subprocess.check_output(["git", "rev-parse", "--verify", "HEAD^{commit}"],
+                                       cwd=here, text=True, stderr=subprocess.PIPE).strip()
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise RuntimeError("Run from a Git checkout containing the tracked benchmark code") from exc
+
+
+def save(out, rows, **meta):
+    """Publish immutable scores first and use the completed manifest as a commit marker."""
+    out = Path(out)
+    revision = source_revision()
+    scores, manifest = out / "scores.tsv", out / "manifest.json"
+    if scores.exists() or manifest.exists():
+        raise FileExistsError("Use a fresh result directory")
+    with TemporaryDirectory(dir=out, prefix=".save-") as tmp:
+        staged = Path(tmp) / scores.name
+        with staged.open("x", encoding="utf-8", newline="") as fh:
+            writer = csv.DictWriter(fh, list(rows[0]), delimiter="\t", lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(rows)
+        meta.update(python=platform.python_version(), numpy=np.__version__, commit=revision,
+                    scores_sha256=hashlib.sha256(staged.read_bytes()).hexdigest())
+        marker = Path(tmp) / manifest.name
+        marker.write_text(json.dumps(meta, indent=2)+"\n", encoding="utf-8")
+        # Hard links fail on existing destinations, including a concurrent writer's result.
+        os.link(staged, scores)
+        try:
+            os.link(marker, manifest)
+        except OSError:
+            if scores.exists() and scores.samefile(staged):
+                scores.unlink()
+            raise
 
 
 def legacy(root, paired, out):
