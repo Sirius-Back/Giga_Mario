@@ -3,10 +3,22 @@ import unittest
 import numpy as np
 from unittest.mock import patch
 from pathlib import Path
-from external_extend import verify_overlap, original, missing
+from external_extend import verify_overlap, original, missing, check_scan
 
 
 class OverlapCheck(unittest.TestCase):
+    @patch("external_extend.shutil.which",return_value=None)
+    @patch.dict("os.environ",{},clear=True)
+    def test_worker_without_compiler(self,which):
+        check_scan("nt_random")
+        with self.assertRaises(RuntimeError):
+            check_scan("cad_random")
+        with patch.dict("os.environ",{"DNA_SCAN16_DIR":"portable"}):
+            with self.assertRaises(ValueError):
+                check_scan("cad")
+            with patch.dict("os.environ",{"DNA_SCAN16_SHA256":"expected"}), patch("caduceus_cpu.digest",return_value="expected"):
+                check_scan("cad_random")
+
     def test_seed_and_kind(self):
         with patch("external_extend.verified",return_value=({"seed":1559,"random":True},[])):
             self.assertTrue(original(Path("."),"cad_random")["random"])

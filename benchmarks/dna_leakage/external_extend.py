@@ -1,7 +1,9 @@
 """Complete the frozen pretrained and seeded random features for the source pools."""
 import argparse
 import hashlib
+import os
 from pathlib import Path
+import shutil
 import numpy as np
 from caduceus_cpu import cad_model
 from external_fit import dataset,COHORT,EXTERNAL
@@ -11,6 +13,22 @@ from intervention import verified
 from zsv import save
 
 MODELS=("nt_pre","cad","nt_random","cad_random")
+
+
+def check_scan(model):
+    """Fail before creating the destination, allowing a clean worker retry."""
+    if not model.startswith("cad"):
+        return
+    directory=os.getenv("DNA_SCAN16_DIR")
+    expected=os.getenv("DNA_SCAN16_SHA256")
+    if directory or expected:
+        if not directory or not expected:
+            raise ValueError("Both DNA_SCAN16_DIR and DNA_SCAN16_SHA256 are required")
+        from caduceus_cpu import digest
+        if digest(Path(directory)/"scan16.json")!=expected:
+            raise ValueError("Scan manifest digest mismatch")
+    elif shutil.which("g++") is None:
+        raise RuntimeError("Set DNA_SCAN16_DIR and DNA_SCAN16_SHA256 for this worker without g++")
 
 
 def original(root,model):
@@ -43,6 +61,7 @@ def verify_overlap(y,z):
 
 
 def run(root,model,out,threads):
+    check_scan(model)
     import torch
     torch.set_num_threads(threads)
     base=original(root,model)
