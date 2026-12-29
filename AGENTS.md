@@ -253,3 +253,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Always check individual tissue outputs alongside macro averages for matched heads. Reconstruct the same held-out predictions and report failed tests and undefined AUROCs without reselection.
 - Link quantitative inputs to the exact parent analysis and all biological replicates of each locked peak track. Retain the QC flags and distinguish strand-aware aligned end counts from normalized signal, controls and experimental replicates.
 - For quantitative tissue targets verify the complete profile lock with profile_panel.py. Never train from a partial inventory. Preserve zero-count windows in level scoring and mask empty shapes separately. Keep the BAM index depth denominator explicit.
+- Verify the original tracks.tsv and profile_inputs.tsv in git archive HEAD, not only in a local working directory. Compare every accession and quality flag to the frozen 0.6 tissue manifest before rebuilding the panel.
