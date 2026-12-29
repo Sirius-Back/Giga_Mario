@@ -87,7 +87,7 @@ def table(file,rows):
         w.writerows(rows)
 
 
-def fit(encoder,x,y,q,mode,tune,device,tag,out,epochs=EPOCHS,batch=BATCH):
+def fit(encoder,x,y,q,mode,tune,device,tag,out,epochs=EPOCHS,batch=BATCH,*,pool=pooled):
     import torch
     if mode not in MODES or out.exists() or epochs<1 or batch<1:
         raise ValueError("Invalid run")
@@ -112,7 +112,7 @@ def fit(encoder,x,y,q,mode,tune,device,tag,out,epochs=EPOCHS,batch=BATCH):
     frozen=None
     if not tune:
         with torch.no_grad():
-            frozen=torch.cat([pooled(encoder,v) for v in x.split(batch)])
+            frozen=torch.cat([pool(encoder,v) for v in x.split(batch)])
     def predict():
         encoder.eval()
         head.eval()
@@ -120,7 +120,7 @@ def fit(encoder,x,y,q,mode,tune,device,tag,out,epochs=EPOCHS,batch=BATCH):
             if frozen is not None:
                 values=head(frozen)[:,cols]
             else:
-                values=torch.cat([head(pooled(encoder,v))[:,cols] for v in x.split(batch)])
+                values=torch.cat([head(pool(encoder,v))[:,cols] for v in x.split(batch)])
         pred=(values.cpu().numpy().astype(float)*sd+mu).clip(0,1)
         if not np.isfinite(pred).all():
             raise ValueError("Nonfinite predictions")
@@ -136,7 +136,7 @@ def fit(encoder,x,y,q,mode,tune,device,tag,out,epochs=EPOCHS,batch=BATCH):
         for i in range(0,len(order),batch):
             j=order[i:i+batch]
             optimizer.zero_grad(set_to_none=True)
-            z=frozen[tr[j]] if frozen is not None else pooled(encoder,x[tr[j]])
+            z=frozen[tr[j]] if frozen is not None else pool(encoder,x[tr[j]])
             loss=(head(z)[:,cols]-target[j]).square().mean()
             if not torch.isfinite(loss):
                 raise ValueError("Nonfinite training loss")
@@ -212,7 +212,7 @@ def encoder_inputs(root,baseline,rows,origin):
     return model,tokens,float(np.max(np.abs(values-ref[ids])))
 
 
-def run(root,mapping,baseline,source,out,slot=0):
+def run(root,mapping,baseline,source,out,slot=0,*,encoder_spec=NT,initialize=encoder_inputs,pool=pooled):
     import torch
     source_revision()
     if not torch.cuda.is_available():
@@ -240,17 +240,17 @@ def run(root,mapping,baseline,source,out,slot=0):
                     detail=dict(**tag,origin=origin,tune=int(tune))
                     if not path.exists():
                         started=time.monotonic()
-                        model,tokens,error=encoder_inputs(root,baseline,rows,origin)
-                        metrics,info=fit(model,tokens,y,q,mode,tune,"cuda",detail,path)
+                        model,tokens,error=initialize(root,baseline,rows,origin)
+                        metrics,info=fit(model,tokens,y,q,mode,tune,"cuda",detail,path,pool=pool)
                         del model
                         files={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in path.iterdir()}
                         save(path,metrics,**info,files=files,gpu=gpu,torch=torch.__version__,graph=GROUPS,
-                             assignment_source=cohort[-1],encoder=NT,epochs=EPOCHS,batch=BATCH,
+                             assignment_source=cohort[-1],encoder=encoder_spec,epochs=EPOCHS,batch=BATCH,
                              updates=EPOCHS*(len(q["train"])//BATCH),encoder_overlap=error,
                              seconds=time.monotonic()-started)
                     m,observed=verified(path)
                     if (m["gpu"]!=gpu or m["graph"]!=GROUPS or m["assignment_source"]!=cohort[-1]
-                            or m["batch"]!=BATCH or m["epochs"]!=EPOCHS or m["encoder"]!=NT
+                            or m["batch"]!=BATCH or m["epochs"]!=EPOCHS or m["encoder"]!=encoder_spec
                             or m["torch"]!=torch.__version__ or len(observed)!=(4 if mode=="shared" else 2)):
                         raise ValueError("Resume mismatch")
                     for name in ("history.tsv","states.pt","predictions.npz","tissues.tsv"):
@@ -267,7 +267,7 @@ def run(root,mapping,baseline,source,out,slot=0):
                         raise ValueError("Unpaired initialization or order")
     if len(results)!=32*len(starts) or origins.get("random")==origins["pretrained"]:
         raise ValueError("Incomplete or duplicated modes")
-    save(out,results,gpu=gpu,encoder=NT,graph=GROUPS,assignment_source=cohort[-1],epochs=EPOCHS,
+    save(out,results,gpu=gpu,encoder=encoder_spec,graph=GROUPS,assignment_source=cohort[-1],epochs=EPOCHS,
          batch=BATCH,source=source,encoder_seed=INITIAL,head_seed=head_seed,slot=slot,
          note="One paired allocation. Training corpus exposure unknown.")
 

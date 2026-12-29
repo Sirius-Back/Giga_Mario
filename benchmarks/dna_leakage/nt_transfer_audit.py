@@ -122,12 +122,12 @@ def contrasts(records):
     return result
 
 
-def run(root,mapping,baseline,pilot,out,slot=0):
+def run(root,mapping,baseline,pilot,out,slot=0,*,encoder_spec=NT):
     cohort=locked(root,mapping,baseline/"heads_nt_random")
     y=np.asarray([[int(r[a+"_"+t]) for a in ASSAYS for t in TISSUES] for r in cohort[0]],float)
     origins,seed=allocation(slot)
     plans=plan(cohort,slot)
-    meta=dict(graph=GROUPS,assignment_source=cohort[-1],epochs=EPOCHS,batch=BATCH,encoder=NT)
+    meta=dict(graph=GROUPS,assignment_source=cohort[-1],epochs=EPOCHS,batch=BATCH,encoder=encoder_spec)
     inputs,starts,resources,all_rows={}, {}, [], []
     for sp in SOURCES:
         folder=pilot/("transfer_"+sp)
