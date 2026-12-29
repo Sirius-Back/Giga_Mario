@@ -536,3 +536,18 @@ python "$B/refit_ledger.py" --root "$D" --mapping "$P/paths/groups.tsv" \
 ```
 
 The ledger requires every draw in slots 20–39. It reconstructs the ordered roles from the S68 reference, verifies the NT fit and history identifiers and joins the quantitative replays and their primary and common-epoch receipts. Expect 160 assignment records. Exactly 80 cover the same roles for both experiments (family or 7/25). Each draw has its own head initialization, and all draws start with the same pretrained encoder. Quantitative refits have 200 updates per fit and NT refits have 440. These records establish pairing and completeness only. They are unsuitable for comparing effects across different tasks or counting independent families.
+
+### Cluster submission check (#1615)
+
+When a generated Slurm wrapper uses a literal revision pin, check the exact file **before** queuing any dependent jobs. Syntax checking alone accepts missing identifiers such as `undefined`. Resolve the full commit after the worktree is ready. This preflight reads the file without executing training.
+
+```bash
+set -euo pipefail
+bash -n "$wrapper"
+sha=$(git -C "$checkout" rev-parse --verify "HEAD^{commit}")
+pin=$(grep -F 'test "$(git rev-parse HEAD)" = ' "$wrapper")
+test "$pin" = 'test "$(git rev-parse HEAD)" = '"$sha"
+git -C "$checkout" diff --exit-code HEAD -- benchmarks/dna_leakage
+```
+
+Record the submitted job IDs and their prerequisites. If the guard fails, verify the state and output directories of each descendant before replacing cancelled checks. A failed postprocessing job does not invalidate completed training receipts.
