@@ -1,10 +1,26 @@
 import unittest
 
 import numpy as np
-from external_extend import verify_overlap
+from unittest.mock import patch
+from pathlib import Path
+from external_extend import verify_overlap, original, missing
 
 
 class OverlapCheck(unittest.TestCase):
+    def test_seed_and_kind(self):
+        with patch("external_extend.verified",return_value=({"seed":1559,"random":True},[])):
+            self.assertTrue(original(Path("."),"cad_random")["random"])
+            with self.assertRaises(ValueError):
+                original(Path("."),"cad")
+        with patch("external_extend.verified",return_value=({"seed":291,"random":True},[])):
+            with self.assertRaises(ValueError):
+                original(Path("."),"nt_random")
+
+    def test_pool_difference(self):
+        with patch("external_extend.visible",return_value=np.array([1,4])):
+            groups={"a":{"pool":[3,1,2]},"b":{"pool":[4,0]}}
+            self.assertEqual(missing(groups).tolist(),[0,2,3])
+
     def test_alignment(self):
         x=np.arange(12.).reshape(3,4)
         self.assertAlmostEqual(verify_overlap(x,x+1e-6),1e-6)

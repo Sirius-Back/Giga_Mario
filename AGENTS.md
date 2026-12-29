@@ -246,3 +246,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Verify the full indexed paired grid before summarizing stored refits. Keep conditional remasking separate from independent reallocation and resampling.
 - When expanding the liver graph, rebuild exclusions and paired resampling strata before fitting. Keep the original marker set and seeds, and report both checkpoints. Enforce isolation of source selection and ZSV for all filters. Only the family filter also removes ordinary validation and test relatives.
 - For reciprocal tissue refits, guard selection and ZSV in every arm before feature scaling. Reuse group multiplicities across methods and directions, maintain the paired budgets and distinguish fixed-prediction resampling from full refits.
+- Verify any frozen feature extension against the source seed and model, check numeric overlap on existing examples, and require complete matched ID coverage before fitting different heads.
