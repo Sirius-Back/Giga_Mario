@@ -9,7 +9,7 @@ import numpy as np
 from external_fit import report, ROLES
 from external_heads import compare
 from intervention import verified
-from nt_transfer import BATCH, EPOCHS, FILTERS, HEAD, INITIAL, NT, ORIGINS, epoch_order, table
+from nt_transfer import BATCH, EPOCHS, FILTERS, INITIAL, NT, allocation, epoch_order, table
 from quantitative_fit import membership
 from quantitative_grid import locked, plan
 from reciprocal_outputs import per_output
@@ -122,25 +122,29 @@ def contrasts(records):
     return result
 
 
-def run(root,mapping,baseline,pilot,out):
+def run(root,mapping,baseline,pilot,out,slot=0):
     cohort=locked(root,mapping,baseline/"heads_nt_random")
     y=np.asarray([[int(r[a+"_"+t]) for a in ASSAYS for t in TISSUES] for r in cohort[0]],float)
-    plans=plan(cohort,0)
+    origins,seed=allocation(slot)
+    plans=plan(cohort,slot)
     meta=dict(graph=GROUPS,assignment_source=cohort[-1],epochs=EPOCHS,batch=BATCH,encoder=NT)
     inputs,starts,resources,all_rows={}, {}, [], []
     for sp in SOURCES:
         folder=pilot/("transfer_"+sp)
         top,all_scores=verified(folder)
-        expected=dict(meta,source=sp,head_seed=HEAD,encoder_seed=INITIAL)
-        if any(top[k]!=v for k,v in expected.items()) or len(all_scores)!=64:
+        expected=dict(meta,source=sp,head_seed=seed,encoder_seed=INITIAL)
+        if (any(top[k]!=v for k,v in expected.items()) or len(all_scores)!=32*len(origins)
+                or top.get("slot",0)!=slot):
             raise ValueError("Unexpected transfer pilot")
         inputs[sp]=top["scores_sha256"]
         scores=[]
-        for origin in ORIGINS:
+        for origin in origins:
             for tag,q in plans:
                 if tag["source"]!=sp or tag["method"] not in FILTERS:
                     continue
-                orders=epoch_order(len(q["train"]),EPOCHS)
+                if tag["seed"]!=seed or len(q["train"])!=550:
+                    raise ValueError("Seed or update budget mismatch")
+                orders=epoch_order(len(q["train"]),EPOCHS,seed)
                 checks=dict(meta,gpu=top["gpu"],commit=top["commit"],updates=440,
                             order_sha256=hashlib.sha256(orders.astype("<i8").tobytes()).hexdigest())
                 for mode in MODES:
@@ -157,7 +161,7 @@ def run(root,mapping,baseline,pilot,out):
                         all_rows.extend(rows)
         if scores!=all_scores:
             raise ValueError("Changed top-level scores")
-    if len(all_rows)!=640 or starts["random"]==starts["pretrained"]:
+    if len(all_rows)!=320*len(origins) or starts.get("random")==starts["pretrained"]:
         raise ValueError("Incomplete pilot")
     result=contrasts(all_rows)
     out.mkdir(exist_ok=False)
@@ -165,7 +169,7 @@ def run(root,mapping,baseline,pilot,out):
     table(out/"tissues.tsv",[r for r in all_rows if r["tissue"]!="macro"])
     table(out/"macro.tsv",[r for r in all_rows if r["tissue"]=="macro"])
     files={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in out.glob("*.tsv")}
-    save(out,result,inputs=inputs,files=files,starts=starts,**meta,
+    save(out,result,inputs=inputs,files=files,starts=starts,slot=slot,**meta,
          note="One allocation, no inference. Split contrasts are 7/25 minus family.")
 
 
@@ -173,4 +177,5 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for name in ("root","mapping","baseline","pilot","out"):
         p.add_argument("--"+name,type=Path,required=True)
+    p.add_argument("--slot",type=int,default=0)
     run(**vars(p.parse_args()))

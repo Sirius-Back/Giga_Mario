@@ -12,6 +12,7 @@ from intervention import verified
 from nt_seed_audit import read_features
 from quantitative_fit import membership
 from quantitative_grid import locked, plan
+from reciprocal_heads import schedule
 from reciprocal_outputs import per_output
 from tissue_data import ASSAYS, TISSUES
 from tissue_fit import MODES, select
@@ -63,8 +64,19 @@ def source_targets(y,tr,cols):
     return mu,sd,(obs-mu)/sd
 
 
-def epoch_order(size,epochs):
-    rng=np.random.default_rng([HEAD,1524])
+def allocation(slot):
+    if slot==0:
+        return ORIGINS,HEAD
+    if not 20<=slot<len(schedule()):
+        raise ValueError("Expected pilot slot zero or a paired refit")
+    draw,_,seed=schedule()[slot]
+    if draw!=slot-20:
+        raise ValueError("Unexpected draw index")
+    return ("pretrained",),seed
+
+
+def epoch_order(size,epochs,seed=HEAD):
+    rng=np.random.default_rng([seed,1524])
     return np.stack([rng.permutation(size) for _ in range(epochs)])
 
 
@@ -88,7 +100,8 @@ def fit(encoder,x,y,q,mode,tune,device,tag,out,epochs=EPOCHS,batch=BATCH):
     x=torch.as_tensor(x[ids],dtype=torch.long,device=device)
     encoder.requires_grad_(tune).to(device)
     initial=checksum(encoder)
-    torch.manual_seed(HEAD)
+    head_seed=tag.get("seed",HEAD)
+    torch.manual_seed(head_seed)
     head=model_head().to(device)
     start_head=checksum(head)
     opt=[dict(params=head.parameters(),lr=.001)]
@@ -113,7 +126,7 @@ def fit(encoder,x,y,q,mode,tune,device,tag,out,epochs=EPOCHS,batch=BATCH):
             raise ValueError("Nonfinite predictions")
         return pred
 
-    orders=epoch_order(len(tr),epochs)
+    orders=epoch_order(len(tr),epochs,head_seed)
     data,chosen,best,states={}, {}, {}, {}
     trace,metrics,individual=[],[],[]
     assays=[a for a in ASSAYS if mode in (a,"shared")]
@@ -152,7 +165,7 @@ def fit(encoder,x,y,q,mode,tune,device,tag,out,epochs=EPOCHS,batch=BATCH):
         raise ValueError("Backbone update check failed")
     out.mkdir()
     torch.save(dict(states=states,epochs=chosen,final_epoch=epochs,cols=cols,mu=torch.tensor(mu),
-                    sd=torch.tensor(sd),origin=tag["origin"],tune=tune,encoder_seed=INITIAL,head_seed=HEAD),
+                    sd=torch.tensor(sd),origin=tag["origin"],tune=tune,encoder_seed=INITIAL,head_seed=head_seed),
                out/"states.pt")
     del states,optimizer
     saved=torch.load(out/"states.pt",map_location="cpu",weights_only=True)
@@ -199,7 +212,7 @@ def encoder_inputs(root,baseline,rows,origin):
     return model,tokens,float(np.max(np.abs(values-ref[ids])))
 
 
-def run(root,mapping,baseline,source,out):
+def run(root,mapping,baseline,source,out,slot=0):
     import torch
     source_revision()
     if not torch.cuda.is_available():
@@ -213,12 +226,13 @@ def run(root,mapping,baseline,source,out):
     cohort=locked(root,mapping,baseline/"heads_nt_random")
     rows=cohort[0]
     y=np.array([[int(r[a+"_"+t]) for a in ASSAYS for t in TISSUES] for r in rows],float)
-    plans=[(tag,q) for tag,q in plan(cohort,0) if tag["source"]==source and tag["method"] in FILTERS]
-    if len(plans)!=2 or (out/"manifest.json").exists():
+    starts,head_seed=allocation(slot)
+    plans=[(tag,q) for tag,q in plan(cohort,slot) if tag["source"]==source and tag["method"] in FILTERS]
+    if len(plans)!=2 or any(t["seed"]!=head_seed or len(q["train"])!=550 for t,q in plans) or (out/"manifest.json").exists():
         raise ValueError("Wrong pilot or completed run")
     out.mkdir(exist_ok=True)
     results,head,order,origins=[],set(),set(),{}
-    for origin in ORIGINS:
+    for origin in starts:
         for tag,q in plans:
             for mode in MODES:
                 for tune in (False,True):
@@ -251,16 +265,17 @@ def run(root,mapping,baseline,source,out):
                     results.extend(observed)
                     if len(head)!=1 or len(order)!=1 or len(origins[origin])!=1:
                         raise ValueError("Unpaired initialization or order")
-    if len(results)!=64 or origins["random"]==origins["pretrained"]:
+    if len(results)!=32*len(starts) or origins.get("random")==origins["pretrained"]:
         raise ValueError("Incomplete or duplicated modes")
     save(out,results,gpu=gpu,encoder=NT,graph=GROUPS,assignment_source=cohort[-1],epochs=EPOCHS,
-         batch=BATCH,source=source,encoder_seed=INITIAL,head_seed=HEAD,
-         note="One fixed allocation. Separate from frozen 0.12. Training corpus exposure unknown.")
+         batch=BATCH,source=source,encoder_seed=INITIAL,head_seed=head_seed,slot=slot,
+         note="One paired allocation. Training corpus exposure unknown.")
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for name in ("root","mapping","baseline","out"):
         p.add_argument("--"+name,type=Path,required=True)
+    p.add_argument("--slot",type=int,default=0)
     p.add_argument("--source",choices=("mouse","human"),required=True)
     run(**vars(p.parse_args()))

@@ -81,3 +81,22 @@ class SharedTraining(unittest.TestCase):
             self.assertEqual(len({s["start_head"] for s,_ in saves}),1)
             self.assertEqual(len({s["order_sha256"] for s,_ in saves}),1)
             self.assertEqual(saves[1],saves[2])
+
+    def test_refits_change_head_and_order_preserving_initial_backbone(self):
+        q={k:np.arange(6*i,6*i+6) for i,k in enumerate(ROLES)}
+        q["train"][0]=1
+        y=np.tile([[0,1]*4,[1,0]*4],(15,1)).astype(float)
+        x=np.random.default_rng(42).integers(10,size=(30,2,51))
+        with tempfile.TemporaryDirectory() as d:
+            results=[]
+            for j in (0,1):
+                tag=dict(source="human",method="family",order=155400,draw=j,origin="pretrained",
+                         seed=156800+j,tune=1)
+                out=Path(d)/str(j)
+                _,info=fit(self.model(),x,y,q,"ctcf",True,"cpu",tag,out,epochs=2,batch=3)
+                params=torch.load(out/"states.pt",map_location="cpu",weights_only=True)
+                self.assertEqual(params["head_seed"],tag["seed"])
+                results.append(info)
+            self.assertEqual(results[0]["start_encoder"],results[1]["start_encoder"])
+            for name in ("order_sha256","start_head"):
+                self.assertNotEqual(results[0][name],results[1][name])
