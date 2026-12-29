@@ -435,3 +435,7 @@ Run `python reciprocal_outputs.py --root $D --archive $R/heads_cad --out $R/outp
 ### Quantitative assay inputs (#1548)
 
 Recreate the input manifest with `python profile_inputs.py --metadata $METADATA --out new.tsv` from the exact 16 archived experiment JSONs behind `tracks.tsv`. Compare to `profile_inputs.tsv` before use. From a fresh output directory run `python profile_inputs.py --root $D --out $PROFILES --index $SLURM_ARRAY_TASK_ID` for 0 through 27. Use bounded parallelism. Each temporary alignment is size and checksum verified. Keep replicate-level, unshifted, aligned 5′ end counts in the sequence orientation. Both ends contribute in ATAC. CTCF is single-ended. Do not equate these with fragments, bias-corrected activity, or normalized quantitative labels. `mapped` is an index statistic before the additional record filter.
+
+### Quantitative panel checks (#1548)
+
+Run `python profile_panel.py --root $D --profiles $R/profiles --out $NEW --partial` while the series is running. This validates every finished record and records the missing set. It cannot produce targets. Once all 28 records are available, omit `--partial` and supply a fresh output directory. The complete panel checks the exact library, biological replicate, extraction policy, assembly, cohort, ordered indices, checksum, nonnegative integer counts and totals before aggregation. See `QUANTITATIVE.md` for the evaluation contract.
