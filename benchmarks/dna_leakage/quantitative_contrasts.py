@@ -13,6 +13,7 @@ from quantitative_fit import ARCHS, BATCH, BP, EPOCHS
 from quantitative_grid import ARMS, COHORT, EXTERNAL, GROUPS, SOURCES, locked, panel, plan
 from quantitative_metrics import STRATA, EVALUATION, matched
 from quantitative_replay import ENDPOINTS, order_digest, replay_tag
+from quantitative_stopping import histories, shared_rows
 from zsv import save
 
 STAGES=("selected","last")
@@ -155,6 +156,7 @@ def comparisons(arms,assay):
     filters=[(a,"family") for a in (BASE,"hf_w7_t60","naive")]
     if "family_gc" in arms:
         filters.extend([(BASE,"family_gc"),("family","family_gc")])
+    filters=[(a,b) for a,b in filters if a in arms and b in arms]
     modes=(assay,"shared")
     for arch in ARCHS:
         for a,b in filters:
@@ -185,7 +187,7 @@ def role_data(index,arch,mode,arm,key,s):
     return obs
 
 
-def run(root,mapping,reference,targets,base,slot,out):
+def run(root,mapping,reference,targets,base,slot,out,common_epoch=False):
     if out.exists():
         raise FileExistsError(out)
     cohort=locked(root,mapping,reference)
@@ -193,13 +195,22 @@ def run(root,mapping,reference,targets,base,slot,out):
     (_,_,ends),digest=panel(targets)
     qc={(r["species"],r["assay"]+"_"+r["tissue"]):r["qc"] for r in roster()}
     arms=(*ARMS,"family_gc") if slot<20 else ARMS
+    extra={}
+    if common_epoch:
+        folder=base/"contrasts"
+        receipt,_=verified(folder)
+        if (receipt["observed"]!=sha(folder/"observed.tsv") or receipt["slot"]!=slot
+                or receipt["targets"]!=digest or receipt["assignment_source"]!=cohort[-1]):
+            raise ValueError("Incompatible primary contrasts")
+        arms=(BASE,"family")
+        extra=dict(primary=receipt["scores_sha256"],stopping="Common source minimum within architecture and output")
     observed,results,inputs,versions=[],[],{},set()
     for sp in SOURCES:
         target,=[s for s in SOURCES if s!=sp]
-        index={}
+        index,curves={},{}
         common=None
         for tag,q in plans:
-            if tag["source"]!=sp:
+            if tag["source"]!=sp or tag["method"] not in arms:
                 continue
             if common is None:
                 common=q
@@ -212,9 +223,17 @@ def run(root,mapping,reference,targets,base,slot,out):
                 index[arch,tag["method"]]=rows
                 versions.add(m["torch"])
                 inputs[name]=m["scores_sha256"]
+                if common_epoch:
+                    if receipt["replays"][name]!=inputs[name]:
+                        raise ValueError("Changed primary replay")
+                    curves[arch,tag["method"]]=histories(base/"cells"/name,rows,m)
         if set(index)!=set(product(ARCHS,arms)) or len(versions)!=1:
             raise ValueError("Incomplete or heterogeneous model grid")
-        for key in product(CHANNELS,ENDPOINTS,STAGES):
+        if common_epoch:
+            for arch in ARCHS:
+                for cell,key,row,denom in shared_rows(index,curves,arch,arms):
+                    index[cell][key]=(row,validate(row,denom),denom)
+        for key in product(CHANNELS,ENDPOINTS,("common",) if common_epoch else STAGES):
             channel,endpoint,stage=key
             assay,tissue=channel.split("_")
             for s in (("all",) if endpoint=="level" else ("all",*STRATA)):
@@ -224,6 +243,8 @@ def run(root,mapping,reference,targets,base,slot,out):
                 grid={k:role_data(index,*k,key,s) for k in product(ARCHS,(assay,"shared"),arms)}
                 observed.extend(dict(label,**row) for row in grid.values())
                 for axis,arch,mode,arm,a,b,order in comparisons(arms,assay):
+                    if common_epoch and axis=="composition":
+                        continue
                     results.append(dict(label,axis=axis,arch=arch,mode=mode,method=arm,
                                         first=a,second=b,**effect([grid[k] for k in order])))
     out.mkdir()
@@ -232,7 +253,7 @@ def run(root,mapping,reference,targets,base,slot,out):
         writer.writeheader()
         writer.writerows(observed)
     save(out,results,slot=slot,replays=inputs,observed=sha(out/"observed.tsv"),targets=digest,
-         assignment_source=cohort[-1],torch=versions.pop(),graph=GROUPS,
+         assignment_source=cohort[-1],torch=versions.pop(),graph=GROUPS,**extra,
          note="First minus second. Interaction is single minus joint filter effect. Gates use full outputs.")
 
 
@@ -241,4 +262,5 @@ if __name__=="__main__":
     for name in ("root","mapping","reference","targets","base","out"):
         p.add_argument("--"+name,type=Path,required=True)
     p.add_argument("--slot",type=int,required=True)
+    p.add_argument("--common-epoch",action="store_true")
     run(**vars(p.parse_args()))
