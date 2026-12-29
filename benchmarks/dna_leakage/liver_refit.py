@@ -53,7 +53,7 @@ def preflight(rows,data,features,n):
 def draw(spec):
     j,excluded,unit,seed=spec
     data,rows,features,out=STATE
-    boot=excluded=="none"
+    boot=excluded=="none" and j<199
     order=1595000+j if boot else 155400
     plans={(sp,arm):assignment(data,rows,sp,order,arm,525) for sp in SOURCES for arm in ARMS}
     blocks=[r["block"] for r in rows]
@@ -66,7 +66,7 @@ def draw(spec):
     records=[]
     for (sp,arm),q in plans.items():
         obs=labels(data,sp,q,"all")
-        if not boot:
+        if excluded!="none":
             for role in obs:
                 if (role in ("train","source_val"))==(sp==excluded):
                     obs[role]=np.delete(obs[role],unit,axis=1)
@@ -87,12 +87,19 @@ def draw(spec):
     return records
 
 
-def run(root,panel,out,workers):
+def run(root,panel,out,workers,graph=None,intervals=None):
     import torch
     global STATE
     torch.use_deterministic_algorithms(True)
     torch.set_num_threads(1)
     data,rows,features=prepare(root,panel)
+    if (graph is None)!=(intervals is None):
+        raise ValueError("Both group mapping and assembly checks are required")
+    out.mkdir()
+    extra={}
+    if graph is not None:
+        from liver_rebuild import rebuild
+        data,rows,extra=rebuild(data,rows,graph,intervals,out)
     preflight(rows,data,features,525)
     STATE=(data,rows,features,out)
     schedule=[(j,"none",-1,1597000+j) for j in range(199)]
@@ -100,14 +107,18 @@ def run(root,panel,out,workers):
         for unit in range(data[sp+"_labels"].shape[1]):
             for seed in SEEDS:
                 schedule.append((len(schedule),sp,unit,seed))
-    out.mkdir()
+    if graph is not None:
+        if len(schedule)!=229:
+            raise ValueError("Unexpected number of donor runs")
+        for seed in SEEDS:
+            schedule.append((len(schedule),"none",-1,seed))
     results=[]
     with get_context("fork").Pool(workers) as pool:
         for j,part in enumerate(pool.imap(draw,schedule)):
             results.extend(part)
             if j%5==0:
                 print(j,len(schedule),len(results),flush=True)
-    save(out,results,panel=INPUT,workers=workers,train=525,draws=199,
+    save(out,results,panel=INPUT,workers=workers,train=525,draws=199,**extra,
          note="Paired block resampling stratified by joint assignment after source reallocation. Each leave-out drops one biological unit in both directions. Conditional on previously used families and tracks.")
 
 
@@ -116,4 +127,6 @@ if __name__=="__main__":
     for name in ("root","panel","out"):
         p.add_argument("--"+name,type=Path,required=True)
     p.add_argument("--workers",type=int,required=True)
+    p.add_argument("--graph",type=Path)
+    p.add_argument("--intervals",type=Path)
     run(**vars(p.parse_args()))
