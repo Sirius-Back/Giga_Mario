@@ -287,3 +287,5 @@ For #1626, run the two stages in README and the intergenic history tests before 
 For #1627, verify both species and chromosome keys after decoding the binary inventory in intergenic_folds. Require the archive join regression test. The pilot without decoded historical coordinates is invalid. Report joint reachability separately from the packing upper bound and never count individual queries in overlapping native contexts as independent.
 
 For #1628, inspect only library chromosome inventories until intergenic eligibility is frozen. Verify both full-length reciprocal mappings and oriented bases in both assemblies. Propagate non-identical and missing placements across projected overlaps and original groups, independently per width. Separate previously used donors from new loci.
+
+For #1629, replay historical contacts per pair on a common eligible panel before any mask sensitivity. Preserve coordinate bans, group links and the strict all-word exclusion for actual use. Distinguish mask provenance, word complexity, inventory frequency and exact extension. Keep regions and species explicit and avoid inferring shortcut learning or homology from a word hit.
