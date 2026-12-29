@@ -259,3 +259,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Verify profile bin and strand order, zero coverage, inactive outputs and the replayed final checkpoint. Hold out target labels from both optimization and epoch selection. Keep the 300-base adaptation distinct from native-context BPNet.
 - Replay every ordered assignment against the 0.12 reference and check half-open intervals and reverse complements across complete role pools before opening quantitative outcomes. Never substitute data in a missing library or an unavailable checkpoint.
 - Keep the numerical positive control independent of experimental measurements. It exercises optimizer and split scoring only. Never count its repeated output channels as biological validations.
+- Measure replicate agreement only within a single locked analysis. Report both the covered intersection and union, retain zero counts in level metrics and never assign perfect agreement to a singleton or an empty comparison.
