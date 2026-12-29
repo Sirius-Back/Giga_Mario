@@ -439,3 +439,9 @@ Recreate the input manifest with `python profile_inputs.py --metadata $METADATA 
 ### Quantitative panel checks (#1548)
 
 Run `python profile_panel.py --root $D --profiles $R/profiles --out $NEW --partial` while the series is running. This validates every finished record and records the missing set. It cannot produce targets. Once all 28 records are available, omit `--partial` and supply a fresh output directory. The complete panel checks the exact library, biological replicate, extraction policy, assembly, cohort, ordered indices, checksum, nonnegative integer counts and totals before aggregation. See `QUANTITATIVE.md` for the evaluation contract.
+
+### Frozen NT initialization sensitivity (#1603)
+
+Before inspecting new readouts, fix random encoder seeds 160300–160303. The earlier seed 1559 and pretrained checkpoint are separate anchors. Retain the 0.12 primary comparison on mouse-to-human ATAC with family exclusion and the joint readout. Use all arms and both directions as sensitivities. In three fresh processes run `nt_seed_audit.py encode`, `diagnose`, `fit` with `--root $D --mapping $P/paths/groups.tsv --baseline $R --seed $s --folder $Q/features_$s --workers 4`. Supply `--out $Q/diagnostics_$s` or `--out $Q/heads_$s` for the latter two. For 1559 and pretrained run only diagnose. Use `reciprocal_outputs.py` on each new head grid. No encoder seed selection.
+
+Use the exact original pooling, 300 bases and both strands. Report total variance, leading covariance share and exp(entropy of covariance eigenvalue fractions) on each fixed training set before and after scaling. A ridge probe with unit penalty measures GC and CpG recovery on source selection relative to training means. Freeze predictor training, checkpoint selection and all bootstrap assignments. Summarize the 199 matched refits separately by encoder seed. Neither seed count nor refit count is a count of independent families. End-to-end optimization is a different experiment.
