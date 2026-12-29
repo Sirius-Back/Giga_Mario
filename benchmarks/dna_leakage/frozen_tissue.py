@@ -67,7 +67,7 @@ def nt_tokens(seq,vocab):
     return [vocab["<cls>"]]+[vocab[seq[j:j+6]] for j in range(0,len(seq),6)]
 
 
-def nt_model(path,random):
+def nt_components(path,random):
     import torch
     from safetensors.torch import load_file
     for name,digest in NT.items():
@@ -86,9 +86,15 @@ def nt_model(path,random):
         model.load_state_dict(load_file(path/"model.safetensors"),strict=True)
     vocab={v:i for i,v in enumerate((path/"vocab.txt").read_text().splitlines())}
     model.eval()
+    return model.esm,vocab
+
+
+def nt_model(path,random):
+    import torch
+    encoder,vocab=nt_components(path,random)
     def f(seq):
         ids=torch.tensor([nt_tokens(s,vocab) for s in seq])
-        h=model.esm(ids,attention_mask=torch.ones_like(ids)).last_hidden_state
+        h=encoder(ids,attention_mask=torch.ones_like(ids)).last_hidden_state
         return h[:,1:].mean(1)
     return f
 
