@@ -3,10 +3,19 @@ import unittest
 import numpy as np
 from identity_paths import Trace, trace_rows
 from independent_pairs import join
-from identity_rescore import masked, protect, liver_labels, ROLES
+from identity_rescore import masked, protect, liver_labels, ROLES, location, verify_draws
 
 
 class Identity(unittest.TestCase):
+    def test_refit_protocol_and_incomplete_grid(self):
+        run=dict(series="primary_refit",source="human",method="family",assay="atac",
+                 draw="8",stage="selected")
+        self.assertEqual(location("primary_refit",run),"0008_human_family")
+        with self.assertRaises(ValueError):
+            verify_draws([run])
+        with self.assertRaises(KeyError):
+            verify_draws([run,run])
+
     def test_trace_distinguishes_symbols_and_closes_blocks(self):
         uf=Trace()
         join(uf,"e:a","mouse:name")

@@ -63,6 +63,8 @@ def masked(y, p, mean, keep, ref):
 
 
 def location(kind, r):
+    if kind == "primary_refit":
+        return f"{int(r['draw']):04}_{r['source']}_{r['method']}"
     if kind == "liver_refit":
         return f"draw_{int(r['draw']):04}/"+"_".join(r[k] for k in ("source","method","model"))
     if kind == "liver_fixed":
@@ -122,7 +124,7 @@ def recalculate(root, kind, groups, donors, y):
     return manifest["scores_sha256"],results
 
 
-def run(root, liver, mapping, out):
+def run(root, liver, mapping, out, additional=False):
     check(mapping, GROUPS, "sha256")
     cohort,_ = load(root)
     by = list(rows(mapping))
@@ -141,18 +143,39 @@ def run(root, liver, mapping, out):
     sources = {"tissue_mlp":root/"tissue_mlp", **{m:root/"heads"/m for m in
                ("cad","cad_random","nt_pre","nt_random")}, "composition":liver/"heads_laplas",
                "liver_fixed":liver/"liver_fixed","liver_refit":liver/"liver_refit"}
+    if additional:
+        sources = {"primary_refit":root/"refit", "threshold":root/"sixty"}
     scores, provenance = [], {}
     for kind, path in sources.items():
         provenance[kind], part = recalculate(path,kind,groups,donors,y)
         scores.extend(part)
         print(kind,len(part),max(r["z_train"] for r in part),max(abs(r["change"]) for r in part),flush=True)
+    if additional:
+        verify_draws(scores)
     out.mkdir()
     save(out,scores,graph=GROUPS,inputs=provenance,panel=INPUT,
          note="Frozen scores with expanded external exclusion. No retraining or reselection. Multiplicities retained.")
+
+
+def verify_draws(scores):
+    planned = {(str(d),sp,arm,a) for d in range(999) for sp in ("human","mouse")
+               for arm in ("family","hf_w7_t25") for a in ASSAYS}
+    fixed = {(str(d),sp,a,t) for d in range(155400,155420) for sp in ("human","mouse")
+             for a in ASSAYS for t in ("selected","last")}
+    for r in scores:
+        if r["series"]=="primary_refit" and r["stage"]=="selected":
+            planned.remove((r["draw"],r["source"],r["method"],r["assay"]))
+        elif r["series"]=="threshold" and r["method"]=="hf_w7_t60":
+            fixed.remove((r["allocation"],r["source"],r["assay"],r["stage"]))
+        else:
+            raise ValueError("Unexpected additional run")
+    if planned or fixed:
+        raise ValueError("Incomplete primary refit or threshold grid")
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for name in ("root","liver","mapping","out"):
         p.add_argument("--"+name,type=Path,required=True)
+    p.add_argument("--additional",action="store_true")
     run(**vars(p.parse_args()))
