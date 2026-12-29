@@ -431,3 +431,7 @@ The source-only comparator fits a monotone affine rule on the original source se
 ### Individual tissue checks (#1568)
 
 Run `python reciprocal_outputs.py --root $D --archive $R/heads_cad --out $R/outputs_cad` for each matched model and `primary`. Reopen every selected forecast, check the full ordered assignment and original five-role scores, then evaluate tissue-specific Brier and rank skill. A one-class role has undefined AUROC and cannot pass the ranking check. Retain all outputs when summarizing performance.
+
+### Quantitative assay inputs (#1548)
+
+Recreate the input manifest with `python profile_inputs.py --metadata $METADATA --out new.tsv` from the exact 16 archived experiment JSONs behind `tracks.tsv`. Compare to `profile_inputs.tsv` before use. From a fresh output directory run `python profile_inputs.py --root $D --out $PROFILES --index $SLURM_ARRAY_TASK_ID` for 0 through 27. Use bounded parallelism. Each temporary alignment is size and checksum verified. Keep replicate-level, unshifted, aligned 5′ end counts in the sequence orientation. Both ends contribute in ATAC. CTCF is single-ended. Do not equate these with fragments, bias-corrected activity, or normalized quantitative labels. `mapped` is an index statistic before the additional record filter.
