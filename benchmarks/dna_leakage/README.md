@@ -551,3 +551,17 @@ git -C "$checkout" diff --exit-code HEAD -- benchmarks/dna_leakage
 ```
 
 Record the submitted job IDs and their prerequisites. If the guard fails, verify the state and output directories of each descendant before replacing cancelled checks. A failed postprocessing job does not invalidate completed training receipts.
+
+### Conditional uncertainty in the fixed quantitative pilot (#1616)
+
+After checking the pilot contrasts, run
+
+```bash
+OPENBLAS_NUM_THREADS=1 python "$B/quantitative_skill.py" --root "$D" \
+  --mapping "$P/paths/groups.tsv" --reference "$R/heads_nt_random" \
+  --targets "$T/targets" --base "$T" --out "$NEW"
+```
+
+This post hoc check uses the eight cells for family and hashFrag 7/25 from slot 0. Draw the observed number of target components with replacement in each role, with the same multiplicities across forecasts, filters and tissues. Give each covered promoter equal weight after resampling. Retain zero-end promoters for signal level. For shape, exclude empty observations only after sampling and keep the number of usable draws. Report the training-mean loss minus model loss for level. For shape, subtract model loss from the lower of the two baseline losses in each draw. Reconstruct the filter contrasts on identical queries within each draw. Report 2.5% and 97.5% pointwise percentiles across 1,999 draws with the original point estimates.
+
+These ranges condition on the trained checkpoints, references and assays. They quantify query sampling variability only. They do not correct for multiple comparisons, estimate variability over training draws or change the original inclusion and learning checks. Keep individual selection and the last epoch separate. Intermediate common epochs lack the saved forecasts needed for this analysis.
