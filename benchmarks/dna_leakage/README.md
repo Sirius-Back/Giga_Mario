@@ -524,3 +524,15 @@ The filter comparison starts with 7/25 minus family. Sharing compares assay-spec
 After the full contrasts for one allocation have been verified in RUN/contrasts, repeat the quantitative_contrasts.py command above with `--common-epoch` and a fresh output directory RUN/common. This reads the archived training histories. It first verifies their digests, independently finds each original selected epoch and checks the selected and final losses, skill diagnostics and denominators against the replays. For a fixed direction, architecture, tissue and endpoint use the earliest minimum of four equally weighted source selection curves (7/25 and family by assay-specific and joint training). A missing source shape remains unavailable. Allow level losses above one. Keep independent selection and the final epoch in the primary report.
 
 Each allocation has 256 common-epoch observations and 320 effects before depth stratification. The corresponding totals including shape strata are 640 and 800. The common epoch can differ across architectures. Use the fixed final epoch for comparing GC/CpG and BPNet-lite at the same update count. Scores at intermediate common epochs come from the history. They add no new fits or predictions reconstructed from weights.
+
+### Paired refit ledger (#1614)
+
+When both series and all source-only stopping checks have completed, run
+
+```bash
+python "$B/refit_ledger.py" --root "$D" --mapping "$P/paths/groups.tsv" \
+  --reference "$R/heads_nt_random" --targets "$T/targets" \
+  --nt "$W/refits_nt" --quantitative "$T/refits" --out "$NEW"
+```
+
+The ledger requires every draw in slots 20–39. It reconstructs the ordered roles from the S68 reference, verifies the NT fit and history identifiers and joins the quantitative replays and their primary and common-epoch receipts. Expect 160 assignment records. Exactly 80 cover the same roles for both experiments (family or 7/25). Each draw has its own head initialization, and all draws start with the same pretrained encoder. Quantitative refits have 200 updates per fit and NT refits have 440. These records establish pairing and completeness only. They are unsuitable for comparing effects across different tasks or counting independent families.
