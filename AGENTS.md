@@ -249,3 +249,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Verify any frozen feature extension against the source seed and model, check numeric overlap on existing examples, and require complete matched ID coverage before fitting different heads.
 - For matched heads fix the allocation across models and modes, including full train and role indices. Compare single-assay and joint readouts under the same seed and update count. Separate nominal parameter counts from effective inputs. Report both the unfiltered and comparable-skill contrasts.
 - Check the PH scan manifest or compiler before opening a run directory. Supply the verified portable scan on mixed worker pools. Verify its source and shared object before use.
+- Keep target support outside every possible source and evaluation group across filters. Mark support calibration as few-shot transfer even when the external query families remain unseen. Never use evaluation-side isotonic fits for prediction.
