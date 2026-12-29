@@ -26,7 +26,7 @@ def retained(rows,mapped):
     for i,(r,m) in enumerate(zip(rows,mapped)):
         if int(m["index"])!=i or any(r[k]!=m[k] for k in ("block","species","chrom","start")):
             raise ValueError("Incorrect mapped identity")
-        if m["status"]!="identical":
+        if m["status"]!="identical" or m["chrom"]=="chrX":
             drop.add(m["block"])
     return {i for i,r in enumerate(rows) if r["block"] not in drop}
 
@@ -161,7 +161,7 @@ def run(root,meta,files,out):
     save(out,result,cohort=COHORT,external=EXTERNAL,peaks=pins,metadata=META,mapping=MAPPING,
          arrays=hashlib.sha256(f.read_bytes()).hexdigest(),retained=len(ids),
          available={sp:{k:len(idx) for k,idx in a.items()} for sp,a in groups.items()},
-         scope="Previously used gene roles with external measurements. Sentinel 255 denotes unavailable labels.")
+         scope="Autosomes in both species. Previously used gene roles with external measurements. Sentinel 255 denotes unavailable labels.")
 
 
 if __name__=="__main__":

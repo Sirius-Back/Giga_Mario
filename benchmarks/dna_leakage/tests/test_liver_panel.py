@@ -14,6 +14,11 @@ class LiverInventory(unittest.TestCase):
         with self.assertRaises(ValueError):
             retained(rows,mapped[::-1])
 
+    def test_chromosome_quarantine(self):
+        rows=[dict(block="a",species="s",chrom=c,start="0") for c in ("chr1","chrX")]
+        mapped=[dict(r,status="identical",index=i) for i,r in enumerate(rows)]
+        self.assertEqual(retained(rows,mapped),set())
+
     def test_boundary_and_technical(self):
         with tempfile.TemporaryDirectory() as d:
             f=Path(d)/"peak.gz"

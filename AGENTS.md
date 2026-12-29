@@ -237,3 +237,4 @@ More `splits/*.md` files will be added; keep this structure.
 - Separate direct similarities from connected-component removal and from measured response to a relative. Longer exact strings in the flank sensitivity do not revise the original allocation.
 - Separate last and source-selected epochs in reproducibility audits. Verify ordered assignment IDs, target summaries and exact within-platform repeats. Report CPU sensitivity rather than pooling hardware as biological replicates.
 - Verify liver technical replicate groupings through sample descriptions. Drop entire failed mapping blocks. Reject missing chromosomes, sentinel labels in active roles, mismatched assays and disjointness failures before fitting.
+- Never convert an unmeasured chromosome into all-negative labels. For these liver assays exclude chromosome X components on both sides. Retain the failed 550-source cell alongside any separate matched-size sensitivity.
