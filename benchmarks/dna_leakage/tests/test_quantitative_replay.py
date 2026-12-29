@@ -8,7 +8,7 @@ import numpy as np
 import quantitative_grid as grid
 from intervention import verified
 from quantitative_fit import ROLES, fit
-from quantitative_replay import ENDPOINTS, CHANNELS, replay, run, selection, validate_summary, SUMMARY
+from quantitative_replay import ENDPOINTS, CHANNELS, replay, replay_tag, run, selection, validate_summary, SUMMARY
 
 try:
     import torch
@@ -22,6 +22,15 @@ except ImportError:
 
 
 class CheckpointTests(unittest.TestCase):
+    def test_assignment_metadata_is_preserved_and_checked(self):
+        tag=dict(train_n=3,unique_train=2,method="family")
+        out=replay_tag(tag,[4,4,5])
+        self.assertEqual(out,dict(assigned_train_n=3,unique_train=2,method="family"))
+        self.assertEqual(tag["train_n"],3)
+        for train in ([4,5],[4,5,6]):
+            with self.assertRaisesRegex(ValueError,"multiplicity"):
+                replay_tag(tag,train)
+
     def test_select_by_source_or_explicitly_missing(self):
         rows=[dict(channel=CHANNELS[0],epoch=k,endpoint=e,source_val=v,zsv=z)
               for k,(v,z) in enumerate(((.3,.1),(.2,.8),(.2,.2)),1) for e in ENDPOINTS]
@@ -57,13 +66,16 @@ class ReplayTests(unittest.TestCase):
         self.q["train"][0]=self.q["train"][1]
         n=rng.integers(1,32,(30,8))
         n[self.q["source_val"],0]=0
+        n[self.q["train"][0],0]=0  # Repeated, so this removes two covered observations.
         self.targets=(np.log1p(n),np.eye(60)[rng.integers(60,size=(30,8))]*(n[:,:,None]>0),n)
         tmp=tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.path=Path(tmp.name)/"cell"
 
     def test_cell_replay_missing_shape_and_digest(self):
-        tag=dict(slot=0,source="mouse",method="family",seed=15520)
+        tag=dict(slot=0,draw=-1,order=155400,seed=15520,source="mouse",method="family",
+                 assignment="fixture",train_n=6,unique_train=5,strata=0,singletons=0,
+                 source_val_kin=0,val_kin=0,test_kin=0,zsv_kin=0)
         cohort=([dict(dna=s) for s in self.seq],None,None,None,"ref")
         out=self.path.parent/"replay"
         with patch.object(grid,"locked",return_value=cohort), \
@@ -75,6 +87,10 @@ class ReplayTests(unittest.TestCase):
             meta,records=verified(out)
             self.assertEqual(meta["fit_scores"],verified(self.path)[0]["scores_sha256"])
             self.assertEqual(len(records),64)
+            self.assertEqual({(r["assigned_train_n"],r["unique_train"]) for r in records},{("6","5")})
+            for r in records:
+                expected="4" if r["endpoint"]=="shape" and r["channel"]==CHANNELS[0] else "6"
+                self.assertEqual(r["train_n"],expected if r["available"]=="1" else "")
             missing=[r for r in records if r["available"]=="0"]
             self.assertEqual(len(missing),2)
             for r in missing:

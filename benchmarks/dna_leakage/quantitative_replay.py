@@ -143,6 +143,15 @@ def validate_summary(rows,records,tag,files):
                               **files,**{k:r[k] for k in SUMMARY}))
 
 
+def replay_tag(tag,train):
+    """Keep assignment multiplicity separate from per-output coverage."""
+    if tag["train_n"]!=len(train) or tag["unique_train"]!=len(set(train)):
+        raise ValueError("Changed training multiplicity")
+    result=tag.copy()
+    result["assigned_train_n"]=result.pop("train_n")
+    return result
+
+
 def run(root,mapping,reference,targets,cell,out):
     import torch
     source_revision()
@@ -158,6 +167,7 @@ def run(root,mapping,reference,targets,cell,out):
     first=rows[0]
     (tag,q),=[(t,v) for t,v in grid.plan(cohort,int(first["slot"]))
               if t["source"]==first["source"] and t["method"]==first["method"]]
+    allocation=replay_tag(tag,q["train"])
     outcomes,digest=grid.panel(targets)
     expected=dict(preflight=False,cohort=grid.COHORT,external=grid.EXTERNAL,graph=grid.GROUPS,
                   assignment_source=cohort[-1],targets=digest,arch=arch,epochs=EPOCHS,batch=BATCH,
@@ -175,7 +185,7 @@ def run(root,mapping,reference,targets,cell,out):
             check_scores(row,dict(**tag,**files))
         results=replay(folder,seq,outcomes,q,mode,arch,tag["seed"])
         validate_summary(saved,results,tag,files)
-        records.extend(dict(**tag,arch=arch,**r) for r in results)
+        records.extend(dict(**allocation,arch=arch,**r) for r in results)
     if len(records)!=64:
         raise ValueError("Incomplete quantitative replay")
     keys=list(dict.fromkeys(k for r in records for k in r))
