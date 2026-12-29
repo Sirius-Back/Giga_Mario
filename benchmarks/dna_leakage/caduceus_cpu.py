@@ -82,7 +82,7 @@ def tokens(s):
     return ["ACGT".index(v)+7 for v in s]
 
 
-def cad_model(path,random,out):
+def ph_components(path,random):
     import torch
     from transformers.models.mamba.modeling_mamba import MambaMixer,MambaConfig
     from safetensors.torch import load_file
@@ -122,6 +122,12 @@ def cad_model(path,random,out):
         layers.append((torch.ones_like(norm) if random else norm,*pair))
     if data:
         raise ValueError(list(data))
+    return emb,last,layers
+
+
+def cad_model(path,random,out):
+    import torch
+    emb,last,layers=ph_components(path,random)
     scan=compiled(out)
     def forward(ids,reference):
         x=emb[ids]
