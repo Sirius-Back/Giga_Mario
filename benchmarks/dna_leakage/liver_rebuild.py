@@ -7,7 +7,7 @@ from tissue_data import check
 from independent_pairs import write
 
 
-def assign_groups(data, rows, groups, valid, split):
+def assign_groups(data, rows, groups, valid, split, *, arms=ARMS):
     """Conservative restriction of archived hashFrag pools. All picks are label blind."""
     if len(rows)!=len(groups) or not 0<split<len(rows):
         raise ValueError("Invalid graph")
@@ -38,7 +38,7 @@ def assign_groups(data, rows, groups, valid, split):
             raise ValueError("Residual evaluation overlap")
         forbid = failed | roles["zsv"] | roles["source_val"]
         pool = set(data[sp+"_pool"])
-        for arm in ARMS:
+        for arm in arms:
             if not set(data[sp+"_"+arm]) <= pool:
                 raise ValueError("Unknown source")
             ban = forbid | (roles["val"] | roles["test"] if arm=="family" else set())
