@@ -25,6 +25,24 @@ def tiny():
 
 @unittest.skipIf(torch is None,"PyTorch required for differentiable PH")
 class TrainablePH(unittest.TestCase):
+    @unittest.skipUnless(importlib.util.find_spec("safetensors"),"safetensors required")
+    def test_strict_random_archive(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from safetensors.torch import save_file
+        from cad_trainable import checksum, restore, sha
+        with TemporaryDirectory() as d:
+            p=Path(d)/"random.safetensors"
+            original=nn.Linear(4,3)
+            net=nn.Linear(4,3)
+            save_file(original.state_dict(),p)
+            with self.assertRaises(ValueError):
+                restore(net,p)
+            with self.assertRaises(ValueError):
+                restore(net,p,sha(p),"wrong")
+            restore(net,p,sha(p),checksum(original))
+            self.assertEqual(checksum(net),checksum(original))
+
     def test_strands(self):
         x=strand_tokens(["A"*300])
         self.assertEqual(x.shape,(1,2,300))

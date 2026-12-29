@@ -18,6 +18,8 @@ from zsv import save
 
 EXTENSION="c8f845ec33a2dedc50531329551cbdc739b60cbc2780be5ae3fd155a72559e9a"
 WHEEL="7201849146fb3b517e1a89741c4042596652dea24f44a94e4a83e6246353f49e"
+RANDOM_FILE="fa991ef4dbdf2a2234d5b8d8e6b6c894451fabe8594bfd9864c7ddd3551c1ec9"
+RANDOM_STATE="9ebba426c8fad3a5b5ea103c142c923381149138d2040ab6f42cb968974c9a94"
 
 
 def cuda_scan():
@@ -95,11 +97,22 @@ def pooled(encoder,x):
     return y.reshape(len(x),2,-1).mean(1)
 
 
-def model(root,random,scan):
+def restore(net,path,digest=RANDOM_FILE,state=RANDOM_STATE):
+    if sha(path)!=digest:
+        raise ValueError("Unexpected random PH archive")
+    from safetensors.torch import load_file
+    net.load_state_dict(load_file(path),strict=True)
+    if checksum(net)!=state:
+        raise ValueError("Random PH weights differ after loading")
+
+
+def model(root,random,scan,initial=None):
     torch.manual_seed(INITIAL)
     m=Encoder(ph_components(root/"input/cad",random),scan)
     if len(m.layers)!=16 or m.embedding.weight.shape[1]!=256:
         raise ValueError("Wrong PH geometry")
+    if random and initial is not None:
+        restore(m,initial)
     return m
 
 
@@ -158,8 +171,8 @@ def recurrent(u,dt,a,b,c,d):
     return torch.stack(values,dim=-1)
 
 
-def check_model(root,random,ids,device,scan):
-    net=model(root,random,None).eval()
+def check_model(root,random,ids,device,scan,initial=None):
+    net=model(root,random,None,initial).eval()
     digest=checksum(net)
     x=torch.from_numpy(ids)
     short=x[:1,:,:23].flatten(0,1)
@@ -219,9 +232,11 @@ def measure(net,x,reference):
                 peak_bytes=torch.cuda.max_memory_allocated(),updated=checksum(net))
 
 
-def run(root,out,cpu=False):
+def run(root,out,cpu=False,initial=None):
     if out.exists():
         raise FileExistsError(out)
+    if not cpu and initial is None:
+        raise ValueError("GPU checks require the archived random start")
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     torch.backends.cuda.matmul.allow_tf32=False
@@ -237,11 +252,11 @@ def run(root,out,cpu=False):
         raise ValueError("Missing complete batch")
     records=[]
     for random in (False,True):
-        checked=check_model(root,random,x,device,scan)
+        checked=check_model(root,random,x,device,scan,initial)
         if cpu:
             stats=checked
             with torch.no_grad():
-                net=model(root,random,recurrent).eval()
+                net=model(root,random,recurrent,initial).eval()
                 y=pooled(net,torch.from_numpy(x[:2])).numpy()
                 ref=cached(root,random,idx[:2])
                 np.testing.assert_allclose(y,ref,rtol=5e-4,atol=5e-4)
@@ -260,6 +275,7 @@ def run(root,out,cpu=False):
         raise ValueError("Missing initialization contrast")
     out.mkdir()
     save(out,records,device=device,gpu="" if cpu else torch.cuda.get_device_name(),torch=torch.__version__,
+         random_file=RANDOM_FILE if initial is not None else None,
          weights=WEIGHTS,scan="recurrence" if cpu else EXTENSION,seed=INITIAL,
          short=23,full_batch=2 if cpu else BATCH,note="Numerical checks only. No assay labels.")
 
@@ -269,4 +285,5 @@ if __name__=="__main__":
     for name in ("root","out"):
         p.add_argument("--"+name,type=Path,required=True)
     p.add_argument("--cpu",action="store_true")
+    p.add_argument("--initial",type=Path)
     run(**vars(p.parse_args()))
