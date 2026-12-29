@@ -79,8 +79,8 @@ def join(uf, *keys):
         uf.link(keys[0], k)
 
 
-def graph(inventory, candidates, mgi, info, pairs, tissue):
-    uf = Components([])
+def graph(inventory, candidates, mgi, info, pairs, tissue, *, trace=None):
+    uf = Components([]) if trace is None else trace
     visited, seen, known = set(), set(), set()
     screened = {r["family"] for r in candidates}
     for sp, symbol, gene, family, used in inventory:
@@ -182,7 +182,7 @@ def write(path, data, columns=None):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def run(ncbi, mgi, inventory, candidates, tissue, base, external, refs, out):
+def connect(ncbi, mgi, inventory, candidates, tissue, base, external, *, trace=None):
     inputs = {mgi:MGI, inventory:INVENTORY, candidates:CANDIDATES, tissue:INPUT,
               base:COHORT, external:EXTERNAL, ncbi/"pairs.tsv":PAIRS}
     for name, digest in GENE_INFO.values():
@@ -203,9 +203,14 @@ def run(ncbi, mgi, inventory, candidates, tissue, base, external, refs, out):
     a = history(tissue, ("species", "symbol", "mgi"))
     b = history(candidates, ("family",))
     with inventory.open(encoding="utf-8") as f:
-        links = graph(csv.reader(f, delimiter="\t"), b, rows(mgi), info, edges, a)
+        links = graph(csv.reader(f, delimiter="\t"), b, rows(mgi), info, edges, a, trace=trace)
     fields = ("gene","species","symbol")
     previous = old_links(history(base, fields), history(external, fields), links[0], a)
+    return edges, pairs, info, links, previous
+
+
+def run(ncbi, mgi, inventory, candidates, tissue, base, external, refs, out):
+    edges, pairs, info, links, previous = connect(ncbi, mgi, inventory, candidates, tissue, base, external)
     transcripts = {}
     for sp, (name, _, _, digest) in GENOMES.items():
         ref = refs/(name+".refseq.gz")
