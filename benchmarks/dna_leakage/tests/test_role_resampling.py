@@ -1,6 +1,6 @@
 import hashlib
 import unittest
-from role_resampling import ROLES, describe, ordered, record_slot
+from role_resampling import ROLES, index_ledger, describe, ordered, record_slot
 
 
 class Resampling(unittest.TestCase):
@@ -43,3 +43,12 @@ class Resampling(unittest.TestCase):
             describe([0,2],[0,1],self.blocks)
         with self.assertRaises(ValueError):
             describe([0,0],[0,1],["a","a"])
+
+    def test_text_slot_is_typed_for_verification_only(self):
+        r=dict(source="human",method="family",slot="20")
+        def verify(rows):
+            self.assertEqual(rows[0]["slot"],20)
+        result=index_ledger([r],verify)
+        self.assertEqual(result["human","family",20]["slot"],"20")
+        with self.assertRaises(ValueError):
+            index_ledger([dict(r,slot="20.5")],verify)

@@ -61,6 +61,13 @@ def record_slot(plans,base,blocks,ledger):
     return result
 
 
+def index_ledger(rows,verify):
+    # The series verifier works with integer slots. The assignment comparison
+    # below still requires an exact replay of all original serialized fields.
+    verify([dict(r,slot=int(r["slot"])) for r in rows])
+    return {(r["source"],r["method"],int(r["slot"])):r for r in rows}
+
+
 def run(root,mapping,reference,ledger,out):
     from quantitative_grid import locked,plan
     from tissue_rebuild import allocate
@@ -72,8 +79,7 @@ def run(root,mapping,reference,ledger,out):
         raise ValueError("Wrong S68 ledger")
     with path.open() as f:
         rows=list(csv.DictReader(f,delimiter="\t"))
-    verify_series(rows)
-    tags={(r["source"],r["method"],int(r["slot"])):r for r in rows}
+    tags=index_ledger(rows,verify_series)
     cohort=locked(root,mapping,reference)
     entries,data,blocks=cohort[:3]
     records=[]

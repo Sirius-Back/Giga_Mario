@@ -295,3 +295,5 @@ For #1632, distinguish which pairs form links from which pairs contribute to rep
 For #1633, freeze the 65 whole reserve groups before inspecting visible alignments. Keep both species and all linked pairs together. Verify the four coordinate systems and canonical words at the boundary. Keep the reserve outside native grouping, audit both target limits, and distinguish direct, transitive and giant-group coverage from evidence of supervised leakage.
 
 For #1636, check all five role vectors against the archived assignment ledger. In S68 distinguish identical queries across policies within one draw from resampled queries across draws. Do not isolate a training-only effect from these draws or silently change their resampling scheme.
+
+For #1637, convert slot to an integer for verify_series while preserving the original TSV representation for exact tag checks. Test both representations before replaying an archived series.
