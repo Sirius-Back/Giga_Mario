@@ -373,3 +373,5 @@ For #1685 prefer one Slurm array element per rotation and source when six serial
 For #1686 count the optimistic maximum after ignoring projection uncertainty only as an upper bound. Never use these counts to re-admit a group, reserve a panel or open activity tracks.
 
 For #1687 compare source skill scales only after reproducing the original null for every binary arm. Hold the learning checks fixed, exclude ZSV from selection and keep chromosome calibration separate from independent replication. Aggregate per-output errors for the macro null.
+
+For #1688 keep all three source scales and their intersection. Match filters and supervision modes separately on the same scale. Apply S110 own-mean checks for tissue readouts only. Neither external loss nor the direction of change can determine eligibility. Count each quartet once.
