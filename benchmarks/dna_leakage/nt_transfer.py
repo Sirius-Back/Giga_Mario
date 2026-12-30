@@ -88,7 +88,7 @@ def table(file,rows):
 
 
 def fit(encoder,x,y,q,mode,tune,device,tag,out,epochs=EPOCHS,batch=BATCH,*,pool=pooled,
-        order_seed=None,encoder_seed=INITIAL):
+        order_seed=None,encoder_seed=INITIAL,epoch_predictions=None):
     import torch
     if mode not in MODES or out.exists() or epochs<1 or batch<1:
         raise ValueError("Invalid run")
@@ -144,6 +144,8 @@ def fit(encoder,x,y,q,mode,tune,device,tag,out,epochs=EPOCHS,batch=BATCH,*,pool=
             loss.backward()
             optimizer.step()
         pred=predict()
+        if epoch_predictions is not None:
+            epoch_predictions.append(pred.copy())
         for j,a in enumerate(assays):
             values=pred[:,4*j:4*j+4]
             obs=y[:,select(a)]
