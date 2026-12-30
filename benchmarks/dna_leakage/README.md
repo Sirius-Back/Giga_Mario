@@ -973,3 +973,12 @@ Submit resume_ph1696.sh once from the original pinned Caduceus checkout on midas
 ### Sensitivity of the liver ATAC observation to training choice (#1697)
 
 Run `rotation_priorities.py` with the #1690 arguments, omitting model and setting a new output directory. For each of 20 draws use one permutation of the eligible union, restricted separately to each rotation and filter. Use 550 mouse training records, the original 150 stopping records and unchanged human targets. The 512-column GC/CpG network predicts all four ATAC outputs. Retain the liver output at the source minimum and final epoch. Reuse an identical family fit across rotations after verifying training order, stopping records and evaluation roster. Predictions, training assignments and fit summaries permit independent replay. Treat the observed advantage as exploratory. For uncertainty conditional on fixed forecasts resample the 281 intact matched triples, sharing multiplicities across methods, roles, rotations, seeds and stopping rules.
+
+### Quantitative internal rotations (#1698)
+
+Use the same historical rotations as the promoter heads. The panel check validates 12 assignments, 5 roles and 8 tracks. Each row partitions the denominator into zero, 1–9, 10–19 and at least 20 ends. The internal holdout reuses historical groups.
+
+```bash
+panel_args=(--root "$D" --mapping "$P/paths/groups.tsv" --reference "$R/heads_nt_random" --history "$W/history1680" --rotation "$W/rotation1682" --filters "$W/filters1685" --targets "$W/quantitative/targets")
+python "$B/rotation_panel.py" "${panel_args[@]}" --out "$W/panel1698"
+```
