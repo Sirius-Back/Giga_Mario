@@ -375,3 +375,5 @@ For #1686 count the optimistic maximum after ignoring projection uncertainty onl
 For #1687 compare source skill scales only after reproducing the original null for every binary arm. Hold the learning checks fixed, exclude ZSV from selection and keep chromosome calibration separate from independent replication. Aggregate per-output errors for the macro null.
 
 For #1688 keep all three source scales and their intersection. Match filters and supervision modes separately on the same scale. Apply S110 own-mean checks for tissue readouts only. Neither external loss nor the direction of change can determine eligibility. Count each quartet once.
+
+For #1689 require the same 261-column model and exact GC and CpG reconstruction. Do not truncate inputs or retune training after masking. Use identical rotation assignments and a distinct results directory. A gain under role rotation on old groups is an internal control only.

@@ -89,7 +89,20 @@ def metrics(y,p,local):
     return result
 
 
-def run(root,mapping,reference,history,rotation,filters,out):
+def composition_only(x,rows):
+    """Retain the same two column positions, width, scaling and seed-dependent weights."""
+    require(x.shape==(len(rows),261), "Feature dimensions")
+    values=np.zeros_like(x)
+    for i,r in enumerate(rows):
+        dna=r["dna"]
+        require(len(dna)==300 and set(dna)<=set("ACGT"), "Invalid window")
+        values[i,0]=(dna.count("C")+dna.count("G"))/300
+        values[i,1]=dna.count("CG")/299
+    np.testing.assert_array_equal(values[:,:2],x[:,:2])
+    return values
+
+
+def run(root,mapping,reference,history,rotation,filters,out,composition=False):
     import torch
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
@@ -105,6 +118,8 @@ def run(root,mapping,reference,history,rotation,filters,out):
     require(x.shape==(8500,261) and y.shape==(8500,8), "Feature dimensions")
     np.testing.assert_array_equal(y,[[int(r[a+"_"+t]) for a in ASSAYS for t in TISSUES]
                                      for r in cohort[0][:8500]])
+    if composition:
+        x=composition_only(x,cohort[0][:8500])
     out.mkdir()
     observations,files=[],{}
     reference_predictions={}
@@ -143,11 +158,12 @@ def run(root,mapping,reference,history,rotation,filters,out):
     for pairs in sums.values():
         require(len(pairs)==3 and np.max(np.abs(np.sum(pairs,axis=0)))<1e-12, "Family cycle failed")
     save(out,observations,filters=digest,features=FEATURES,graph=GROUPS,files=files,seeds=SEEDS,
-         torch=str(torch.__version__),note="Internal crossover on old groups. No selection by holdout.")
+         composition_only=composition,torch=str(torch.__version__),note="Internal crossover on old groups. No selection by holdout.")
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for name in ("root","mapping","reference","history","rotation","filters","out"):
         p.add_argument("--"+name,type=Path,required=True)
+    p.add_argument('--composition',action='store_true',help='Use only GC and CpG in the 261-column model')
     run(**vars(p.parse_args()))
