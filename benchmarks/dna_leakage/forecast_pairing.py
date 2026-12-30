@@ -107,13 +107,19 @@ def scores(folder,ref):
     return linked(nt/"tissues.tsv",info["files"]["tissues.tsv"],256)
 
 
+def quantitative_scores(base,ref):
+    contrasts=base/"contrasts"
+    m,_=verified(contrasts)
+    require(m["scores_sha256"]==ref["contrasts"],"Quantitative audit changed")
+    return m,linked(contrasts/"observed.tsv",m["observed"],2560)
+
+
 def slot_rows(nt_root,quant,cohort,targets,records,slot):
     ref=next(r for r in records if r["slot"]==slot)
     nt=nt_root/f"slot_{slot}"
     base=quant/f"slot_{slot}"
-    m,_=verified(base/"contrasts")
-    require(m["scores_sha256"]==ref["contrasts"],"Quantitative audit changed")
-    obs=[r for r in linked(base/"observed.tsv",m["observed"],2560)
+    m,table=quantitative_scores(base,ref)
+    obs=[r for r in table
          if r["stratum"]=="all" and r["method"] in ARMS]
     for r in scores(nt,ref):
         r.update(arch="nt_tuned" if int(r["tune"]) else "nt_frozen",endpoint="binary")

@@ -59,3 +59,27 @@ class FixedForecasts(unittest.TestCase):
             groups(dict(q,train=[5]),hf,blocks,"family")
         with self.assertRaises(AssertionError):
             groups(dict(q,val=[3,2,2]),hf,blocks,"family")
+
+    def test_receipt_is_relative_to_contrasts(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from forecast_pairing import quantitative_scores
+        from intervention import verified
+        from profile_panel import sha
+        from zsv import save
+
+        with TemporaryDirectory() as root:
+            base=Path(root)/"slot_20"
+            d=base/"contrasts"
+            d.mkdir(parents=True)
+            data=d/"observed.tsv"
+            data.write_text("i\n"+"1\n"*2560)
+            (base/"observed.tsv").write_text("wrong path")
+            save(d,[dict(slot=20)],observed=sha(data))
+            m,_=verified(d)
+            ref={"contrasts":m["scores_sha256"]}
+            _,records=quantitative_scores(base,ref)
+            self.assertEqual(len(records),2560)
+            data.write_text("tampered")
+            with self.assertRaises(ValueError):
+                quantitative_scores(base,ref)
