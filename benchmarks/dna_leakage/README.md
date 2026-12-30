@@ -877,3 +877,5 @@ See [the cohort audit and metadata reproduction steps](LIVESTOCK.md). Keep relat
 For #1672 use [the coordinate screen](LIVESTOCK.md#genome-level-capacity-before-tracks) to assess feasibility before any donor selection or label access.
 
 For #1675 use [the cross-study lookup](LIVESTOCK.md#cross-study-donor-exclusion) before counting liver ATAC donors in PRJEB14330 and PRJNA665194.
+
+For #1674 run [the six-chain projection audit](LIVESTOCK.md#coordinate-contact-with-pre-existing-panels) before any choice of liver ATAC tracks. The 404 groups are a preliminary coordinate upper bound.

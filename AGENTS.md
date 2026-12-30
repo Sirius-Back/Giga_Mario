@@ -349,3 +349,5 @@ For #1671 count animal groups from documented relationships. Verify both specime
 For #1672 use species-specific autosome sets and check both chain directions. Keep the 239-group minimum, label-free historical isolation and donor validation separate. A failed donor cohort can never be rescued by large genome-level counts.
 
 For #1675 carry the same donor and related group across PRJEB14330 and PRJNA665194. Never use a new BioSample identifier alone to infer donor independence or the same donor name to claim byte-identical sequencing files.
+
+For #1674 require all six projections against 95,566 earlier records and express secondary hits in primary coordinates. A single aligned base can cause a historical contact. Keep prior rat/macaque candidates separate from this inventory. Stop below 239 groups without inspecting labels.

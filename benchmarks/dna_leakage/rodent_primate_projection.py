@@ -26,8 +26,10 @@ TARGETS=("human","mouse","mm39")
 PANEL="9e05537d8b1c22ab33b45608e7bd3ea97bbd75b70992fd89938abf132a96288f"
 
 
-def project(data,side,stream,lengths,other):
-    """Report even one-base contacts. Express offsets relative to the rat strand."""
+def project(data,side,stream,lengths,other,*,sides=("rat","macaque")):
+    """Report even one-base contacts. Express offsets relative to the first assembly."""
+    if len(sides)!=2 or len(set(sides))!=2 or side not in sides:
+        raise ValueError("Invalid projection side")
     points=defaultdict(list)
     for i,r in enumerate(data):
         points[r[side]].append((int(r["start_"+side]),i))
@@ -42,7 +44,7 @@ def project(data,side,stream,lengths,other):
         for x,i in a[lo:hi]:
             left,right=max(x,b.left),min(x+WIDTH,b.right)
             start=b.start+(b.right-right if b.reverse else left-b.left)
-            flipped=side=="macaque" and bool(int(data[i]["reverse"]))
+            flipped=side==sides[1] and bool(int(data[i]["reverse"]))
             offset=x+WIDTH-right if flipped else left-x
             yield i,(b.target,start,right-left,offset,b.reverse^flipped,side,b.parent)
 
@@ -130,17 +132,21 @@ def summary(rows):
 
 
 def run(sources,intervals,archive,out):
+    measure(sources,intervals,archive,out,("rat","macaque"),PANEL,CHAINS)
+
+
+def measure(sources,intervals,archive,out,sides,panel,chains):
     if out.exists():
         raise FileExistsError(out)
     info,_=verified(intervals)
-    if info["candidates"]!=PANEL or info["width"]!=WIDTH:
+    if info["candidates"]!=panel or info["width"]!=WIDTH:
         raise ValueError("Changed reciprocal panel")
-    data=read(intervals/"candidates.tsv",PANEL)
+    data=read(intervals/"candidates.tsv",panel)
     for r in data:
-        for k in ("start_rat","start_macaque","forward","back","joint"):
+        for k in ("start_"+sides[0],"start_"+sides[1],"forward","back","joint"):
             r[k]=int(r[k])
     if (list(range(len(data)))!=[int(r["pair"]) for r in data] or
-            connect(data,"joint")!=[r["joint"] for r in data]):
+            connect(data,"joint",sides)!=[r["joint"] for r in data]):
         raise ValueError("Unexpected ordering or grouping")
     with gzip.open(archive,"rb") as f:
         if hashlib.file_digest(f,"sha256").hexdigest()!=ARCHIVE:
@@ -151,17 +157,17 @@ def run(sources,intervals,archive,out):
     if inventory!={"human":71660,"mouse":22881,"mm39":1025}:
         raise ValueError(f"Historical inventory changed {inventory}")
     tracks=defaultdict(list)
-    for (side,sp),(path,digest) in CHAINS.items():
+    for (side,sp),(path,digest) in chains.items():
         check(sources/path,digest)
         with gzip.open(sources/path,"rt",encoding="ascii") as f:
-            for i,hit in project(data,side,f,lengths[side],lengths[sp]):
+            for i,hit in project(data,side,f,lengths[side],lengths[sp],sides=sides):
                 tracks[i,sp].append(hit)
         print(path,"checked",flush=True)
     rows=audit(data,tracks,index)
     good=[r for r in rows if r["coordinate_pass"]]
     groups=len({r["group"] for r in good})
     out.mkdir()
-    save(out,list(summary(rows)),candidates=PANEL,history=ARCHIVE,inventory=inventory,chains=dict(CHAINS.values()),
+    save(out,list(summary(rows)),candidates=panel,history=ARCHIVE,inventory=inventory,chains=dict(chains.values()),
          details=write(out/"pairs.tsv",rows),groups=len({r["group"] for r in rows}),
          passing_pairs=len(good),passing_groups=groups,capacity_possible=groups>=239,
          note="Coordinate upper bound. Reconcile all group edges and exclusions with the sequence screen before allocation.")
