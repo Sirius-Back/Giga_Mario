@@ -341,3 +341,5 @@ For #1665 keep the rat to macaque cohort closed to outcomes. Attribute attrition
 For #1666 verify both the publication receipt and score checksum before deciding whether a failed job needs a replay. On transient ENOTEMPTY after unlink, retry only the final removal of the exact staging directory with bounded delays. Never ignore a persistent failure or change the exclusive publication rules.
 
 For #1668 count a quartet once, align by draw and tissue and compare supervision modes only after both filter contrasts qualify. Keep signed gaps and ordinary losses. Preserve draw multiplicity and empty denominators in resampling diagnostics. Never call resampling the existing draws independent confirmation.
+
+For #1669 compare the same binary observations under the two filters. Separate squared mean error and net contribution of variation. Reconstruct both signed gaps before interpreting absolute changes. An improved Brier score need not imply improved ranking or identify why external examples were easier.
