@@ -677,3 +677,14 @@ Search all visible records on both strands at word size 7 with the standard targ
 Run `python "$B/role_resampling.py" --root "$D" --mapping "$P/paths/groups.tsv" --reference "$R/heads_nt_random" --ledger "$W/paired_ledger" --out "$OUT"`. This corrects the old fixed-query description in the first stability manifest and local draft 0.16. Preserve the earlier files as historical records. The generator samples whole components within joint membership strata across all roles and both directions, including evaluation roles. Within a draw, hold the ordered evaluation indices and multiplicities constant across policies. Across draws, query support and multiplicity can change along with training, stopping data and initialisation.
 
 Compare the replay against all 160 ordered assignment digests. Audit the unresampled reference role at each original order, including omitted components and shared components across species. The inverse concentration statistic is the squared total weight divided by the sum of squared component weights. It describes repeated observations within a draw. It is not a count of independent replications.
+
+### S68 learning checks at each stop and across stops (#1635)
+
+Run on the unmodified S90–95 ledger, summary and both sets of refits.
+
+```bash
+python "$B/learning_attrition.py" --ledger "$W/paired_ledger" --summary "$W/paired_summary" \
+  --nt "$W/refits_nt" --quantitative "$T/refits" --out "$W/gate1635"
+```
+
+The audit reconstructs each output from measured losses and controls. Follow the cumulative columns vt, source_ok, full and matched. The mutually exclusive fail_* counts give the first failure in this descriptive order, including a separate external check. Raw role flags can overlap. Compare filters within each mode and modes within each filter separately. The all row intersects checks across applicable rules within a draw (two rules for binary tissues, three otherwise). Depth strata share the full-output gates and add no comparisons. No subset defines the primary endpoint.
