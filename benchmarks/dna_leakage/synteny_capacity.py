@@ -35,7 +35,7 @@ class Block(NamedTuple):
         return self.start+(self.right-x-WIDTH if self.reverse else x-self.left)
 
 
-def blocks(stream,lengths,other):
+def blocks(stream,lengths,other,*,min_width=WIDTH):
     """Walk both coordinates, retaining all alternative placements of sufficient length."""
     opened=False
     for line in stream:
@@ -58,7 +58,7 @@ def blocks(stream,lengths,other):
         size=int(fields[0])
         if size<=0:
             raise ValueError("Empty segment")
-        if size>=WIDTH:
+        if size>=min_width:
             yield c,Block(x,x+size,t,m-y-size if s=="-" else y,s=="-",parent)
         x+=size
         y+=size

@@ -793,3 +793,16 @@ python "$B/rodent_primate_sequence.py" --sources "$W/sources1646" --intervals "$
 ```
 
 Use rn6.2bit and rheMac8.2bit from UCSC bigZips. The historical scan reads all previous records including the earlier intergenic panel with available flanks. Each non-ACGT window and historical 41-base contact quarantines its entire component. Mixed counts trace groups represented in multiple bands. The remaining set still needs a coordinate projection audit. No outcome data enter this step.
+
+### Prior-assembly coordinate audit (#1652)
+
+Use the five UCSC liftOver files listed in rodent_primate_projection.py, without reading any response tracks.
+
+```bash
+python "$B/rodent_primate_projection.py" --sources "$W/sources1646" --intervals "$W/intervals1646" \
+  --archive "$W/intergenic.tsv.gz" --out "$W/projection1652"
+```
+
+All aligned fragments, down to one base, enter the historical contact check and connect projected overlaps. For each of hg38, mm10 and mm39 require a unique full placement of at least one member of the reciprocal pair within one block, with every other projected fragment supporting that same placement after orientation. Alternative parents on a side make placement uncertain. For mm39 only the rat has a direct chain in this inventory. The reciprocal rat interval supplies the paired coordinates. A full rat placement does not rule out additional macaque paralogs. This conservative screen may exclude divergent loci disproportionately. Keep the counts by reason and do not infer independence from missing coverage.
+
+After taking the union of coordinate and sequence groups, propagate all exclusions again across the final groups. A 20% reserve and at least 20 calibration groups at 10% of visible groups require at least 239 initial groups with ceiling rounding. Fewer groups disqualify this design. More groups do not guarantee sufficient power. Do not rank or inspect any outcomes during this audit.

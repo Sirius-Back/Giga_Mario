@@ -321,3 +321,5 @@ For #1646 keep the locked rn6 to rheMac8 direction and the chain table order. Us
 For #1650 treat multiple SRR accessions of the same experiment as one sample. Reconcile both accession sources and both read mates. Record the mean bases per paired spot without assuming equal mate lengths. Do not equate public raw spot counts with usable coverage.
 
 For #1651 verify the assembly MD5s and the full historical archive. Include old intergenic candidates in the history. Join canonical 41-base contacts on both strands, propagate through parent chains and physical overlaps before exclusions, and keep ambiguous components in attrition counts. No reserve or new training until the coordinate gate is resolved.
+
+For #1652 use every aligned block for projected contacts, including one-base fragments. Keep the original minimum width for panel discovery. Treat conflicts, missing placements and direct historical contacts as exclusions across the full connected group. Never publish coordinate counts as independent families. The 239-group lower bound is necessary for this allocation and cannot establish power.
