@@ -969,3 +969,7 @@ Separately, fit the four columns of model predictions on validation to an interc
 ### Timeout contingency for the human-source pilot (#1696)
 
 Submit resume_ph1696.sh once from the original pinned Caduceus checkout on midas as an array with index 1 only, with afternotok on 26994_1 and cancellation on invalid dependency. Guard against other termination causes and interrupted output writes. The original loop verifies saved cells and skips completed work. Submit the same full audit after successful recovery only. Keep the primary audit dependent on the original array. One branch must cancel by dependency.
+
+### Sensitivity of the liver ATAC observation to training choice (#1697)
+
+Run `rotation_priorities.py` with the #1690 arguments, omitting model and setting a new output directory. For each of 20 draws use one permutation of the eligible union, restricted separately to each rotation and filter. Use 550 mouse training records, the original 150 stopping records and unchanged human targets. The 512-column GC/CpG network predicts all four ATAC outputs. Retain the liver output at the source minimum and final epoch. Reuse an identical family fit across rotations after verifying training order, stopping records and evaluation roster. Predictions, training assignments and fit summaries permit independent replay. Treat the observed advantage as exploratory. For uncertainty conditional on fixed forecasts resample the 281 intact matched triples, sharing multiplicities across methods, roles, rotations, seeds and stopping rules.
