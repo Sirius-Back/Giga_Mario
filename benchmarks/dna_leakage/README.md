@@ -1030,3 +1030,13 @@ python "$B/fixed_support.py" --root "$D" --mapping "$P/paths/groups.tsv" --refer
 ```
 
 Check the output ledger and both assignment tables. Never refit a row with reuse=1. The original slot zero is unchanged and remains a separate reference.
+
+### Balanced training and replay (#1707)
+
+Use one job per draw 1 through 10 on kraken after the corresponding original fit. Replay all 24 sets of predictions from saved weights. Each draw trains 12, 18 or 24 models depending on exact reuse. Never reuse a common epoch chosen with different members of a quartet.
+
+```bash
+python "$B/fixed_support_fit.py" --root "$D" --mapping "$P/paths/groups.tsv" --reference "$R/heads_nt_random" --preflight "$W/fixed1640" --support "$W/support1706" --targets "$T/targets" --original "$W/kraken1641_$i" --draw "$i" --out "$W/balanced1707_$i"
+```
+
+The fits table points to the original folder when reuse=1, and to the new draw folder otherwise. The observed table stores per-model outcomes. The scores table uses the same eligibility rule as #1703 and keeps a single interaction per quartet.
