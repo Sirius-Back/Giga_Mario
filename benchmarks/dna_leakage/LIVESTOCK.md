@@ -1,0 +1,18 @@
+# Liver ATAC candidate in cattle and pig
+
+## Biological units before any measurements
+
+The [comparative ATAC study](https://doi.org/10.1186/s12864-020-07078-9) used ARS-UCD1.2 and Sscrofa11.1. The source is [PRJEB14330](https://www.ebi.ac.uk/ena/browser/view/PRJEB14330). We screened metadata only. The [companion paper](https://doi.org/10.1038/s41467-021-22100-8) identifies the animals in Fig. 1 and describes their relationship and age in the methods.
+
+| Animal | Liver specimen | Parent record | Published age | Date difference | Relatedness within species |
+|---|---|---|---|---|---|
+| M08 | [SAMEA4454667](https://www.ebi.ac.uk/ena/browser/view/SAMEA4454667) | [SAMEA4454765](https://www.ebi.ac.uk/ena/browser/view/SAMEA4454765) | 14 months | 809 days | Same sire |
+| M22 | [SAMEA4455415](https://www.ebi.ac.uk/ena/browser/view/SAMEA4455415) | [SAMEA4455463](https://www.ebi.ac.uk/ena/browser/view/SAMEA4455463) | 14 months | 805 days | Same sire |
+| P348 | [SAMEA4454612](https://www.ebi.ac.uk/ena/browser/view/SAMEA4454612) | [SAMEA4454604](https://www.ebi.ac.uk/ena/browser/view/SAMEA4454604) | 6 months | 170 days | Littermates |
+| P350 | [SAMEA4454578](https://www.ebi.ac.uk/ena/browser/view/SAMEA4454578) | [SAMEA4454592](https://www.ebi.ac.uk/ena/browser/view/SAMEA4454592) | 6 months | 170 days | Littermates |
+
+Each animal contributes one experiment with two paired-end runs. The eight runs yield four specimens but only one related donor group per species. The male animals are recorded as adults. The cattle specimens report 14 months, consistent with the paper. Dates in the specimen and parent records imply about 26 months. Flag a discrepancy above one month to allow rounding. Do not repair dates by inference, infer equivalent development between species, or treat reported read counts as effective depth. This series cannot supply independent donor replication. Keep measurements sealed. Genome-level coordinate feasibility is a separate question.
+
+## Reproduction
+
+Save this [ENA run query](https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJEB14330&result=read_run&fields=run_accession,study_accession,sample_accession,secondary_sample_accession,experiment_accession,scientific_name,sample_alias,library_name,experiment_alias,library_strategy,library_source,library_selection,library_layout,instrument_model,read_count,base_count&format=tsv&limit=0) as PRJEB14330_alias.tsv. Save the eight [ENA XML records](https://www.ebi.ac.uk/ena/browser/api/xml/SAMEA4454667) using the corresponding accession as the filename and .xml as suffix. Run `python benchmarks/dna_leakage/livestock_metadata.py INPUT_DIR DONORS.tsv`. Confirm inventory, links in both directions, donor ages, run layout and the two age warnings. The pedigree information is transcribed from the paper and cannot be inferred from distinct identifiers.

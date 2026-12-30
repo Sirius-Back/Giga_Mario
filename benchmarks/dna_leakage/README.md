@@ -869,3 +869,7 @@ Resample 20 complete draws 10,000 times with one common set of multinomial count
 ### Binary error components (#1669)
 
 After #1668 run `python benchmarks/dna_leakage/brier_components.py PATH_TO_EXTRACTED_V020 NEW_OUTPUT_DIRECTORY`. This joins S107 losses to the previous ranking scores for 2,560 comparisons. The target variance cancels between filters for the same queries. Bias is the reduction in squared mean error. Net is the gain from the change in twice the covariance minus prediction variance. Their sum recovers the Brier gain. Take the external component minus the ordinary component for the signed gap. Do not apply a linear decomposition to an absolute gap crossing zero. Positive AUC change favours family exclusion. No recalibration or additional model selection occurs.
+
+### Liver ATAC in cattle and pig (#1671)
+
+See [the cohort audit and metadata reproduction steps](LIVESTOCK.md). Keep related animals together and address the unresolved dates before considering biological measurements.
