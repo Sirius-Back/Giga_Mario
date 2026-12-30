@@ -377,3 +377,5 @@ For #1687 compare source skill scales only after reproducing the original null f
 For #1688 keep all three source scales and their intersection. Match filters and supervision modes separately on the same scale. Apply S110 own-mean checks for tissue readouts only. Neither external loss nor the direction of change can determine eligibility. Count each quartet once.
 
 For #1689 require the same 261-column model and exact GC and CpG reconstruction. Do not truncate inputs or retune training after masking. Use identical rotation assignments and a distinct results directory. A gain under role rotation on old groups is an internal control only.
+
+For #1690 keep the six matched 512-column rotation grids separate from the 261-column pilot and the 440-update encoder study. Verify complete feature fingerprints and subject order before fitting. Compare per-output source selection and common epoch 50. Keep single and joint modes distinct. The internal holdout cannot affect eligibility.

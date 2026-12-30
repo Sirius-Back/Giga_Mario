@@ -120,6 +120,11 @@ def run(root,mapping,reference,history,rotation,filters,out,composition=False):
                                      for r in cohort[0][:8500]])
     if composition:
         x=composition_only(x,cohort[0][:8500])
+    train_grid(x,y,grid,out,digest,FEATURES,True,composition_only=composition)
+
+
+def train_grid(x,y,grid,out,digest,features,traditional,**metadata):
+    import torch
     out.mkdir()
     observations,files=[],{}
     reference_predictions={}
@@ -129,7 +134,7 @@ def run(root,mapping,reference,history,rotation,filters,out,composition=False):
             for mode in MODES:
                 name=f"{sp}_{turn}_{arm}_{seed}_{mode}"
                 folder=out/name
-                records=list(fit(x,y,q,mode,seed,True,folder))
+                records=list(fit(x,y,q,mode,seed,traditional,folder))
                 files[name]={k:sha(folder/k) for k in ("predictions.npz","states.pt")}
                 with np.load(folder/"predictions.npz",allow_pickle=False) as f:
                     ids=f["ids"]
@@ -157,8 +162,8 @@ def run(root,mapping,reference,history,rotation,filters,out,composition=False):
             sums[k].append([r["val_gap"],r["test_gap"]])
     for pairs in sums.values():
         require(len(pairs)==3 and np.max(np.abs(np.sum(pairs,axis=0)))<1e-12, "Family cycle failed")
-    save(out,observations,filters=digest,features=FEATURES,graph=GROUPS,files=files,seeds=SEEDS,
-         composition_only=composition,torch=str(torch.__version__),note="Internal crossover on old groups. No selection by holdout.")
+    save(out,observations,filters=digest,features=features,graph=GROUPS,files=files,seeds=SEEDS,
+         **metadata,torch=str(torch.__version__),note="Internal crossover on old groups. No selection by holdout.")
 
 
 if __name__=="__main__":
