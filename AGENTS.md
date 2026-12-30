@@ -361,3 +361,5 @@ For #1679 restrict the retrospective audit to existing evaluation roles. Retain 
 For #1680 reconstruct all original components before attributing the archived history flag. Separate contacts of the target row, its paired locus and the rest of the component. Distinguish exposure in a specific training split from earlier design history. The external historical flag is unavailable.
 
 For #1681 give all three evaluation roles the same distribution of input strata within a draw. Keep the two filters and every readout paired. Sum weights within original groups before computing effective sizes. Do not select by weighted results or describe this as correction for unobserved history.
+
+For #1682 restrict all three target roles to one paired sampling frame. Each rotation is a fresh fit. Exclude all holdout groups before similarity grouping. Never pass previously fitted weights between rotations. Keep this internal holdout separate from untouched external validation.
