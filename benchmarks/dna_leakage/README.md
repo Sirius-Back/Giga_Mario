@@ -982,3 +982,9 @@ Use the same historical rotations as the promoter heads. The panel check validat
 panel_args=(--root "$D" --mapping "$P/paths/groups.tsv" --reference "$R/heads_nt_random" --history "$W/history1680" --rotation "$W/rotation1682" --filters "$W/filters1685" --targets "$W/quantitative/targets")
 python "$B/rotation_panel.py" "${panel_args[@]}" --out "$W/panel1698"
 ```
+
+Use the frozen panel above for #1700. Slots 0–5 cover GC and CpG, 6–11 BPNet-lite. Within each set, alternate human and mouse as source for rotations 0, 1 and 2. Each slot contains both filters, both starting states and three supervision modes. Each fit uses 20 epochs of ten batches. Check the slot manifest before consuming any results.
+
+```bash
+python "$B/rotation_profiles.py" "${panel_args[@]}" --preflight "$W/panel1698" --slot "$slot" --out "$W/profiles1700/$slot"
+```

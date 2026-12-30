@@ -395,3 +395,5 @@ For #1697 keep the 281 matched triples intact across roles and resamples. Use 20
 For #1699 use the full fit for training-priority repeats. The bootstrap shortcut suppresses epoch 50. Check predictions at both stops immediately for each fit, even if source validation selected the last epoch. Job 27407 produced no valid result.
 
 For #1698 pin all three filter checksums and the complete 28-library panel before training. Check full inputs, assignment order and count strata in all 480 role-by-track cells. Retain zero counts for level. Report missing shapes and QC flags without choosing cohorts or filters by target coverage.
+
+For #1700 fit 12 separate jobs on one CPU type using the verified #1698 report. Every slot starts 12 fresh fits. Cross both initializations with a single minibatch schedule. Never treat equal family inputs across rotations as independent fits for inference. Save all histories and check the same source epochs and predictions for family assignments across the three rotations before summarizing.
