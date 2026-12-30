@@ -723,3 +723,12 @@ python "$B/intergenic_roles.py" --folder "$W/hf1633" --out "$W/roles1639"
 The allocation table records a candidate role and four zero-based training orders. A value of -1 indicates exclusion. Count contacts between evaluation roles separately from the training exposure being tested.
 
 In the allocation table, chain identifies the original group. Only the order_* fields encode membership and position in a training arm (#1645).
+
+### BPNet-lite numerical replay audit (#1641)
+
+```bash
+python "$B/fixed_cpu_audit.py" --preflight "$W/fixed1640" --cells "$T/cells" \
+  --repeat "$W/fixed1640_0" --out "$W/cpu1641"
+```
+
+This checks all 24 fit file receipts and compares the 12 original starts against the corresponding archived pilot. Require a completed manifest even if the subsequent byte comparison exited nonzero. Run a second time with kraken1641_0 as repeat and a new output directory for the original-node replay. Separate changes at identical epochs from changes in the selected epoch. The 256 rows are paired measurements, including final and source-selected stops. They are not independent replications.
