@@ -365,3 +365,5 @@ For #1681 give all three evaluation roles the same distribution of input strata 
 For #1682 restrict all three target roles to one paired sampling frame. Each rotation is a fresh fit. Exclude all holdout groups before similarity grouping. Never pass previously fitted weights between rotations. Keep this internal holdout separate from untouched external validation.
 
 For #1683 rebuild the six visible search spaces separately from the verified rotation. Exclude both hidden roles and all their expanded groups before BLAST. Require complete unsaturated search and agreement with native grouping. Reuse the pre-filter source priority within each rotation.
+
+For #1684 train all three rotations from scratch. Verify the invariant family training order, selected epochs and predictions. Signed family gaps cancel algebraically across a complete cycle. This is a pipeline check. Compare individual absolute gaps and same-query changes separately. Do not select by internal holdout scores.

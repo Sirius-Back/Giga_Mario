@@ -913,3 +913,9 @@ Within each rotation remove all groups of the 281 internal holdouts and 150 sour
 ### Visible search and matched training lists (#1683)
 
 Run `python "$B/rotation_filters.py" --root "$D" --mapping "$P/paths/groups.tsv" --reference "$R/heads_nt_random" --history "$W/history1680" --rotation "$W/rotation1682" --out "$W/filters1683"`. Verify all ordered roles against the rotation before launching hashFrag 1.0.2. Search only the source pool and ordinary queries, at word size seven with a limit of twice the visible input count. Replay components at thresholds 25 and 60 and check native groups on both orientations. Save group membership, training indices and priority order for audit. Always define the reported kin fraction by the same expanded graph.
+
+### MLP crossover diagnostic (#1684)
+
+Run `python "$B/rotation_mlp.py" --root "$D" --mapping "$P/paths/groups.tsv" --reference "$R/heads_nt_random" --history "$W/history1680" --rotation "$W/rotation1682" --filters "$W/filters1683" --out "$W/mlp1684"` with one CPU thread. Validate the six search spaces, saturation, train membership, priority, expanded groups and frozen feature digest before fitting. Train the existing 261-feature MLP for 50 full-batch updates from each of seeds 15520 and 164001. Keep source-selected and final checkpoints. The two single-assay models each supervise four tissues and the shared model supervises eight outputs.
+
+For each tissue require better Brier loss than the training mean on train, source validation, validation and test. Both ordinary target roles must also beat the model's own mean and rank above chance. Compare filters or modes only within a source skill difference of 0.05. Never use internal holdout performance to define these gates. The three family fits have identical training records and stopping data. Require identical predictions and zero sum of signed gaps over the three rotations. This does not imply zero absolute gaps or superior generalization.
