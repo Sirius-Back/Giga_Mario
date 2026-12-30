@@ -371,3 +371,5 @@ For #1684 train all three rotations from scratch. Verify the invariant family tr
 For #1685 prefer one Slurm array element per rotation and source when six serial searches could exceed a wall limit. Never duplicate a live search. Validate each checkpoint before reuse and reconstruct all training assignments before publishing the joint result.
 
 For #1686 count the optimistic maximum after ignoring projection uncertainty only as an upper bound. Never use these counts to re-admit a group, reserve a panel or open activity tracks.
+
+For #1687 compare source skill scales only after reproducing the original null for every binary arm. Hold the learning checks fixed, exclude ZSV from selection and keep chromosome calibration separate from independent replication. Aggregate per-output errors for the macro null.

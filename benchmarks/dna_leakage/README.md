@@ -927,3 +927,9 @@ If the serial job times out, use `rotation_parts.py` with the same root, mapping
 ### Optimistic capacity bound for cattle and pig (#1686)
 
 Run `python "$B/livestock_capacity.py" --intervals "$W/intervals1672" --projection "$W/projection1674" --out "$W/capacity1686.tsv"`. Compare the strict screen with an optimistic bound that ignores mapping uncertainty but still excludes every group with any historical contact. Check all 31 subsets of roles in each scenario. The comparison never assigns groups or uses activity measurements.
+
+### Sensitivity to the source reference loss (#1687)
+
+Run `python "$B/source_baselines.py" --root "$D" --mapping "$P/paths/groups.tsv" --reference "$R/heads_nt_random" --gates "$W/gate1635" --out "$W/source1687"`. Use the 20 archived draws. The source chromosome 1 calibration records come from the old source and reserve pools. Exclude every expanded group in any eligible training pool, stopping set or evaluation role of that direction. Retain the lowest index per remaining group. Verify full windows and exact sequence identities. Use per-tissue frequencies from these records as a single reference for both filters.
+
+Report the difference in raw source loss and divide it by either the mean of the two training-mean null losses or the chromosome-calibrated loss. Decompose the original difference of relative skills into loss and denominator components using midpoint averages. Compare the 0.05 caliper only on normalized quantities. Require the existing learning checks on train, source validation, validation and test. No ZSV gate. This diagnostic on previously examined cohorts cannot provide independent confirmation.
