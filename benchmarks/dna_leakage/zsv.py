@@ -1,5 +1,8 @@
 """Shared zero-shot checks and score direction. Never select checkpoints here."""
 import csv
+import errno
+import time
+from contextlib import contextmanager
 import hashlib
 import json
 import math
@@ -60,6 +63,36 @@ def source_revision():
         raise RuntimeError("Run from a Git checkout containing the tracked benchmark code") from exc
 
 
+def _cleanup(directory):
+    try:
+        directory.cleanup()
+    except OSError as error:
+        # The final rmdir can transiently see a stale entry after unlink on NFS.
+        # Retry only this directory, without another recursive pass or any unlink.
+        if error.errno != errno.ENOTEMPTY or error.filename != directory.name:
+            raise
+        for delay in (.05, .2, 1.):
+            time.sleep(delay)
+            try:
+                os.rmdir(directory.name)
+                return
+            except FileNotFoundError:
+                return
+            except OSError as retry:
+                if retry.errno != errno.ENOTEMPTY:
+                    raise
+        raise
+
+
+@contextmanager
+def _staging(out):
+    directory = TemporaryDirectory(dir=out, prefix=".save-")
+    try:
+        yield directory.name
+    finally:
+        _cleanup(directory)
+
+
 def save(out, rows, **meta):
     """Publish immutable scores first and use the completed manifest as a commit marker."""
     out = Path(out)
@@ -67,7 +100,7 @@ def save(out, rows, **meta):
     scores, manifest = out / "scores.tsv", out / "manifest.json"
     if scores.exists() or manifest.exists():
         raise FileExistsError("Use a fresh result directory")
-    with TemporaryDirectory(dir=out, prefix=".save-") as tmp:
+    with _staging(out) as tmp:
         staged = Path(tmp) / scores.name
         with staged.open("x", encoding="utf-8", newline="") as fh:
             writer = csv.DictWriter(fh, list(rows[0]), delimiter="\t", lineterminator="\n")

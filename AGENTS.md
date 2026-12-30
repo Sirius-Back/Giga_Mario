@@ -337,3 +337,5 @@ For #1659 use only the already scored paired ledger. Freeze ordering and multipl
 For #1664 resolve the observed table relative to the contrasts receipt within each quantitative slot. Always validate both its digest and 2,560 rows before restricting to full outputs.
 
 For #1665 keep the rat to macaque cohort closed to outcomes. Attribute attrition to coordinate history, ambiguity and propagation across groups without weakening the locked exclusion. Upper bounds based on individual windows do not certify independence.
+
+For #1666 verify both the publication receipt and score checksum before deciding whether a failed job needs a replay. On transient ENOTEMPTY after unlink, retry only the final removal of the exact staging directory with bounded delays. Never ignore a persistent failure or change the exclusive publication rules.
