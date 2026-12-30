@@ -355,3 +355,5 @@ For #1674 require all six projections against 95,566 earlier records and express
 For #1676 retain all 20 existing NT-v2 draws. Verify original class counts, probabilities, ordinary and external roles. Use equal class weights and the symmetric signed-gap decomposition only for retrospective analysis. Keep the S110 eligibility rules independent of these outcomes.
 
 For #1677 preserve the archived protocol fields and the conflicting publication separately. The six PRJDB38345 specimens come from a sibling-paired intervention. Keep them out of the independent livestock donor comparison.
+
+For #1679 restrict the retrospective audit to existing evaluation roles. Retain every original group even if a draw gives it zero weight. Distinguish MGI links in the panel from the expanded graph and from genome-wide family size. Never choose new external examples using their measured activity.

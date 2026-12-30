@@ -887,3 +887,9 @@ Run `python "$B/nt_class_gap.py" --root "$D" --mapping "$P/paths/groups.tsv" --r
 Use the average of positive and negative class losses as a diagnostic under equal weights. Split each signed gap exactly into the change from class proportions at average conditional losses and the change from conditional losses at average proportions. These mixtures describe fixed outcomes. Never use them for fitting, checkpoint choice or replacing the original learning criteria. A missing class makes this diagnostic unidentified. Counts of groups in the two classes can overlap.
 
 For #1677 see [pig liver specimen links and protocol conflicts](LIVESTOCK.md#related-male-pig-samples-and-a-protocol-discrepancy). Exclude this paired intervention from the independent donor comparison.
+
+### Original evaluation groups and resampled prevalence (#1679)
+
+Run `python "$B/role_composition.py" --root "$D" --mapping "$P/paths/groups.tsv" --reference "$R/heads_nt_random" --scores "$W/class1676" --out "$W/composition1679"`. Each original query appears once per direction and role. Reconstruct the 20 draws by their integer weights, including zeros. Verify sample sizes, distinct groups and positive counts against the archived scores before interpreting any difference.
+
+The original ordinary panel required curated pairs, one MGI member per species and an orthology link. The external panel used previously unrepresented families and allowed a missing opposite-species record. Missing historical flags are unknown. Panel membership cannot establish genome-wide copy number. For future comparisons freeze a shared candidate rule, prior-contact exclusions, input quality requirements and sequence-composition bins for both ordinary and external roles before inspecting activity. Record the unmatched fraction and retain an unadjusted analysis. Keep a separate estimand for transfer to unpaired genes.
