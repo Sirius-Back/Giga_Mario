@@ -806,3 +806,14 @@ python "$B/rodent_primate_projection.py" --sources "$W/sources1646" --intervals 
 All aligned fragments, down to one base, enter the historical contact check and connect projected overlaps. For each of hg38, mm10 and mm39 require a unique full placement of at least one member of the reciprocal pair within one block, with every other projected fragment supporting that same placement after orientation. Alternative parents on a side make placement uncertain. For mm39 only the rat has a direct chain in this inventory. The reciprocal rat interval supplies the paired coordinates. A full rat placement does not rule out additional macaque paralogs. This conservative screen may exclude divergent loci disproportionately. Keep the counts by reason and do not infer independence from missing coverage.
 
 After taking the union of coordinate and sequence groups, propagate all exclusions again across the final groups. A 20% reserve and at least 20 calibration groups at 10% of visible groups require at least 239 initial groups with ceiling rounding. Fewer groups disqualify this design. More groups do not guarantee sufficient power. Do not rank or inspect any outcomes during this audit.
+
+### Combined historical isolation and size bounds (#1653)
+
+```bash
+python "$B/rodent_primate_union.py" --intervals "$W/intervals1646" --sequence "$W/sequence1651" \
+  --projection "$W/projection1652" --out "$W/union1653"
+```
+
+Check pair order and receipts, reproduce upstream tables, then link both sets of components over the full inventory. The stage called both is a diagnostic intersection of row flags. The additional stage counts losses when exclusions cross the two graphs. Only eligible groups survive. All four stages use final component IDs. Bands can share groups and exclusion reasons can overlap.
+
+For every nonempty subset of the five visible roles, add the numbers of groups it would receive. Even assigning it the largest groups cannot yield more than their combined size. Compare this upper bound with the sum of the corresponding role minima. The training minimum applies to the arm excluding entire query groups. Bounds are necessary only. No roles are assigned, and the counts do not measure exposure, independence or power.
