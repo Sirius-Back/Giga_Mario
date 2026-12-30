@@ -764,3 +764,13 @@ python "$B/rodent_primate_metadata.py" --soft "$W/sources1646/GSE159815_family.s
 ```
 
 The seven records include exclusions. The four candidates still require sample and locus verification. A separate accession alone is insufficient to infer an independent donor or family.
+
+### Reciprocal rat and macaque intergenic intervals (#1646)
+
+Follow RODENT_PRIMATE.md. Use the two reciprocal over.chain.gz files and ncbiRefSeq.txt.gz for each assembly renamed to rn6.refseq.gz and rheMac8.refseq.gz in the input directory. Both chain checksums come from the corresponding UCSC liftOver/md5sum.txt. Run without measurements.
+
+```bash
+python "$B/rodent_primate_intervals.py" --sources "$W/sources1646" --out "$W/intervals1646"
+```
+
+Pair indices start at zero. The first screen reports coordinate and parent-chain packing only. Masks, identity, exact-word history and projection to prior genomes must still be checked.
