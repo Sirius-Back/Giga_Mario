@@ -994,3 +994,5 @@ For #1701 run one replay on the same node after each successful slot. The 2,560 
 ```bash
 python "$B/rotation_profile_replay.py" "${panel_args[@]}" --preflight "$W/panel1698" --base "$W/profiles1700" --slot "$slot" --out "$W/replay1701/$slot"
 ```
+
+To compare audited rotations, run rotation_profile_effects.py --base "$W/replay1701" --out "$W/effects1702". Use --composition with a separate output directory for a preliminary control after slots 0–5. Positive differences favor family over 7/25, joint over separate, or BPNet-lite over composition for the corresponding axis. Interaction rows subtract the joint filter difference from the separate one. A protective interaction requires smaller absolute filter effects for all three outcomes and no increase in holdout loss under either policy. The gain column is independent of eligibility. Match every pair indicated by the axis before counting a gain.
