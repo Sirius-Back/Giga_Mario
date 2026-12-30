@@ -774,3 +774,13 @@ python "$B/rodent_primate_intervals.py" --sources "$W/sources1646" --out "$W/int
 ```
 
 Pair indices start at zero. The first screen reports coordinate and parent-chain packing only. Masks, identity, exact-word history and projection to prior genomes must still be checked.
+
+### Source experiment and sequencing depth audit (#1650)
+
+Reconcile the [ENA run inventory](https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA670507&result=read_run&fields=run_accession,experiment_accession,sample_accession,secondary_sample_accession,scientific_name,library_layout,instrument_model,read_count,base_count,fastq_md5&format=tsv) as runinfo.tsv with the [SRA RunInfo snapshot](https://trace.ncbi.nlm.nih.gov/Traces/sra-db-be/runinfo?acc=SRX9397447,SRX9397459,SRX9339411,SRX9339412) as ncbi.csv. Keep the pinned snapshots if the upstream order changes.
+
+```bash
+python "$B/rodent_primate_runs.py" --metadata "$W/meta1649" --sources "$W/sources1646" --out "$W/runs1650"
+```
+
+The raw number of paired spots is not the number of usable fragments or measurements. The macaque samples differ in mean bases per pair, age and sex. Treat run depth as a confounder, retain donor-specific results and avoid a confirmatory comparison of peak frequencies without an independent measurement control.

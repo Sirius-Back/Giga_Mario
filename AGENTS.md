@@ -317,3 +317,5 @@ For #1648 verify saved states on the fitting node, both starts, assignment diges
 For #1649 read RODENT_PRIMATE.md in benchmarks/dna_leakage before using the GSE159815 pilot. Keep the metadata audit separate from response data. Exclude pooled candidates and optimal IDR files, preserve animal-level uncertainty, and require a separate historical contact and capacity screen before any assay access.
 
 For #1646 keep the locked rn6 to rheMac8 direction and the chain table order. Use full reciprocal 300-base blocks on autosomes 1 through 20 with a 5 kb annotation buffer. Count each pair once, joining overlapping windows or equal parent IDs in the matching namespace. Keep the sequence screen and coordinate history checks separate.
+
+For #1650 treat multiple SRR accessions of the same experiment as one sample. Reconcile both accession sources and both read mates. Record the mean bases per paired spot without assuming equal mate lengths. Do not equate public raw spot counts with usable coverage.
