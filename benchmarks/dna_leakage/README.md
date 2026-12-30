@@ -829,3 +829,11 @@ Twenty independent panels use 64 uniformly random symbols per example, with 10% 
 For each of four synthetic tasks, compare a deterministic rule, an independent family code and a mixture. The site rule flags symbol zero. The sequence rule reverses position and symbol order. The binary proxy thresholds the GC count at 32. The scalar rule uses standardized GC count. In mixtures, substitute another class at 12.5% of family-specific outputs or add a shared normal offset with SD 0.5. No target is an experimental measurement.
 
 Fit empirical probabilities conditional on the local symbol or binary GC feature, or least squares for the scalar. A second predictor retrieves a training residual when at least 48 of 64 positions match the nearest example. For categorical outputs use the neighbour label only where local features agree. The threshold is fixed across all panels. Score MSE, binary Brier or summed multiclass Brier, and compare with the training mean at each output. Passing both ordinary roles is a descriptive gate that can itself be fooled by family access. Report the two roles separately. Resample complete paired panels, never output positions.
+
+### Is apparent learning just a more precise estimate of the mean? (#1655)
+
+```bash
+python "$B/external_nulls.py" --source "$W/controls1654" --out "$W/nulls1655"
+```
+
+This post hoc check only examines the pure family signal with a clean external set. Reproduce the original decision using the positional mean, then compare the same predictions to an unconditional training mean pooled over positions and to the exact marginal of the random generator. Positive gain means lower error than the reference. Compare the two ordinary arms separately. The known marginal is available only in the simulation. Do not pool across tissues, strands or positions with different base rates without justification.
