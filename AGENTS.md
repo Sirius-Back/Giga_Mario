@@ -379,3 +379,5 @@ For #1688 keep all three source scales and their intersection. Match filters and
 For #1689 require the same 261-column model and exact GC and CpG reconstruction. Do not truncate inputs or retune training after masking. Use identical rotation assignments and a distinct results directory. A gain under role rotation on old groups is an internal control only.
 
 For #1690 keep the six matched 512-column rotation grids separate from the 261-column pilot and the 440-update encoder study. Verify complete feature fingerprints and subject order before fitting. Compare per-output source selection and common epoch 50. Keep single and joint modes distinct. The internal holdout cannot affect eligibility.
+
+For #1691 count one interaction per quartet, keep filter matching distinct from supervision matching, and require a common rotation and initialization for each comparison. Check leakage metrics only after eligibility is fixed. Keep signed differences alongside absolute gaps and counts across the two seeds. Do not treat rotations as six new independent cohorts.
