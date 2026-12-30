@@ -988,3 +988,9 @@ Use the frozen panel above for #1700. Slots 0–5 cover GC and CpG, 6–11 BPNet
 ```bash
 python "$B/rotation_profiles.py" "${panel_args[@]}" --preflight "$W/panel1698" --slot "$slot" --out "$W/profiles1700/$slot"
 ```
+
+For #1701 run one replay on the same node after each successful slot. The 2,560 output rows per slot describe the complete histories. Weight replay checks selected and final predictions. Common stops use recorded histories. The eligibility flag is learned. The older pass_skill value includes the internal holdout and is for diagnostics only.
+
+```bash
+python "$B/rotation_profile_replay.py" "${panel_args[@]}" --preflight "$W/panel1698" --base "$W/profiles1700" --slot "$slot" --out "$W/replay1701/$slot"
+```
