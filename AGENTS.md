@@ -309,3 +309,5 @@ For #1639 keep the liver reserve sealed. Read benchmarks/dna_leakage/INTERGENIC_
 For #1645 exercise the full intergenic allocation export. Keep the chain ID distinct from order_chain and verify ordered positions independently for both transfer directions.
 
 For #1641 require matching ordered role vectors, full histories, training and prediction file hashes before comparing per-output numerical drift. Distinguish same-node replay from cross-node differences. A changed selected epoch or learning flag is substantive even if the first numerical deviation is small.
+
+For #1647 check the preidentified human family CTCF replay on its own node. Retain all eight outputs and both checkpoint rules. No selecting epochs with target losses. Do not infer cross-hardware equivalence from a same-node match.

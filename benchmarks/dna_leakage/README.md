@@ -732,3 +732,14 @@ python "$B/fixed_cpu_audit.py" --preflight "$W/fixed1640" --cells "$T/cells" \
 ```
 
 This checks all 24 fit file receipts and compares the 12 original starts against the corresponding archived pilot. Require a completed manifest even if the subsequent byte comparison exited nonzero. Run a second time with kraken1641_0 as repeat and a new output directory for the original-node replay. Separate changes at identical epochs from changes in the selected epoch. The 256 rows are paired measurements, including final and source-selected stops. They are not independent replications.
+
+### Same-node stopping control (#1647)
+
+Repeat the one CTCF fit whose source minimum changed in the cross-node diagnostic. Run on the orthrus-1 node in the original environment with one CPU thread. Check the original training files against 2c60f8f before launch.
+
+```bash
+python "$B/fixed_stop.py" --root "$D" --mapping "$P/paths/groups.tsv" --reference "$R/heads_nt_random" \
+  --targets "$T/targets" --cells "$T/cells" --repeat "$W/fixed1640_0" --out "$W/stop1647"
+```
+
+Record source minima and margins for every output of this fit. Report byte comparisons separately for trajectories, predictions and model archives. The diagnostic uses an inspected case and is outside the primary series.
