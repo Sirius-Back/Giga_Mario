@@ -319,3 +319,5 @@ For #1649 read RODENT_PRIMATE.md in benchmarks/dna_leakage before using the GSE1
 For #1646 keep the locked rn6 to rheMac8 direction and the chain table order. Use full reciprocal 300-base blocks on autosomes 1 through 20 with a 5 kb annotation buffer. Count each pair once, joining overlapping windows or equal parent IDs in the matching namespace. Keep the sequence screen and coordinate history checks separate.
 
 For #1650 treat multiple SRR accessions of the same experiment as one sample. Reconcile both accession sources and both read mates. Record the mean bases per paired spot without assuming equal mate lengths. Do not equate public raw spot counts with usable coverage.
+
+For #1651 verify the assembly MD5s and the full historical archive. Include old intergenic candidates in the history. Join canonical 41-base contacts on both strands, propagate through parent chains and physical overlaps before exclusions, and keep ambiguous components in attrition counts. No reserve or new training until the coordinate gate is resolved.

@@ -784,3 +784,12 @@ python "$B/rodent_primate_runs.py" --metadata "$W/meta1649" --sources "$W/source
 ```
 
 The raw number of paired spots is not the number of usable fragments or measurements. The macaque samples differ in mean bases per pair, age and sex. Treat run depth as a confounder, retain donor-specific results and avoid a confirmatory comparison of peak frequencies without an independent measurement control.
+
+### Whole-window identity and historical contacts (#1651)
+
+```bash
+python "$B/rodent_primate_sequence.py" --sources "$W/sources1646" --intervals "$W/intervals1646" \
+  --archive "$W/intergenic.tsv.gz" --out "$W/sequence1651"
+```
+
+Use rn6.2bit and rheMac8.2bit from UCSC bigZips. The historical scan reads all previous records including the earlier intergenic panel with available flanks. Each non-ACGT window and historical 41-base contact quarantines its entire component. Mixed counts trace groups represented in multiple bands. The remaining set still needs a coordinate projection audit. No outcome data enter this step.
