@@ -711,3 +711,13 @@ python "$B/intergenic_joint.py" --folder "$W/hf1633" --out "$W/joint1643"
 ```
 
 Check the two immutable tables before evaluating both target limits. Starting with visible chain groups, add native hashFrag membership on either assembly alone and then on both together. The native IDs refer to one joint search. The largest component and best smaller side describe a whole-panel isolation constraint. They do not measure predictive leakage or the capacity of an analysis that discards inputs.
+
+### Fixed intergenic allocation diagnostic (#1639)
+
+Read [the feasibility protocol](INTERGENIC_PROTOCOL.md) before considering the assay data. This allocation is a screen using only group membership. It is ineligible for training.
+
+```bash
+python "$B/intergenic_roles.py" --folder "$W/hf1633" --out "$W/roles1639"
+```
+
+The allocation table records a candidate role and four zero-based training orders. A value of -1 indicates exclusion. Count contacts between evaluation roles separately from the training exposure being tested.
