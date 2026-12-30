@@ -369,3 +369,5 @@ For #1683 rebuild the six visible search spaces separately from the verified rot
 For #1684 train all three rotations from scratch. Verify the invariant family training order, selected epochs and predictions. Signed family gaps cancel algebraically across a complete cycle. This is a pipeline check. Compare individual absolute gaps and same-query changes separately. Do not select by internal holdout scores.
 
 For #1685 prefer one Slurm array element per rotation and source when six serial searches could exceed a wall limit. Never duplicate a live search. Validate each checkpoint before reuse and reconstruct all training assignments before publishing the joint result.
+
+For #1686 count the optimistic maximum after ignoring projection uncertainty only as an upper bound. Never use these counts to re-admit a group, reserve a panel or open activity tracks.

@@ -923,3 +923,7 @@ For each tissue require better Brier loss than the training mean on train, sourc
 ### Resumable rotation searches (#1685)
 
 If the serial job times out, use `rotation_parts.py` with the same root, mapping, reference, history and rotation arguments as #1683. Add `--parts "$W/parts1685" --out "$W/filters1685"` and select exactly one of `--part 0` through `--part 5` for each separate job. Run `--join` after all six succeed. The six indices follow the original order of sources and rotations. The reducer checks component counts, checksums, identities, code versions, candidate ordering, saturation and the family training invariant. Supply the verified joint result to #1684. Keep a failed partial directory for diagnosis.
+
+### Optimistic capacity bound for cattle and pig (#1686)
+
+Run `python "$B/livestock_capacity.py" --intervals "$W/intervals1672" --projection "$W/projection1674" --out "$W/capacity1686.tsv"`. Compare the strict screen with an optimistic bound that ignores mapping uncertainty but still excludes every group with any historical contact. Check all 31 subsets of roles in each scenario. The comparison never assigns groups or uses activity measurements.
