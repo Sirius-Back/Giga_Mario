@@ -996,3 +996,13 @@ python "$B/rotation_profile_replay.py" "${panel_args[@]}" --preflight "$W/panel1
 ```
 
 To compare audited rotations, run rotation_profile_effects.py --base "$W/replay1701" --out "$W/effects1702". Use --composition with a separate output directory for a preliminary control after slots 0–5. Positive differences favor family over 7/25, joint over separate, or BPNet-lite over composition for the corresponding axis. Interaction rows subtract the joint filter difference from the separate one. A protective interaction requires smaller absolute filter effects for all three outcomes and no increase in holdout loss under either policy. The gain column is independent of eligibility. Match every pair indicated by the axis before counting a gain.
+
+### Fixed-query eligibility without conditioning on ZSV (#1703)
+
+After the #1648 replay, check one draw at a time. Require the registered host and assignment for every row. The eligible column uses the four non-ZSV roles and a source skill tolerance of 0.05. The interaction requires all four pairwise checks. Legacy and added quantify the effect of removing the external criterion. Do not select by gain or use a legacy match as the primary denominator.
+
+```bash
+python "$B/fixed_eligibility.py" --preflight "$W/fixed1640" --folder "$W/draw1648_$i" --out "$W/eligible1703_$i"
+```
+
+Use --diagnostic only for the separate orthrus-1 pilot, which cannot enter the kraken series.
