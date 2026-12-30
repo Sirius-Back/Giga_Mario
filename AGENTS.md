@@ -313,3 +313,5 @@ For #1641 require matching ordered role vectors, full histories, training and pr
 For #1647 check the preidentified human family CTCF replay on its own node. Retain all eight outputs and both checkpoint rules. No selecting epochs with target losses. Do not infer cross-hardware equivalence from a same-node match.
 
 For #1648 verify saved states on the fitting node, both starts, assignment digests, denominators, whole training curves and all 24 fit receipts before aggregating. Preserve each tissue. Count each filter by mode interaction once. Do not mix the orthrus-1 diagnostic with the kraken series.
+
+For #1649 read RODENT_PRIMATE.md in benchmarks/dna_leakage before using the GSE159815 pilot. Keep the metadata audit separate from response data. Exclude pooled candidates and optimal IDR files, preserve animal-level uncertainty, and require a separate historical contact and capacity screen before any assay access.

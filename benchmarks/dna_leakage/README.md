@@ -754,3 +754,13 @@ python "$B/fixed_draw_audit.py" --root "$D" --mapping "$P/paths/groups.tsv" --re
 ```
 
 All 24 fits are required. The 768 observations cover complete outputs at the individual source minimum, the common source minimum and the last epoch. Only the two saved stages admit direct weight replay. Check the common epoch against the trajectory. The 960 comparison rows include one interaction per quartet. A positive attenuation term is a smaller absolute filter effect with joint supervision. The both flag for a policy gain is meaningful on filter rows only. Inspect original predictions, loss and signed gaps before interpreting any reduction. Keep diagnostics from other nodes in separate folders.
+
+### Candidate rat and macaque liver cohort (#1649)
+
+Read [the cohort and interval rules](RODENT_PRIMATE.md) first. Use the original family metadata, without assay tracks.
+
+```bash
+python "$B/rodent_primate_metadata.py" --soft "$W/sources1646/GSE159815_family.soft.gz" --out "$W/meta1649"
+```
+
+The seven records include exclusions. The four candidates still require sample and locus verification. A separate accession alone is insufficient to infer an independent donor or family.
