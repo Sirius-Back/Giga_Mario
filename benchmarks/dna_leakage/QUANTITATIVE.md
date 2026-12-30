@@ -81,3 +81,14 @@ python benchmarks/dna_leakage/fixed_query_intervals.py \
   --targets "$T/targets" --folder "$W/kraken1641_0" --replay "$W/draw1648_0" \
   --gate "$W/eligible1703_0" --history "$T/conditional" --out "$W/interval1709"
 ```
+
+### Signed gap components (#1710)
+
+Use all 256 reference level outputs, including reverse transfers. Keep both starting states and individual and final epochs separate. For raw predictions p and observations y the squared loss equals squared mean error plus the squared difference between population standard deviations plus twice the difference between their product and the covariance. This expression also handles constant predictions. For each component subtract the ordinary value from its ZSV value. Compute absolute gaps only after summing the signed contributions. No target fitting or correction is involved.
+
+```bash
+python benchmarks/dna_leakage/fixed_level_components.py \
+  --root "$D" --mapping "$P/paths/groups.tsv" --reference "$R/heads_nt_random" \
+  --targets "$T/targets" --folder "$W/kraken1641_0" --replay "$W/draw1648_0" \
+  --history "$T/level_cal" --out "$W/components1710"
+```
