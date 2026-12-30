@@ -839,3 +839,13 @@ python "$B/external_nulls.py" --source "$W/controls1654" --out "$W/nulls1655"
 This post hoc check only examines the pure family signal with a clean external set. Reproduce the original decision using the positional mean, then compare the same predictions to an unconditional training mean pooled over positions and to the exact marginal of the random generator. Positive gain means lower error than the reference. Compare the two ordinary arms separately. The known marginal is available only in the simulation. Do not pool across tissues, strands or positions with different base rates without justification.
 
 For #1657, rerun the #1652 command with a fresh output directory. The binary archive carries 71,660 human intervals, 22,881 mm10 intervals and 1,025 mm39 intervals. Validate these counts and both decoded keys before comparing projected locations. Earlier consumers of the binary reader keep their original types.
+
+### Does correspondence with the target improve saved predictions? (#1659)
+
+```bash
+python -u "$B/forecast_pairing.py" --root "$D" --mapping "$P/paths/groups.tsv" --reference "$R/heads_nt_random" --targets "$T/targets" --ledger "$W/paired_ledger" --nt "$W/refits_nt" --quantitative "$T/refits" --slot 20 --out "$W/pairing1659_20"
+```
+
+Evaluate each previously scored slot from 20 through 39 in a fresh directory, or omit --slot for one complete pass. Use only saved individual source minima and last epochs. There are no per-tissue forecasts at common epochs in this archive. Report each tissue and stage separately. Keep repeated group multiplicities and the historical validation/test gate. The hf_exposed and hf_unexposed subsets refer to training relatives under hashFrag 7/25 in both arms. Actual kin is zero in the family arm. Do not select or refit on these subsets or on external results.
+
+The reference is the original training mean. Compare with the held-out mean of predictions, then with the expected error after uniformly reassigning the same predictions to the same observations. Include self-pairs. The difference between this expectation and observed loss isolates pairing. The expected loss increase relative to the constant predictor measures the cost of dispersion. For squared errors these equal twice the population covariance and the prediction variance. For profiles use Jensen-Shannon divergence in nats over covered queries and evaluate the full Cartesian expectation by grouping equal target values within bins. The uniform profile remains an additional gate. This descriptive identity requires no exchangeability assumption and provides no permutation test. Treat repeated forecasts on overlapping draws as dependent.

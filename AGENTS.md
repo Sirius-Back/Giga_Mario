@@ -331,3 +331,5 @@ For #1654 keep all queries and training counts fixed. Only external=clean suppli
 For #1655 keep the original learning decision unchanged. Report the post hoc sensitivity to shared and position-wise training frequencies for random labels. A reduction in variance in a marginal estimator cannot demonstrate input-dependent prediction. Never treat the exact simulated marginal as an available real-world reference.
 
 For #1657 retain the legacy binary history reader. At the projection boundary decode both assembly and chromosome keys before looking up text chain targets. Check all 95,566 historical intervals and test a one-base overlap through the gzip reader.
+
+For #1659 use only the already scored paired ledger. Freeze ordering and multiplicity, verify archived losses and nulls, preserve the two original ordinary-role gates and separate stages. Report the cost of variation and benefit of correspondence on the full and hashFrag-defined subsets. No row-wise permutation significance or reclassification of the historical gates.
