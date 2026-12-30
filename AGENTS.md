@@ -359,3 +359,5 @@ For #1677 preserve the archived protocol fields and the conflicting publication 
 For #1679 restrict the retrospective audit to existing evaluation roles. Retain every original group even if a draw gives it zero weight. Distinguish MGI links in the panel from the expanded graph and from genome-wide family size. Never choose new external examples using their measured activity.
 
 For #1680 reconstruct all original components before attributing the archived history flag. Separate contacts of the target row, its paired locus and the rest of the component. Distinguish exposure in a specific training split from earlier design history. The external historical flag is unavailable.
+
+For #1681 give all three evaluation roles the same distribution of input strata within a draw. Keep the two filters and every readout paired. Sum weights within original groups before computing effective sizes. Do not select by weighted results or describe this as correction for unobserved history.

@@ -66,7 +66,7 @@ def evaluate(row, cohort, q, local, exposure, f):
     return out
 
 
-def slot_rows(nt, cohort, records, slot):
+def slot_rows(nt, cohort, records, slot, *, score=evaluate):
     folder = nt / f"slot_{slot}"
     ledger = {(r["source"], r["method"]):r for r in records if r["slot"] == slot}
     plans = plan(cohort, slot)
@@ -100,7 +100,7 @@ def slot_rows(nt, cohort, records, slot):
             for k, ix in local.items():
                 np.testing.assert_array_equal(f[k], ix)
             for row in batch:
-                yield evaluate(row, cohort[0], q, local, exposure, f)
+                yield score(row, cohort[0], q, local, exposure, f)
 
 
 def run(root, mapping, reference, ledger, nt, out):

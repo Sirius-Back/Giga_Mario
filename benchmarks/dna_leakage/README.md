@@ -897,3 +897,9 @@ The original ordinary panel required curated pairs, one MGI member per species a
 ### Original history and actual training exposure (#1680)
 
 Run `python "$B/role_history.py" --root "$D" --mapping "$P/paths/groups.tsv" --reference "$R/heads_nt_random" --ledger "$W/paired_ledger" --composition "$W/composition1679" --out "$W/history1680"`. Reconstruct the pre-sampling graph from all accepted pairs and check every archived history flag. Source columns are overlapping reasons at the component level. Direct hits include prior representation of the query family. Paired hits include a contact through the other species. Exposure instead counts an expanded-group match to an actual training record in the same draw. Count both query occurrences and distinct exposed draws. Do not equate this with memorization or pretraining exposure.
+
+### Shared evaluation support for fixed NT forecasts (#1681)
+
+Run `python "$B/nt_shared_support.py" --root "$D" --mapping "$P/paths/groups.tsv" --reference "$R/heads_nt_random" --ledger "$W/paired_ledger" --nt "$W/refits_nt" --composition "$W/composition1679" --scores "$W/class1676" --out "$W/shared1681"`. Use the 20 archived draws. In each direction and draw, stratify by whether an MGI partner is present in the panel, GC count in bins of 15, and CpG count in bins of five. Bins start at zero. Give each stratum the minimum of its three multiplicities across validation, test and ZSV. Spread this weight evenly among its occurrences in each role, including repeated queries. Sum weights per expanded group before computing the inverse sum of squared normalized weights.
+
+Both signed and absolute gaps use a single weighted external estimate per readout. Retain the original stopping rules and eligibility. Input matching does not resolve donor, historical or pretraining differences. Weighted estimates on old panels remain exploratory.
