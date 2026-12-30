@@ -879,3 +879,9 @@ For #1672 use [the coordinate screen](LIVESTOCK.md#genome-level-capacity-before-
 For #1675 use [the cross-study lookup](LIVESTOCK.md#cross-study-donor-exclusion) before counting liver ATAC donors in PRJEB14330 and PRJNA665194.
 
 For #1674 run [the six-chain projection audit](LIVESTOCK.md#coordinate-contact-with-pre-existing-panels) before any choice of liver ATAC tracks. The 404 groups are a preliminary coordinate upper bound.
+
+### Class composition in fixed NT-v2 predictions (#1676)
+
+Run `python "$B/nt_class_gap.py" --root "$D" --mapping "$P/paths/groups.tsv" --reference "$R/heads_nt_random" --ledger "$W/paired_ledger" --nt "$W/refits_nt" --out "$W/class1676"`. Use the 20 archived draws without changing probabilities, epochs or assignment. Verify labels against saved class counts and recompute Brier, AUROC, kin counts and assignment indices for each tissue, mode and stopping rule.
+
+Use the average of positive and negative class losses as a diagnostic under equal weights. Split each signed gap exactly into the change from class proportions at average conditional losses and the change from conditional losses at average proportions. These mixtures describe fixed outcomes. Never use them for fitting, checkpoint choice or replacing the original learning criteria. A missing class makes this diagnostic unidentified. Counts of groups in the two classes can overlap.
