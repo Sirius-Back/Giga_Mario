@@ -357,3 +357,5 @@ For #1676 retain all 20 existing NT-v2 draws. Verify original class counts, prob
 For #1677 preserve the archived protocol fields and the conflicting publication separately. The six PRJDB38345 specimens come from a sibling-paired intervention. Keep them out of the independent livestock donor comparison.
 
 For #1679 restrict the retrospective audit to existing evaluation roles. Retain every original group even if a draw gives it zero weight. Distinguish MGI links in the panel from the expanded graph and from genome-wide family size. Never choose new external examples using their measured activity.
+
+For #1680 reconstruct all original components before attributing the archived history flag. Separate contacts of the target row, its paired locus and the rest of the component. Distinguish exposure in a specific training split from earlier design history. The external historical flag is unavailable.

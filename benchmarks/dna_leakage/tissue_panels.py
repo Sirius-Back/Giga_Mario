@@ -46,7 +46,7 @@ def blocks(rows):
     return uf
 
 
-def run(root,out):
+def catalog(root):
     base,rows=verified(root/"tissue")
     if base["scores_sha256"]!=INPUT:
         raise ValueError("Unexpected tissue snapshot")
@@ -56,14 +56,15 @@ def run(root,out):
     c,_=fetch(last/"vertebrates",False,COHORT)
     graph,edges=relations(a|b|c,SOURCE|NEW|COHORT)
     names=symbols(a)
-    oldgenes=set()
+    oldgenes=defaultdict(set)
     prior={}
     for name,digest in {**PAST,"nine":"6b40d8791834dc0a51cacbb9f98117bfb9d189d0390531ecac1f95996661ea15"}.items():
         meta,prev=verified((old if name in ("compara","fish") else last if name=="nine" else mid)/name)
         if meta["scores_sha256"]!=digest:
             raise ValueError(name)
         prior[name]=digest
-        oldgenes.update(graph.find(r["gene"].split(".")[0]) for r in prev)
+        for r in prev:
+            oldgenes[graph.find(r["gene"].split(".")[0])].add(name)
     pairs=defaultdict(list)
     for r in rows:
         gene=names.get((r["species"],r["symbol"]))
@@ -72,11 +73,12 @@ def run(root,out):
     orth={tuple(sorted(g for g,p in pair)) for pair,v in edges.items() if v[0]=="ortholog"}
     accepted={k:v for k,v in pairs.items() if len(v)==2 and len({r["species"] for r in v})==2
               and tuple(sorted(r["gene"] for r in v)) in orth}
-    flat=[r for pair in accepted.values() for r in pair]
-    uf=blocks(flat)
-    history={uf.find(r["mgi"]) for r in flat if r["family"] in oldgenes}
     meta,library=verified(last/"assays")
     prior["k562"]=meta["scores_sha256"]
+    return accepted,oldgenes,prior,library
+
+
+def contacts(flat,oldgenes,library):
     loc=defaultdict(list)
     words=set()
     for r in library:
@@ -88,8 +90,19 @@ def run(root,out):
     for r in flat:
         x=int(r["start"])
         v=loc[r["chrom"]] if r["species"]=="human" else []
-        if bisect_left(v,x+300)>bisect_left(v,x-199) or words.intersection(keys(r["dna"])):
-            history.add(uf.find(r["mgi"]))
+        reasons=set(oldgenes.get(r["family"],()))
+        if bisect_left(v,x+300)>bisect_left(v,x-199):
+            reasons.add("k562_interval")
+        if words.intersection(keys(r["dna"])):
+            reasons.add("k562_word")
+        yield r,reasons
+
+
+def run(root,out):
+    accepted,oldgenes,prior,library=catalog(root)
+    flat=[r for pair in accepted.values() for r in pair]
+    uf=blocks(flat)
+    history={uf.find(r["mgi"]) for r,reasons in contacts(flat,oldgenes,library) if reasons}
     rng=random.Random(1519)
     ids=sorted(accepted)
     rng.shuffle(ids)
