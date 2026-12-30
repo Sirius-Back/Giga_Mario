@@ -703,3 +703,11 @@ done
 ```
 
 Compare changes at fixed starting weights across draws, then between starts within a draw. Report every condition. Keep the two primary directions, original 0.05 source tolerance, output-specific learning criteria, separate and shared source minima and last epoch. Compare filtering and supervision separately. Do not select by evaluation loss or reuse these donors as independent replication.
+
+### Whole-group capacity on the 300-base liver panel (#1643)
+
+```bash
+python "$B/intergenic_joint.py" --folder "$W/hf1633" --out "$W/joint1643"
+```
+
+Check the two immutable tables before evaluating both target limits. Starting with visible chain groups, add native hashFrag membership on either assembly alone and then on both together. The native IDs refer to one joint search. The largest component and best smaller side describe a whole-panel isolation constraint. They do not measure predictive leakage or the capacity of an analysis that discards inputs.

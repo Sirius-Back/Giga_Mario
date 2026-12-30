@@ -301,3 +301,5 @@ For #1637, convert slot to an integer for verify_series while preserving the ori
 For S68 use learning_attrition.py on the frozen 20 draws for role-specific failures. Keep both filter and supervision axes and retain every failed comparison in the denominator. The external gate is a retrospective description only. Never match new models, tune or select checkpoints on ZSV. Track evaluation resampling across draws separately from within-draw query equality.
 
 For the fixed-query control (#1640), retain the preflight and reject changed ordered queries, multiplicities of exposed relatives or minibatch order. Cross the model initial seed with training composition, keeping the permutation seed fixed. Use slot zero as the unresampled reference. Keep full, signed and absolute external gaps plus training and validation controls per output. Never overwrite the earlier 20 refits.
+
+For #1643, merge native group IDs in one namespace across both assemblies. Count aligned pairs once. Keep the 65 reserve groups outside the graph. Use the exact attainable smaller side and report the assumption that no visible pairs are removed.
