@@ -50,7 +50,11 @@ def project(data,side,stream,lengths,other):
 def history_index(history):
     intervals=defaultdict(list)
     for _,_,sp,c,x,_,s in history:
-        if sp not in TARGETS or x<0 or not s:
+        # intergenic_history.records leaves assembly and chromosome as bytes.
+        # Convert both at this boundary so chromosome lookups cannot silently miss.
+        sp=sp.decode("ascii") if isinstance(sp,bytes) else sp
+        c=c.decode("ascii") if isinstance(c,bytes) else c
+        if sp not in TARGETS or not isinstance(c,str) or not c or x<0 or not s or s!=s.strip():
             raise ValueError("Unexpected historical interval")
         intervals[sp,c].append((x,x+len(s)))
     if {sp for sp,c in intervals}!=set(TARGETS):
@@ -143,6 +147,9 @@ def run(sources,intervals,archive,out):
             raise ValueError("Changed historical archive")
     index=history_index(records(archive))
     lengths=defaultdict(dict)
+    inventory={sp:sum(len(starts) for (a,c),(starts,_) in index.items() if a==sp) for sp in TARGETS}
+    if inventory!={"human":71660,"mouse":22881,"mm39":1025}:
+        raise ValueError(f"Historical inventory changed {inventory}")
     tracks=defaultdict(list)
     for (side,sp),(path,digest) in CHAINS.items():
         check(sources/path,digest)
@@ -154,7 +161,7 @@ def run(sources,intervals,archive,out):
     good=[r for r in rows if r["coordinate_pass"]]
     groups=len({r["group"] for r in good})
     out.mkdir()
-    save(out,list(summary(rows)),candidates=PANEL,history=ARCHIVE,chains=dict(CHAINS.values()),
+    save(out,list(summary(rows)),candidates=PANEL,history=ARCHIVE,inventory=inventory,chains=dict(CHAINS.values()),
          details=write(out/"pairs.tsv",rows),groups=len({r["group"] for r in rows}),
          passing_pairs=len(good),passing_groups=groups,capacity_possible=groups>=239,
          note="Coordinate upper bound. Reconcile all group edges and exclusions with the sequence screen before allocation.")

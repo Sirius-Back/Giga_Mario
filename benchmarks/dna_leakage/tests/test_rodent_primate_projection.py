@@ -41,3 +41,22 @@ class HistoricalProjection(unittest.TestCase):
     def test_distinct_parents_do_not_certify_unique_placement(self):
         hit=("chr1",10,300,0,True,"rat",6)
         self.assertEqual(classify("human",[hit,hit[:-1]+(9,)],{}),("ambiguous",False))
+
+    def test_binary_history_reader_and_text_projection_keys(self):
+        import gzip
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from intergenic_history import records
+
+        with TemporaryDirectory() as tmp:
+            archive=Path(tmp)/"prior.gz"
+            with gzip.open(archive,"wt",encoding="ascii",newline="\n") as f:
+                for sp in TARGETS:
+                    f.write(f"pair\t0\t{sp}\tchr1\t500\t1\tACGT\n")
+            idx=history_index(records(archive))
+            for sp in TARGETS:
+                self.assertEqual(idx[sp,"chr1"],([500],[504]))
+                overlapping=("chr1",503,300,0,False,"rat",1)
+                touching=("chr1",504,300,0,False,"rat",1)
+                self.assertEqual(classify(sp,[overlapping],idx),("complete",True))
+                self.assertEqual(classify(sp,[touching],idx),("complete",False))

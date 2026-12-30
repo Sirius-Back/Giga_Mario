@@ -837,3 +837,5 @@ python "$B/external_nulls.py" --source "$W/controls1654" --out "$W/nulls1655"
 ```
 
 This post hoc check only examines the pure family signal with a clean external set. Reproduce the original decision using the positional mean, then compare the same predictions to an unconditional training mean pooled over positions and to the exact marginal of the random generator. Positive gain means lower error than the reference. Compare the two ordinary arms separately. The known marginal is available only in the simulation. Do not pool across tissues, strands or positions with different base rates without justification.
+
+For #1657, rerun the #1652 command with a fresh output directory. The binary archive carries 71,660 human intervals, 22,881 mm10 intervals and 1,025 mm39 intervals. Validate these counts and both decoded keys before comparing projected locations. Earlier consumers of the binary reader keep their original types.
