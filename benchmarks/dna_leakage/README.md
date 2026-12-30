@@ -857,3 +857,11 @@ python "$B/rodent_primate_attrition.py" --intervals "$W/intervals1646" --project
 ```
 
 A direct contact and an uncertain placement may occur on different members of one group. Each row partitions groups and pairs into four exclusive categories. The assembly union counts any prior contact only once. To compute the optimistic bound from contact alone, add uncertain-only and clear counts. The individual and parent stages are descriptive upper bounds. The projected union leaves 11 groups before sequence checks, below the required 239. Do not rank, reserve or train on this cohort.
+
+### Draw support and four-model comparisons (#1668)
+
+Run `python benchmarks/dna_leakage/draw_support.py PATH_TO_EXTRACTED_V020 NEW_OUTPUT_DIRECTORY` locally. The script checks three aggregate inputs against their exact archive digests. It needs no tracks or model weights. Positive filter contrasts mean lower loss or smaller gap under family exclusion than hashFrag 7/25. Inspect both signed gaps, both ordinary changes and the absolute gaps together. Reuse the S107 diagnostic without using any external threshold to choose comparisons.
+
+The three exports contain 7,680 filter comparisons, 3,840 matched-design quartets before exclusions and 144 summaries. Read quartet counts only from pooled rows. For each draw, tissue, endpoint, direction and stopping rule, both modes must meet the input and filter checks. Check the source score tolerance of 0.05 again between modes under each filter. Less sensitivity requires smaller absolute filter effects for external loss and both absolute gaps. Also report whether both external losses were preserved or improved.
+
+Resample 20 complete draws 10,000 times with one common set of multinomial counts (NumPy seed 1668). Recompute the fraction of jointly improved comparisons among eligible comparisons. Count replicates without eligible rows separately. Report deletion ranges for draws and tissues. This estimates Monte Carlo sensitivity conditional on the original family pool. These draws already resample families, roles and initialization. They cannot establish biological replication or a population confidence interval.

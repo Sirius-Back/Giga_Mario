@@ -339,3 +339,5 @@ For #1664 resolve the observed table relative to the contrasts receipt within ea
 For #1665 keep the rat to macaque cohort closed to outcomes. Attribute attrition to coordinate history, ambiguity and propagation across groups without weakening the locked exclusion. Upper bounds based on individual windows do not certify independence.
 
 For #1666 verify both the publication receipt and score checksum before deciding whether a failed job needs a replay. On transient ENOTEMPTY after unlink, retry only the final removal of the exact staging directory with bounded delays. Never ignore a persistent failure or change the exclusive publication rules.
+
+For #1668 count a quartet once, align by draw and tissue and compare supervision modes only after both filter contrasts qualify. Keep signed gaps and ordinary losses. Preserve draw multiplicity and empty denominators in resampling diagnostics. Never call resampling the existing draws independent confirmation.
