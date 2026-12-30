@@ -1040,3 +1040,12 @@ python "$B/fixed_support_fit.py" --root "$D" --mapping "$P/paths/groups.tsv" --r
 ```
 
 The fits table points to the original folder when reuse=1, and to the new draw folder otherwise. The observed table stores per-model outcomes. The scores table uses the same eligibility rule as #1703 and keeps a single interaction per quartet.
+
+### Stop sensitivity of the encoder pilot (#1711)
+
+```bash
+python benchmarks/dna_leakage/pilot_stopping.py --nt "$W" --ph "$W/cad1623" \
+  --cross "$W/cross1692" --out "$W/stopping1711"
+```
+
+For each of 64 paired curves the 20 rows use fixed reference epochs. With H for hashFrag and F for family exclusion, the selected effect is H(e) minus F(e) plus the change from e to the selected H checkpoint minus the corresponding F change. Compute this separately for loss and for each signed and absolute gap. Each row repeats the same source-selected comparison. Use the eight-model source minimum as a common reference within each panel. Do not select among epochs based on target outcomes.
