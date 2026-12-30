@@ -1010,3 +1010,13 @@ Use --diagnostic only for the separate orthrus-1 pilot, which cannot enter the k
 ### Recount the 20 historical paired refits (#1704)
 
 Run refit_eligibility.py --base DATA --out FRESH with the archived gate1635/pairs.tsv and paired_summary/draws.tsv under DATA. The 1,440 primary filter pairs use the intersection across all three stopping rules. The 2,160 quartet rows use one entry per stopping rule and four fits. Keep the primary binary NT average separate from the quantitative level and shape outcomes. The legacy column includes the external check. Only matched is used for the current comparison.
+
+### Fixed-query variation (#1705)
+
+Once every #1648 replay and #1703 eligibility report is complete on the registered series, run the following command on a separate checkout.
+
+```bash
+python "$B/fixed_variation.py" --base "$W" --preflight "$W/fixed1640" --out "$W/variation1705"
+```
+
+The scores table gives median, sample standard deviation, range and sign reversals across draws 1 through 10 at each fixed seed. The unresampled reference appears separately. In starts.tsv, change is the value at 164001 minus the value at 15520 on exactly the same draw. Reversals require opposite nonzero signs. Neither statistic estimates variation across independent target families. Use one metric such as zsv when counting gains or matches. For interactions, reduction measures use the magnitude of the filter effect, while the other columns describe signed differences of contrasts. Zero eligible pairs give an undefined conditional rate.
