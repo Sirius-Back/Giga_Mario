@@ -387,3 +387,5 @@ For #1692 fix one epoch across both pilot architectures using the eight source v
 For #1694 bootstrap the original target groups in each role independently. Share each draw across all paired model variants and all tissues. Keep checkpoints and training fixed. Do not select by intervals or treat a conditional resample as independent replication.
 
 For #1695 choose one source epoch within each architecture for both initialization types. A minimum shared across architectures but chosen separately for random and pretrained weights cannot support a same-epoch initialization comparison. Keep the forecast regression descriptive and separate from any supervised prediction.
+
+For #1696 never start a second active PH training job. The only contingency is a scheduler dependency on failure with an explicit TIMEOUT check for the original human source. Keep all completed receipts and stop on incomplete writes. A successful primary job cancels the fallback branch.
