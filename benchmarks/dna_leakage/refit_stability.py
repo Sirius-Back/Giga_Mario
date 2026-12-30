@@ -233,7 +233,7 @@ def run(ledger,nt,quantitative,out):
     table(out/"stopping.tsv",stops)
     save(out,scores,ledger=meta["scores_sha256"],graph=GROUPS,draws=sha(out/"draws.tsv"),
          stopping=sha(out/"stopping.tsv"),slots=list(SLOTS),
-         note="7/25 minus family. Descriptive paired refits on fixed queries. No tail intervals.")
+         note="7/25 minus family. Queries paired within draws and resampled between draws. No tail intervals.")
 
 
 if __name__=="__main__":

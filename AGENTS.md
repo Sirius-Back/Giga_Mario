@@ -293,3 +293,5 @@ For #1629, replay historical contacts per pair on a common eligible panel before
 For #1632, distinguish which pairs form links from which pairs contribute to reported component sizes. Keep the same measured denominator across graph sensitivities and label the strict cohort separately. Retain all historical links for the primary strict check. Never interpret two-way packing capacity as the number of independent test observations.
 
 For #1633, freeze the 65 whole reserve groups before inspecting visible alignments. Keep both species and all linked pairs together. Verify the four coordinate systems and canonical words at the boundary. Keep the reserve outside native grouping, audit both target limits, and distinguish direct, transitive and giant-group coverage from evidence of supervised leakage.
+
+For #1636, check all five role vectors against the archived assignment ledger. In S68 distinguish identical queries across policies within one draw from resampled queries across draws. Do not isolate a training-only effect from these draws or silently change their resampling scheme.
