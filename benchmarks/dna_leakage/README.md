@@ -849,3 +849,11 @@ python -u "$B/forecast_pairing.py" --root "$D" --mapping "$P/paths/groups.tsv" -
 Evaluate each previously scored slot from 20 through 39 in a fresh directory, or omit --slot for one complete pass. Use only saved individual source minima and last epochs. There are no per-tissue forecasts at common epochs in this archive. Report each tissue and stage separately. Keep repeated group multiplicities and the historical validation/test gate. The hf_exposed and hf_unexposed subsets refer to training relatives under hashFrag 7/25 in both arms. Actual kin is zero in the family arm. Do not select or refit on these subsets or on external results.
 
 The reference is the original training mean. Compare with the held-out mean of predictions, then with the expected error after uniformly reassigning the same predictions to the same observations. Include self-pairs. The difference between this expectation and observed loss isolates pairing. The expected loss increase relative to the constant predictor measures the cost of dispersion. For squared errors these equal twice the population covariance and the prediction variance. For profiles use Jensen-Shannon divergence in nats over covered queries and evaluate the full Cartesian expectation by grouping equal target values within bins. The uniform profile remains an additional gate. This descriptive identity requires no exchangeability assumption and provides no permutation test. Treat repeated forecasts on overlapping draws as dependent.
+
+### Why was the liver comparison stopped? (#1665)
+
+```bash
+python "$B/rodent_primate_attrition.py" --intervals "$W/intervals1646" --projection "$W/projection1657" --out "$W/attrition1665"
+```
+
+A direct contact and an uncertain placement may occur on different members of one group. Each row partitions groups and pairs into four exclusive categories. The assembly union counts any prior contact only once. To compute the optimistic bound from contact alone, add uncertain-only and clear counts. The individual and parent stages are descriptive upper bounds. The projected union leaves 11 groups before sequence checks, below the required 239. Do not rank, reserve or train on this cohort.

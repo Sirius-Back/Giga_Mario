@@ -335,3 +335,5 @@ For #1657 retain the legacy binary history reader. At the projection boundary de
 For #1659 use only the already scored paired ledger. Freeze ordering and multiplicity, verify archived losses and nulls, preserve the two original ordinary-role gates and separate stages. Report the cost of variation and benefit of correspondence on the full and hashFrag-defined subsets. No row-wise permutation significance or reclassification of the historical gates.
 
 For #1664 resolve the observed table relative to the contrasts receipt within each quantitative slot. Always validate both its digest and 2,560 rows before restricting to full outputs.
+
+For #1665 keep the rat to macaque cohort closed to outcomes. Attribute attrition to coordinate history, ambiguity and propagation across groups without weakening the locked exclusion. Upper bounds based on individual windows do not certify independence.
