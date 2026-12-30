@@ -1049,3 +1049,13 @@ python benchmarks/dna_leakage/pilot_stopping.py --nt "$W" --ph "$W/cad1623" \
 ```
 
 For each of 64 paired curves the 20 rows use fixed reference epochs. With H for hashFrag and F for family exclusion, the selected effect is H(e) minus F(e) plus the change from e to the selected H checkpoint minus the corresponding F change. Compute this separately for loss and for each signed and absolute gap. Each row repeats the same source-selected comparison. Use the eight-model source minimum as a common reference within each panel. Do not select among epochs based on target outcomes.
+
+### Frozen PH initialization control (#1712)
+
+On the #1623 GPU environment run once per source, mouse for ATAC and human for CTCF. Each direction has 48 fits including eight reused from the original pilot. Cross the pretrained encoder and random seeds 1559, 171210, 171211 with readout seeds 15520, 171201, 171202. Fix the 15520 minibatch order and the full paired allocation. Keep all starts, including those failing to learn. This is a sensitivity analysis on one panel.
+
+```bash
+python benchmarks/dna_leakage/ph_starts.py --root "$D" --mapping "$P/paths/groups.tsv" \
+  --baseline "$R" --checks "$W/ph1622" --pilot "$W/cad1623" --source "$SOURCE" \
+  --out "$W/ph1712_$SOURCE"
+```

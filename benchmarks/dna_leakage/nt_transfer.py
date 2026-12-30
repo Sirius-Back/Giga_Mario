@@ -87,7 +87,8 @@ def table(file,rows):
         w.writerows(rows)
 
 
-def fit(encoder,x,y,q,mode,tune,device,tag,out,epochs=EPOCHS,batch=BATCH,*,pool=pooled):
+def fit(encoder,x,y,q,mode,tune,device,tag,out,epochs=EPOCHS,batch=BATCH,*,pool=pooled,
+        order_seed=None,encoder_seed=INITIAL):
     import torch
     if mode not in MODES or out.exists() or epochs<1 or batch<1:
         raise ValueError("Invalid run")
@@ -126,7 +127,7 @@ def fit(encoder,x,y,q,mode,tune,device,tag,out,epochs=EPOCHS,batch=BATCH,*,pool=
             raise ValueError("Nonfinite predictions")
         return pred
 
-    orders=epoch_order(len(tr),epochs,head_seed)
+    orders=epoch_order(len(tr),epochs,head_seed if order_seed is None else order_seed)
     data,chosen,best,states={}, {}, {}, {}
     trace,metrics,individual=[],[],[]
     assays=[a for a in ASSAYS if mode in (a,"shared")]
@@ -165,7 +166,7 @@ def fit(encoder,x,y,q,mode,tune,device,tag,out,epochs=EPOCHS,batch=BATCH,*,pool=
         raise ValueError("Backbone update check failed")
     out.mkdir()
     torch.save(dict(states=states,epochs=chosen,final_epoch=epochs,cols=cols,mu=torch.tensor(mu),
-                    sd=torch.tensor(sd),origin=tag["origin"],tune=tune,encoder_seed=INITIAL,head_seed=head_seed),
+                    sd=torch.tensor(sd),origin=tag["origin"],tune=tune,encoder_seed=encoder_seed,head_seed=head_seed),
                out/"states.pt")
     del states,optimizer
     saved=torch.load(out/"states.pt",map_location="cpu",weights_only=True)

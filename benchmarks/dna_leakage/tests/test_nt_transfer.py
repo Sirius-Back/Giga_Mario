@@ -100,3 +100,22 @@ class SharedTraining(unittest.TestCase):
             self.assertEqual(results[0]["start_encoder"],results[1]["start_encoder"])
             for name in ("order_sha256","start_head"):
                 self.assertNotEqual(results[0][name],results[1][name])
+
+    def test_change_only_readout_with_fixed_order(self):
+        q={k:np.arange(6*i,6*i+6) for i,k in enumerate(ROLES)}
+        y=np.tile([[0,1]*4,[1,0]*4],(15,1)).astype(float)
+        x=np.random.default_rng(42).integers(10,size=(30,2,51))
+        with tempfile.TemporaryDirectory() as d:
+            results=[]
+            for j in (0,1):
+                tag=dict(source="human",method="family",order=155400,draw=-1,origin="random",
+                         seed=171201+j,tune=0)
+                out=Path(d)/str(j)
+                _,info=fit(self.model(),x,y,q,"ctcf",False,"cpu",tag,out,epochs=2,batch=3,
+                           order_seed=15520,encoder_seed=171210)
+                params=torch.load(out/"states.pt",map_location="cpu",weights_only=True)
+                self.assertEqual(params["encoder_seed"],171210)
+                results.append(info)
+            self.assertEqual(results[0]["order_sha256"],results[1]["order_sha256"])
+            self.assertEqual(results[0]["start_encoder"],results[1]["start_encoder"])
+            self.assertNotEqual(results[0]["start_head"],results[1]["start_head"])
