@@ -383,3 +383,5 @@ For #1690 keep the six matched 512-column rotation grids separate from the 261-c
 For #1691 count one interaction per quartet, keep filter matching distinct from supervision matching, and require a common rotation and initialization for each comparison. Check leakage metrics only after eligibility is fixed. Keep signed differences alongside absolute gaps and counts across the two seeds. Do not treat rotations as six new independent cohorts.
 
 For #1692 fix one epoch across both pilot architectures using the eight source validation curves within a direction, assay, initialization type and tuning regime. Keep the four-curve and individual stops separate. Use aggregate histories only at the shared stops. Verify assignments and exclude external scores from every gate.
+
+For #1694 bootstrap the original target groups in each role independently. Share each draw across all paired model variants and all tissues. Keep checkpoints and training fixed. Do not select by intervals or treat a conditional resample as independent replication.
