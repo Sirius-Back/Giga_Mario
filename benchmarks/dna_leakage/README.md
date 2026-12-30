@@ -875,3 +875,5 @@ After #1668 run `python benchmarks/dna_leakage/brier_components.py PATH_TO_EXTRA
 See [the cohort audit and metadata reproduction steps](LIVESTOCK.md). Keep related animals together and address the unresolved dates before considering biological measurements.
 
 For #1672 use [the coordinate screen](LIVESTOCK.md#genome-level-capacity-before-tracks) to assess feasibility before any donor selection or label access.
+
+For #1675 use [the cross-study lookup](LIVESTOCK.md#cross-study-donor-exclusion) before counting liver ATAC donors in PRJEB14330 and PRJNA665194.

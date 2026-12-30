@@ -347,3 +347,5 @@ For #1669 compare the same binary observations under the two filters. Separate s
 For #1671 count animal groups from documented relationships. Verify both specimen and parent records. Keep reported age and date-derived age separate. PRJEB14330 contains one related donor group per species for the liver ATAC comparison and cannot establish independent donor replication.
 
 For #1672 use species-specific autosome sets and check both chain directions. Keep the 239-group minimum, label-free historical isolation and donor validation separate. A failed donor cohort can never be rescued by large genome-level counts.
+
+For #1675 carry the same donor and related group across PRJEB14330 and PRJNA665194. Never use a new BioSample identifier alone to infer donor independence or the same donor name to claim byte-identical sequencing files.
