@@ -688,3 +688,18 @@ python "$B/learning_attrition.py" --ledger "$W/paired_ledger" --summary "$W/pair
 ```
 
 The audit reconstructs each output from measured losses and controls. Follow the cumulative columns vt, source_ok, full and matched. The mutually exclusive fail_* counts give the first failure in this descriptive order, including a separate external check. Raw role flags can overlap. Compare filters within each mode and modes within each filter separately. The all row intersects checks across applicable rules within a draw (two rules for binary tissues, three otherwise). Depth strata share the full-output gates and add no comparisons. No subset defines the primary endpoint.
+
+### Separate training composition and initialisation at fixed queries (#1640)
+
+This exploratory control reuses the quantitative slot-zero inputs and assay outcomes. Freeze source selection, ordinary validation, test and external roles, including order. Pin every training component touching those queries in either direction at multiplicity one. Bootstrap other components in joint training membership strata. Retain the original draw 0 and ten conditional resamples. Cross both initial states (15520 and 164001) with all draws, filters (7/25 and family), directions and assay modes. Use BPNet-lite, 300 bases, 20 epochs, batch size 55 and exactly the same minibatch positions throughout (seed 15520). The model seed is separate from the permutation seed. This estimates variation conditional on the original exposure pattern and ordered queries.
+
+```bash
+args=(--root "$D" --mapping "$P/paths/groups.tsv" --reference "$R/heads_nt_random")
+python "$B/fixed_queries.py" "${args[@]}" --out "$W/fixed1640"
+for draw in {0..10}; do
+  python "$B/fixed_queries.py" "${args[@]}" --preflight "$W/fixed1640" --targets "$T/targets" \
+    --draw "$draw" --out "$W/fixed1640_$draw"
+done
+```
+
+Compare changes at fixed starting weights across draws, then between starts within a draw. Report every condition. Keep the two primary directions, original 0.05 source tolerance, output-specific learning criteria, separate and shared source minima and last epoch. Compare filtering and supervision separately. Do not select by evaluation loss or reuse these donors as independent replication.

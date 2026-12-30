@@ -119,7 +119,7 @@ def membership(q,n):
     return ids,{k:np.searchsorted(ids,q[k]) for k in ROLES}
 
 
-def fit(sequences,targets,q,mode,arch,seed,out,*,epochs=EPOCHS,batch=BATCH):
+def fit(sequences,targets,q,mode,arch,seed,out,*,epochs=EPOCHS,batch=BATCH,initial_seed=None):
     """Caller verifies graph-level eligibility. Only source validation losses determine saved epochs."""
     import torch
     if mode not in MODES or arch not in ARCHS or out.exists() or epochs<1 or batch<1:
@@ -136,7 +136,8 @@ def fit(sequences,targets,q,mode,arch,seed,out,*,epochs=EPOCHS,batch=BATCH):
     y=torch.tensor((level[tr]-center)/scale,dtype=torch.float32)
     p=torch.tensor(profile[tr],dtype=torch.float32)
     cover=torch.tensor(coverage,dtype=torch.float32)
-    torch.manual_seed(seed)
+    initial_seed=seed if initial_seed is None else initial_seed
+    torch.manual_seed(initial_seed)
     model=build(arch)
     optimizer=torch.optim.AdamW(model.parameters(),lr=.001,weight_decay=.01)
     rng=np.random.default_rng([seed,1548])
@@ -188,7 +189,7 @@ def fit(sequences,targets,q,mode,arch,seed,out,*,epochs=EPOCHS,batch=BATCH):
         w.writerows(traces)
     np.savez_compressed(out/"predictions.npz",ids=ids,**local,**predictions)
     torch.save(dict(states=states,chosen=chosen,epochs=epochs,batch=batch,arch=arch,mode=mode,seed=seed,
-                    train_order=batch_digest.hexdigest(),x_mu=torch.tensor(x_mu),x_sd=torch.tensor(x_sd),
+                    initial_seed=initial_seed,train_order=batch_digest.hexdigest(),x_mu=torch.tensor(x_mu),x_sd=torch.tensor(x_sd),
                     center=torch.tensor(center),scale=torch.tensor(scale),coverage=torch.tensor(coverage),
                     parameters=sum(v.numel() for v in model.parameters())),out/"states.pt")
     return traces,chosen
