@@ -16,6 +16,7 @@ class Experiment(NamedTuple):
 SITE = ("seq2site",)
 ALL = ("seq2seq", "seq2site", "seq2expression", "seq2function")
 RUNS = {
+    "external_controls": Experiment("random", ALL, ("shared_rule","rule_memory"), ("absent","present","external_relative","external_copy")),
     "reciprocal_heads": Experiment("expanded_identity_graph", ("atac","ctcf"), ("gc_cpg","tissue_mlp","cad","cad_random","nt_pre","nt_random"), ("naive","family","hf_w7_t25","hf_w7_t60","family_gc")),
     "tissue_rebuild": Experiment("expanded_identity_graph", ("atac","ctcf"), ("tissue_mlp",), ("naive","family","hf_w7_t25","hf_w7_t60","family_gc")),
     "external_fit": Experiment("unseen_target_promoters", ("atac","ctcf"), ("tissue_mlp","nt_pre","nt_random","cad","cad_random"), ("naive","family","hf_w7_t25","family_gc")),
@@ -52,6 +53,8 @@ RUNS = {
     "replay_site": Experiment("archived_pairs", SITE, ("1nn","mlp"), ("saved","fixed_test")),
 }
 MODELS = {
+    "shared_rule": "Fitted local probability table or composition regression",
+    "rule_memory": "Fitted rule with gated nearest-neighbour residuals",
     "gc_cpg": "GC and CpG proportions with the matched supervised readout",
     "nt_pre": "Frozen NT-v2-50m with supervised head",
     "nt_random": "Untrained NT-v2-50m with supervised head",

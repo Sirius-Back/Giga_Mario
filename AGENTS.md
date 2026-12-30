@@ -325,3 +325,5 @@ For #1651 verify the assembly MD5s and the full historical archive. Include old 
 For #1652 use every aligned block for projected contacts, including one-base fragments. Keep the original minimum width for panel discovery. Treat conflicts, missing placements and direct historical contacts as exclusions across the full connected group. Never publish coordinate counts as independent families. The 239-group lower bound is necessary for this allocation and cannot establish power.
 
 For #1653 join both historical graphs over the full ordered panel before applying exclusions. Do not select the row-wise intersection. Report losses by identity band and retain overlapping reasons. Check all 31 role combinations, including the 550-window chain-exclusion arm. No reserve, hashFrag comparison or outcomes until the separate eligibility checks pass.
+
+For #1654 keep all queries and training counts fixed. Only external=clean supplies a valid ZSV. Retain the deliberately invalid controls in separate tables. Never condition the diagnostic comparisons on passing a post-treatment gate. Count complete independent panels, not positions, roles, tasks or models.

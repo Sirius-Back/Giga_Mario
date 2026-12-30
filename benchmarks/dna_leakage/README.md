@@ -817,3 +817,15 @@ python "$B/rodent_primate_union.py" --intervals "$W/intervals1646" --sequence "$
 Check pair order and receipts, reproduce upstream tables, then link both sets of components over the full inventory. The stage called both is a diagnostic intersection of row flags. The additional stage counts losses when exclusions cross the two graphs. Only eligible groups survive. All four stages use final component IDs. Bands can share groups and exclusion reasons can overlap.
 
 For every nonempty subset of the five visible roles, add the numbers of groups it would receive. Even assigning it the largest groups cannot yield more than their combined size. Compare this upper bound with the sum of the corresponding role minima. The training minimum applies to the arm excluding entire query groups. Bounds are necessary only. No roles are assigned, and the counts do not measure exposure, independence or power.
+
+### High external performance with ordinary exposure (#1654, #1529)
+
+```bash
+OPENBLAS_NUM_THREADS=1 python "$B/external_controls.py" --out "$W/controls1654"
+```
+
+Twenty independent panels use 64 uniformly random symbols per example, with 10% independent edits resampled for any unchanged child. Each fit uses 768 examples. Toggle access to all relatives of the 128 validation and 128 test queries, replacing them one for one. Separately replace 128 unrelated training examples with parents or exact copies of half the 256 fixed external queries. The last 256 training examples stay fixed. Only external=clean is valid for transfer. The other arms test whether the same score could arise under contamination. Never pool them with valid observations.
+
+For each of four synthetic tasks, compare a deterministic rule, an independent family code and a mixture. The site rule flags symbol zero. The sequence rule reverses position and symbol order. The binary proxy thresholds the GC count at 32. The scalar rule uses standardized GC count. In mixtures, substitute another class at 12.5% of family-specific outputs or add a shared normal offset with SD 0.5. No target is an experimental measurement.
+
+Fit empirical probabilities conditional on the local symbol or binary GC feature, or least squares for the scalar. A second predictor retrieves a training residual when at least 48 of 64 positions match the nearest example. For categorical outputs use the neighbour label only where local features agree. The threshold is fixed across all panels. Score MSE, binary Brier or summed multiclass Brier, and compare with the training mean at each output. Passing both ordinary roles is a descriptive gate that can itself be fooled by family access. Report the two roles separately. Resample complete paired panels, never output positions.
