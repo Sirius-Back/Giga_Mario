@@ -363,3 +363,5 @@ For #1680 reconstruct all original components before attributing the archived hi
 For #1681 give all three evaluation roles the same distribution of input strata within a draw. Keep the two filters and every readout paired. Sum weights within original groups before computing effective sizes. Do not select by weighted results or describe this as correction for unobserved history.
 
 For #1682 restrict all three target roles to one paired sampling frame. Each rotation is a fresh fit. Exclude all holdout groups before similarity grouping. Never pass previously fitted weights between rotations. Keep this internal holdout separate from untouched external validation.
+
+For #1683 rebuild the six visible search spaces separately from the verified rotation. Exclude both hidden roles and all their expanded groups before BLAST. Require complete unsaturated search and agreement with native grouping. Reuse the pre-filter source priority within each rotation.
