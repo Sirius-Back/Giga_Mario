@@ -34,3 +34,18 @@ Query ENA read_run for `tax_tree(9913) AND library_strategy="ATAC-seq"` and the 
 The 31,850 input pairs belong to 404 chain groups before projecting to prior assemblies. Run `python benchmarks/dna_leakage/livestock_projection.py --sources UCSC_DIR --intervals INTERVALS_DIR --archive HISTORY.tsv.gz --out NEW_DIR`. The six over.chain.gz files are pinned in livestock_projection.py. The archive contains 95,566 previously inventoried intervals in hg38, mm10 and mm39.
 
 Use both species' reference assemblies for projection. Express pig hits in the cattle orientation, including single-base fragments. For each historical assembly require at least one full placement, agreement of all aligned pieces and at most one parent chain per direction. Propagate historical contacts, ambiguous and incomplete placements across the union of original groups and overlapping projections. Count the remaining groups before attempting any subsequent sampling. Stop below 239. Passing this screen alone cannot certify independence from previous rat/macaque candidates, sequence similarity, pretraining or related animals.
+
+## Related male pig samples and a protocol discrepancy
+
+The [methods and data statement](https://doi.org/10.3390/biom14040427) connect six liver ATAC libraries to PRJCA022591. The [archive](https://www.ebi.ac.uk/ena/browser/view/PRJDB38345) uses PRJDB38345, DRP015351 and CRA014278. Each experiment links to a BioSample with the matching NGDC project, tissue, age of 180 days and sex. The experiment titles and specimen records agree on labels. The animal study used three sibling pairs with one animal per pair assigned to castration. The other animals were intact. Treat C and I as different conditions. The article does not establish that each numeric suffix is an independently verified pedigree key.
+
+| Label | Experiment | NGDC experiment | Specimen | NGDC specimen | Protocol field |
+|---|---|---|---|---|---|
+| C1 | [DRX786363](https://www.ebi.ac.uk/ena/browser/view/DRX786363) | CRX915605 | SAMD01740195 | SAMC3300517 | Tn5 |
+| C2 | [DRX786364](https://www.ebi.ac.uk/ena/browser/view/DRX786364) | CRX915606 | SAMD01740196 | SAMC3300518 | Tn6 |
+| C3 | [DRX786365](https://www.ebi.ac.uk/ena/browser/view/DRX786365) | CRX915607 | SAMD01740197 | SAMC3300519 | Tn7 |
+| I1 | [DRX786366](https://www.ebi.ac.uk/ena/browser/view/DRX786366) | CRX915608 | SAMD01740198 | SAMC3300520 | Tn8 |
+| I2 | [DRX786367](https://www.ebi.ac.uk/ena/browser/view/DRX786367) | CRX915609 | SAMD01740199 | SAMC3300521 | Tn9 |
+| I3 | [DRX786368](https://www.ebi.ac.uk/ena/browser/view/DRX786368) | CRX915610 | SAMD01740200 | SAMC3300522 | Tn10 |
+
+The publication describes Tn5 across all six libraries. Five LIBRARY_CONSTRUCTION_PROTOCOL fields disagree with this account. Preserve both records, avoid interpreting the number sequence as confirmed experimental batches and exclude this series from the independent adult donor comparison. No assay values were needed for this decision.

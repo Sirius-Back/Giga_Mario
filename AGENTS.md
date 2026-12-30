@@ -353,3 +353,5 @@ For #1675 carry the same donor and related group across PRJEB14330 and PRJNA6651
 For #1674 require all six projections against 95,566 earlier records and express secondary hits in primary coordinates. A single aligned base can cause a historical contact. Keep prior rat/macaque candidates separate from this inventory. Stop below 239 groups without inspecting labels.
 
 For #1676 retain all 20 existing NT-v2 draws. Verify original class counts, probabilities, ordinary and external roles. Use equal class weights and the symmetric signed-gap decomposition only for retrospective analysis. Keep the S110 eligibility rules independent of these outcomes.
+
+For #1677 preserve the archived protocol fields and the conflicting publication separately. The six PRJDB38345 specimens come from a sibling-paired intervention. Keep them out of the independent livestock donor comparison.
