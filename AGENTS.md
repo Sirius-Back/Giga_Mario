@@ -385,3 +385,5 @@ For #1691 count one interaction per quartet, keep filter matching distinct from 
 For #1692 fix one epoch across both pilot architectures using the eight source validation curves within a direction, assay, initialization type and tuning regime. Keep the four-curve and individual stops separate. Use aggregate histories only at the shared stops. Verify assignments and exclude external scores from every gate.
 
 For #1694 bootstrap the original target groups in each role independently. Share each draw across all paired model variants and all tissues. Keep checkpoints and training fixed. Do not select by intervals or treat a conditional resample as independent replication.
+
+For #1695 choose one source epoch within each architecture for both initialization types. A minimum shared across architectures but chosen separately for random and pretrained weights cannot support a same-epoch initialization comparison. Keep the forecast regression descriptive and separate from any supervised prediction.
