@@ -743,3 +743,14 @@ python "$B/fixed_stop.py" --root "$D" --mapping "$P/paths/groups.tsv" --referenc
 ```
 
 Record source minima and margins for every output of this fit. Report byte comparisons separately for trajectories, predictions and model archives. The diagnostic uses an inspected case and is outside the primary series.
+
+### Replay and audit each fixed draw (#1648)
+
+Run on the original training node with a single CPU thread. This is inference from saved states. For each completed draw i from zero through ten use a fresh destination.
+
+```bash
+python "$B/fixed_draw_audit.py" --root "$D" --mapping "$P/paths/groups.tsv" --reference "$R/heads_nt_random" \
+  --targets "$T/targets" --preflight "$W/fixed1640" --folder "$W/kraken1641_$i" --draw "$i" --out "$W/draw1648_$i"
+```
+
+All 24 fits are required. The 768 observations cover complete outputs at the individual source minimum, the common source minimum and the last epoch. Only the two saved stages admit direct weight replay. Check the common epoch against the trajectory. The 960 comparison rows include one interaction per quartet. A positive attenuation term is a smaller absolute filter effect with joint supervision. The both flag for a policy gain is meaningful on filter rows only. Inspect original predictions, loss and signed gaps before interpreting any reduction. Keep diagnostics from other nodes in separate folders.
