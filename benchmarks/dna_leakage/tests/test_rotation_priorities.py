@@ -17,3 +17,17 @@ def test_priority_shared_across_rotations_and_methods():
         priority({"bad":list(range(550))+[549]},0)
     with pytest.raises(ValueError):
         priority(p,20)
+
+
+def test_priority_keeps_both_stops():
+    pytest.importorskip("torch")
+    from rotation_priorities import fit_stops, ROLES
+    q={name:np.arange(j*8,j*8+8) for j,name in enumerate(ROLES)}
+    x=np.random.default_rng(42).normal(size=(40,5))
+    y=np.tile([[0.,1.]*4,[1.,0.]*4],(20,1))
+    records,data=fit_stops(x,y,q,15520)
+    assert len(records)==2
+    epochs={r["stage"]:r["epoch"] for r in records}
+    assert epochs["last"]==50 and 1<=epochs["selected"]<=50
+    for stage in ("selected","last"):
+        assert data["atac_"+stage].shape==(40,4)

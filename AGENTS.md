@@ -391,3 +391,5 @@ For #1695 choose one source epoch within each architecture for both initializati
 For #1696 never start a second active PH training job. The only contingency is a scheduler dependency on failure with an explicit TIMEOUT check for the original human source. Keep all completed receipts and stop on incomplete writes. A successful primary job cancels the fallback branch.
 
 For #1697 keep the 281 matched triples intact across roles and resamples. Use 20 new training-priority draws, two fixed head starts and both stops. Keep all six target assignments unchanged. This post hoc tissue was identified on the original rotations. Do not treat repeats on these groups as a new confirmation.
+
+For #1699 use the full fit for training-priority repeats. The bootstrap shortcut suppresses epoch 50. Check predictions at both stops immediately for each fit, even if source validation selected the last epoch. Job 27407 produced no valid result.

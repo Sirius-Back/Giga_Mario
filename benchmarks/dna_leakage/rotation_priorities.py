@@ -54,6 +54,19 @@ def eligible(grid,visible):
     return pools,roles
 
 
+def fit_stops(x,y,q,seed):
+    # The bootstrap shortcut in external_fit omits the final epoch.
+    with tempfile.TemporaryDirectory() as tmp:
+        d=Path(tmp)/"fit"
+        records=list(fit(x,y,q,"atac",seed,False,d,boot=False))
+        with np.load(d/"predictions.npz",allow_pickle=False) as pack:
+            data=dict(pack)
+    require(len(records)==2 and {r["stage"] for r in records}=={"selected","last"}
+            and all(r["assay"]=="atac" and "atac_"+r["stage"] in data for r in records),
+            "Expected selected and last ATAC predictions for each fit")
+    return records,data
+
+
 def run(root,mapping,baseline,history,rotation,filters,out):
     import torch
     torch.set_num_threads(1)
@@ -80,11 +93,7 @@ def run(root,mapping,baseline,history,rotation,filters,out):
             for seed in SEEDS:
                 key=arm,seed,tuple(tr)
                 if key not in cache:
-                    with tempfile.TemporaryDirectory() as tmp:
-                        d=Path(tmp)/"fit"
-                        records=list(fit(x,y,q,"atac",seed,False,d,boot=True))
-                        with np.load(d/"predictions.npz",allow_pickle=False) as pack:
-                            cache[key]=records,dict(pack)
+                    cache[key]=fit_stops(x,y,q,seed)
                 records,data=cache[key]
                 np.testing.assert_array_equal(active,data["ids"])
                 for k in ("train","source_val"):
