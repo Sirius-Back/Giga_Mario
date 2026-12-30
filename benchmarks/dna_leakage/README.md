@@ -1006,3 +1006,7 @@ python "$B/fixed_eligibility.py" --preflight "$W/fixed1640" --folder "$W/draw164
 ```
 
 Use --diagnostic only for the separate orthrus-1 pilot, which cannot enter the kraken series.
+
+### Recount the 20 historical paired refits (#1704)
+
+Run refit_eligibility.py --base DATA --out FRESH with the archived gate1635/pairs.tsv and paired_summary/draws.tsv under DATA. The 1,440 primary filter pairs use the intersection across all three stopping rules. The 2,160 quartet rows use one entry per stopping rule and four fits. Keep the primary binary NT average separate from the quantitative level and shape outcomes. The legacy column includes the external check. Only matched is used for the current comparison.

@@ -403,3 +403,5 @@ For #1701 replay selected and final quantitative predictions from weights. Check
 For #1702 verify all family forecasts across rotations and match source skill without the internal holdout. Within each tissue and endpoint keep individual, last, four-model common and eight-model common epochs separate. Count one interaction per quartet. Use the eight-model stop for direct architecture comparisons and report composition-only results as interim.
 
 For #1703 compute fixed-query eligibility with fixed_eligibility.py from the verified #1648 observations before counting improvements. The original full_output_matched and all_matched include external success. Report those as historical checks only. Test that changing only external outcomes cannot change eligibility. Restrict the cross-node diagnostic to its own output directory.
+
+For #1704 keep the historical S96 denominator as a diagnostic only. Use refit_eligibility.py for the main three-stop filter denominator and the one-per-quartet supervision analysis. Separate a reduction in sensitivity from preserved ZSV under both policies. Do not mix tissue-specific two-stop NT outputs with three-stop assay means.
