@@ -70,3 +70,14 @@ absolute G before averaging, with a second gap against test. Compare family agai
 and CTCF human to mouse. Retain the reverse directions. Use paired family refits
 for uncertainty. Keep allocation orders, initializations, tissues and biological
 replicates distinct. Never treat repeated predictions as independent families.
+
+### Reference query intervals (#1709)
+
+Use the original query components and 1,999 paired draws of S75. Check both starts for each primary direction, mode, tissue and endpoint. Archived forecasts cover source-selected and final epochs. Other epochs require separate replay. For shape, compare each draw with the better of the uniform and mean training profiles. For level use the training mean. Report whether both filters beat the baselines with positive pointwise lower limits on both ordinary roles. Keep this flag separate from the existing source match. The effect subtracts family exclusion from hashFrag 7/25 for loss, signed gaps and absolute gaps. A positive external loss difference favours family exclusion.
+
+```bash
+python benchmarks/dna_leakage/fixed_query_intervals.py \
+  --root "$D" --mapping "$P/paths/groups.tsv" --reference "$R/heads_nt_random" \
+  --targets "$T/targets" --folder "$W/kraken1641_0" --replay "$W/draw1648_0" \
+  --gate "$W/eligible1703_0" --history "$T/conditional" --out "$W/interval1709"
+```
