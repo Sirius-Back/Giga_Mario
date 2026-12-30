@@ -1020,3 +1020,13 @@ python "$B/fixed_variation.py" --base "$W" --preflight "$W/fixed1640" --out "$W/
 ```
 
 The scores table gives median, sample standard deviation, range and sign reversals across draws 1 through 10 at each fixed seed. The unresampled reference appears separately. In starts.tsv, change is the value at 164001 minus the value at 15520 on exactly the same draw. Reversals require opposite nonzero signs. Neither statistic estimates variation across independent target families. Use one metric such as zsv when counting gains or matches. For interactions, reduction measures use the magnitude of the filter effect, while the other columns describe signed differences of contrasts. Zero eligible pairs give an undefined conditional rate.
+
+### Equal training support (#1706)
+
+The fixed-query resamples hold exposure constant but may have different numbers of distinct promoters. Compare the same two policies under an additional multiplicity constraint. For each draw and species, retain the hashFrag number of distinct records. Adopt its full count histogram unless a protected high-copy bin requires additional records. For each added bin of size k replace k−1 doubletons with one k-fold record and k−2 singletons. Preserve all protected positions and maximize retained group counts before filling excess positions. No labels enter these choices.
+
+```bash
+python "$B/fixed_support.py" --root "$D" --mapping "$P/paths/groups.tsv" --reference "$R/heads_nt_random" --preflight "$W/fixed1640" --out "$W/support1706"
+```
+
+Check the output ledger and both assignment tables. Never refit a row with reuse=1. The original slot zero is unchanged and remains a separate reference.
