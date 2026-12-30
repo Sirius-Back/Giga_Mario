@@ -345,3 +345,5 @@ For #1668 count a quartet once, align by draw and tissue and compare supervision
 For #1669 compare the same binary observations under the two filters. Separate squared mean error and net contribution of variation. Reconstruct both signed gaps before interpreting absolute changes. An improved Brier score need not imply improved ranking or identify why external examples were easier.
 
 For #1671 count animal groups from documented relationships. Verify both specimen and parent records. Keep reported age and date-derived age separate. PRJEB14330 contains one related donor group per species for the liver ATAC comparison and cannot establish independent donor replication.
+
+For #1672 use species-specific autosome sets and check both chain directions. Keep the 239-group minimum, label-free historical isolation and donor validation separate. A failed donor cohort can never be rescued by large genome-level counts.

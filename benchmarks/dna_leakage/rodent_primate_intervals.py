@@ -19,12 +19,15 @@ GENES={"rn6.refseq.gz":"df604a54344994fbef0abcd747dcfddf148bdfae8e2673bcac55b614
 FIELDS=("rat","start_rat","macaque","start_macaque","reverse","forward","back","flanks")
 
 
-def connect(data,rule):
+def connect(data,rule,sides=("rat","macaque")):
     """Use distinct ID namespaces for each chain direction and chromosome set."""
     if rule not in ("interval","parent","joint"):
         raise ValueError("Unknown isolation rule")
     graph=Components(range(len(data)))
-    for chrom,start,key in (("rat","start_rat","forward"),("macaque","start_macaque","back")):
+    if len(sides)!=2 or len(set(sides))!=2:
+        raise ValueError("Expected distinct coordinate systems")
+    for chrom,key in zip(sides,("forward","back")):
+        start="start_"+chrom
         parent={}
         last={}
         for i in sorted(range(len(data)),key=lambda i:(data[i][chrom],data[i][start],i)):
@@ -38,12 +41,12 @@ def connect(data,rule):
     return [graph.find(i) for i in range(len(data))]
 
 
-def summary(data):
+def summary(data,sides=("rat","macaque")):
     result=[]
     if not data:
         raise ValueError("No compatible intervals")
     for rule in ("interval","parent","joint"):
-        labels=connect(data,rule)
+        labels=connect(data,rule,sides)
         sizes=Counter(labels)
         result.append(dict(rule=rule,pairs=len(data),reverse=sum(x["reverse"] for x in data),
                            groups=len(sizes),largest=max(sizes.values()),singletons=sum(n==1 for n in sizes.values()),
@@ -54,22 +57,30 @@ def summary(data):
 
 
 def run(sources,out):
+    measure(sources,out,CHAINS,GENES,(AUTOSOMES,AUTOSOMES),("rat","macaque"))
+
+
+def measure(sources,out,chains,annotations,chromosomes,sides):
+    """The two directional inputs follow the order of the species, including their chromosome sets."""
+    if not all(len(k)==2 for k in (chains,annotations,chromosomes,sides)):
+        raise ValueError("Incomplete panel specification")
+    fields=(sides[0],"start_"+sides[0],sides[1],"start_"+sides[1],*FIELDS[4:])
     if out.exists():
         raise FileExistsError(out)
-    for name,digest in CHAINS.items():
+    for name,digest in chains.items():
         check(sources/name,digest)
-    for name,digest in GENES.items():
+    for name,digest in annotations.items():
         check(sources/name,digest,"sha256")
     sizes=({}, {})
-    src,dst=[index(sources/path,sizes[i],sizes[1-i],AUTOSOMES) for i,path in enumerate(CHAINS)]
-    spans=[genes(sources/path,AUTOSOMES) for path in GENES]
+    src,dst=[index(sources/path,sizes[i],sizes[1-i],chromosomes[i]) for i,path in enumerate(chains)]
+    spans=[genes(sources/path,chromosomes[i]) for i,path in enumerate(annotations)]
     counts=Counter()
-    data=[dict(pair=i,**dict(zip(FIELDS,r))) for i,r in enumerate(candidates(src,dst,sizes,spans,counts))]
-    scores=summary(data)
+    data=[dict(pair=i,**dict(zip(fields,r))) for i,r in enumerate(candidates(src,dst,sizes,spans,counts))]
+    scores=summary(data,sides)
     out.mkdir()
     receipt=write(out/"candidates.tsv",data)
     save(out,scores,counts=counts,width=WIDTH,buffer=BUFFER,candidates=receipt,
-         inputs={name:sha(sources/name) for name in (*CHAINS,*GENES)},
+         inputs={name:sha(sources/name) for name in (*chains,*annotations)},
          note="Coordinate upper bounds only. No identities, history screen, assay calls or model evaluation.")
 
 

@@ -873,3 +873,5 @@ After #1668 run `python benchmarks/dna_leakage/brier_components.py PATH_TO_EXTRA
 ### Liver ATAC in cattle and pig (#1671)
 
 See [the cohort audit and metadata reproduction steps](LIVESTOCK.md). Keep related animals together and address the unresolved dates before considering biological measurements.
+
+For #1672 use [the coordinate screen](LIVESTOCK.md#genome-level-capacity-before-tracks) to assess feasibility before any donor selection or label access.
