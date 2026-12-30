@@ -721,3 +721,5 @@ python "$B/intergenic_roles.py" --folder "$W/hf1633" --out "$W/roles1639"
 ```
 
 The allocation table records a candidate role and four zero-based training orders. A value of -1 indicates exclusion. Count contacts between evaluation roles separately from the training exposure being tested.
+
+In the allocation table, chain identifies the original group. Only the order_* fields encode membership and position in a training arm (#1645).

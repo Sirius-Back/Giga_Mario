@@ -28,3 +28,29 @@ class FrozenRoles(unittest.TestCase):
         g={25:{0:(1,1),1:(2,1),2:(3,4),3:(4,4)}}
         c=exposure(chains,g,0,[0,2],{1,2,3})
         self.assertEqual((c["n"],c["paired"],c["chain"],c["hf25"]),(3,1,2,1))
+
+    def test_export_whole_candidate_grid(self):
+        import csv
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        import intergenic_roles as app
+
+        chains={i:i%257 for i in range(2901)}
+        groups={i:(i,i) for i in chains}
+        with tempfile.TemporaryDirectory() as d:
+            out=Path(d)/"audit"
+            with patch.object(app,"load_tables",return_value=(chains,{(500,25):groups,(500,60):groups})), \
+                    patch.object(app,"save") as emit:
+                app.run(None,out)
+            with (out/"allocation.tsv").open() as f:
+                rows=list(csv.DictReader(f,delimiter="\t"))
+            self.assertEqual(len(rows),5802)
+            self.assertEqual(len(emit.call_args.args[1]),16)
+            for x in rows:
+                self.assertEqual(int(x["chain"]),chains[int(x["pair"])])
+                if x["role"]!="pool":
+                    self.assertEqual(x["order_chain"],"-1")
+            for arm in app.ARMS:
+                values=[int(r["order_"+arm]) for r in rows if r["source"]=="human"]
+                self.assertEqual(sorted(x for x in values if x>=0),list(range(550)))

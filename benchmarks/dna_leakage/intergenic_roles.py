@@ -80,7 +80,7 @@ def run(folder,out):
         ids={a:{i:j for j,i in enumerate(t)} for a,t in fits.items()}
         for i in sorted(chains):
             entries.append(dict(source=sp,pair=i,chain=chains[i],role=roles[i],
-                                **{a:ids[a].get(i,-1) for a in ARMS}))
+                                **{"order_"+a:ids[a].get(i,-1) for a in ARMS}))
         for arm,train in fits.items():
             for role in ("val","test"):
                 q={i for i in roles if roles[i]==role}

@@ -305,3 +305,5 @@ For the fixed-query control (#1640), retain the preflight and reject changed ord
 For #1643, merge native group IDs in one namespace across both assemblies. Count aligned pairs once. Keep the 65 reserve groups outside the graph. Use the exact attainable smaller side and report the assumption that no visible pairs are removed.
 
 For #1639 keep the liver reserve sealed. Read benchmarks/dna_leakage/INTERGENIC_PROTOCOL.md. Report failures of role capacity, control isolation and power before inspecting any assay responses. Do not search salts or select on missed alignments. Keep training access to ordinary queries separate from forbidden links among controls.
+
+For #1645 exercise the full intergenic allocation export. Keep the chain ID distinct from order_chain and verify ordered positions independently for both transfer directions.
