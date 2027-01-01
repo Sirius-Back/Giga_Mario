@@ -433,3 +433,5 @@ For #1719 use the same 1,999 component draws as #1709 across all ten training re
 For #1720 lock the 44 allocations to #1640. Fit only draws 1 through 10, never refit the reference. Reuse the frozen pretrained PH weights and the first two readout starts of #1712 with batch order 15520. Report source-selected, common, 19 and 20 separately for each tissue. Check learning against internal nulls and match source skill without consulting ZSV. These are repeated training samples on historical groups.
 
 For #1721 verify both RNA and ATAC links to the same liver specimen using the assay-specific ENA identifiers. Keep negative intervals and the reported dates unchanged. Chronology conflicts preclude age-matched confirmation until independently resolved. No assay values enter this check.
+
+For #1722 use identical ordered query groups and 5,000 paired draws per role across all frozen PH training resamples. Recompute the mean-prediction constant inside each bootstrap draw. Check the original point estimates for both stops and both filters. These post hoc intervals condition on the trained fits and do not adjust for the grid search.
