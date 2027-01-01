@@ -465,3 +465,5 @@ For #1731 run checks/check_windows.py --server with assertions enabled in the ru
 For #1736 compare the independent parent receipt against the ledger digest, summary digest, number of blocks, parents and inconsistent parents. Count all window widths in the receipt. Before stratifying, check whether parents in the middle identity band are already represented in the upper band.
 
 For #1739 apply the reserve and role fractions to the full group inventory only. Bound the number of lower-identity parents in a role by the smaller of the role size and the total lower-identity count. Do not equate the latter with groups affected by a splitter.
+
+For #1738 keep the dog and cat intergenic panel closed. The 112 final groups leave 89 visible and nine each for calibration and stopping. Do not spend resources on a historical map for this failed comparison. Reassess coverage separately for a different cohort. Recount group membership on the server before quoting the result.
