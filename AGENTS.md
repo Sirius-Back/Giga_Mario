@@ -467,3 +467,5 @@ For #1736 compare the independent parent receipt against the ledger digest, summ
 For #1739 apply the reserve and role fractions to the full group inventory only. Bound the number of lower-identity parents in a role by the smaller of the role size and the total lower-identity count. Do not equate the latter with groups affected by a splitter.
 
 For #1738 keep the dog and cat intergenic panel closed. The 112 final groups leave 89 visible and nine each for calibration and stopping. Do not spend resources on a historical map for this failed comparison. Reassess coverage separately for a different cohort. Recount group membership on the server before quoting the result.
+
+For #1740 use the frozen release 113 dog, cat and pig protein tables. Keep the sheep assembly mismatch out. Join all relations among the twelve species before excluding previous components. Match high-confidence one-to-one gene pairs by both protein identifiers and homology ID in both directions. Report historical genes missing from the graph. The count outside the eight panels is provisional. No assay, promoter or pretraining clearance follows from a protein graph.
