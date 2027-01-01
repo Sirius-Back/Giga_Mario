@@ -463,3 +463,5 @@ For #1730 independently decompress the complete PAF with checks/recount_reverse.
 For #1731 run checks/check_windows.py --server with assertions enabled in the run directory before exporting counts. Compare both position ledgers with their digests and reproduce every cell. Report each reverse retention fraction relative to forward-unique windows in that band. The original 300 bp screen retained zero pairs below 70% identity. Do not rank splitters for that stratum or treat a missing alignment as an unrelated negative.
 
 For #1736 compare the independent parent receipt against the ledger digest, summary digest, number of blocks, parents and inconsistent parents. Count all window widths in the receipt. Before stratifying, check whether parents in the middle identity band are already represented in the upper band.
+
+For #1739 apply the reserve and role fractions to the full group inventory only. Bound the number of lower-identity parents in a role by the smaller of the role size and the total lower-identity count. Do not equate the latter with groups affected by a splitter.
