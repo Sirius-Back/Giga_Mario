@@ -443,3 +443,5 @@ For #1724 count the E-MTAB-15542 biological unit by cross-linked individual, pre
 For #1726 use Ensembl Compara 113's archive for the two exact assemblies. Its README identifies the data as release 106 with dog as reference. Verify the archive and each MAF digest. Never count blocks or tiled lengths as independent units. Both reciprocal mapping and full-context exclusion remain open before using labels.
 
 For #1727 separate standalone snATAC from Multiome, spatial and RNA-only studies. Compare declared individual labels across nonhuman liver SDRFs after stripping surrounding whitespace and checking species and sex. Do not infer independence from a label mismatch. Use study-level counts only for human samples. Group shared animals across assays before any split.
+
+For #1728 keep both Ensembl 113 top-level genomes intact, including non-autosomal contigs. Check published checksum receipts, SHA256, sequence lengths, annotation accessions, every feature bound and every MAF axis before reverse mapping. Any mismatch requires investigation before selecting windows.
