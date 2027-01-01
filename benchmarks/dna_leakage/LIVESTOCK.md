@@ -49,3 +49,9 @@ The [methods and data statement](https://doi.org/10.3390/biom14040427) connect s
 | I3 | [DRX786368](https://www.ebi.ac.uk/ena/browser/view/DRX786368) | CRX915610 | SAMD01740200 | SAMC3300522 | Tn10 |
 
 The publication describes Tn5 across all six libraries. Five LIBRARY_CONSTRUCTION_PROTOCOL fields disagree with this account. Preserve both records, avoid interpreting the number sequence as confirmed experimental batches and exclude this series from the independent adult donor comparison. No assay values were needed for this decision.
+
+## Cross-assay date check in PRJEB14330
+
+For both cattle liver specimens the reported RNA library preparation precedes specimen collection by 220 days. The two RNA experiments [ERX1534654](https://www.ebi.ac.uk/ena/browser/api/xml/ERX1534654) and [ERX1534655](https://www.ebi.ac.uk/ena/browser/api/xml/ERX1534655) use ERS1460829 and ERS1460830. These records link to the same BioSamples as ATAC experiments [ERX3937059](https://www.ebi.ac.uk/ena/browser/api/xml/ERX3937059) and [ERX3937067](https://www.ebi.ac.uk/ena/browser/api/xml/ERX3937067) through SRS3906986 and SRS3906987. The ATAC libraries were prepared 466 days after the stated collection. This conflict prevents using the collection field to establish the age at sampling. Neither assay establishes a replacement date.
+
+Save the ENA XML for the two cattle liver specimens and parents above, the two ERS records, the four experiments and runs ERR1464177, ERR1464178 and ERR3929459 through ERR3929462 as ACCESSION.xml in one directory. Run `python benchmarks/dna_leakage/livestock_chronology.py INPUT_DIR DATES.tsv`. The two ERS records supply the collection date, while the BioSamples supply age and units. The six runs give four experiments on two animals in one paternal family.
