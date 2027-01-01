@@ -439,3 +439,5 @@ For #1722 use identical ordered query groups and 5,000 paired draws per role acr
 For #1723 allow integer-valued float strings for PH training counts and reject fractional, missing, nonfinite or out-of-range values before normalizing by 550. Validate against the stored null on each role.
 
 For #1724 count the E-MTAB-15542 biological unit by cross-linked individual, preserving all technical groups. Keep all libraries and runs from one donor together. The snATAC study is a separate candidate, with no confirmed transfer or relationship to bulk cohorts. Require exact assembly and historical-overlap checks before any use of measurements.
+
+For #1726 use Ensembl Compara 113's archive for the two exact assemblies. Its README identifies the data as release 106 with dog as reference. Verify the archive and each MAF digest. Never count blocks or tiled lengths as independent units. Both reciprocal mapping and full-context exclusion remain open before using labels.
