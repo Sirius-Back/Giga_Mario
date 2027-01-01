@@ -461,3 +461,5 @@ For #1738 use every reciprocal 300 bp pair, keep unresolved parents in the graph
 For #1730 independently decompress the complete PAF with checks/recount_reverse.sh before joining the windows. Compare the compressed SHA-256 with the manifest and verify the full type-by-strand table including zero cells. Do not equate opposite orientation with an inversion tag. Count alignments separately from windows and families.
 
 For #1731 run checks/check_windows.py --server with assertions enabled in the run directory before exporting counts. Compare both position ledgers with their digests and reproduce every cell. Report each reverse retention fraction relative to forward-unique windows in that band. The original 300 bp screen retained zero pairs below 70% identity. Do not rank splitters for that stratum or treat a missing alignment as an unrelated negative.
+
+For #1736 compare the independent parent receipt against the ledger digest, summary digest, number of blocks, parents and inconsistent parents. Count all window widths in the receipt. Before stratifying, check whether parents in the middle identity band are already represented in the upper band.
