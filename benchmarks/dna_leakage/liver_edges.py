@@ -104,7 +104,7 @@ def edges(files):
                     yield (sp, r[0]), (r[7], r[5]), r[4], r[13], r[14], r[1], r[6]
 
 
-def summarize(stream, prior):
+def summarize(stream, prior, member_keys=None):
     graph = Components([])
     observations = defaultdict(set)
     for a, b, kind, high, hid, pa, pb in stream:
@@ -119,7 +119,12 @@ def summarize(stream, prior):
             if not hid.isdigit() or pa in ("", "NULL") or pb in ("", "NULL"):
                 raise ValueError("Missing orthology identifier")
             key = ((a, pa), (b, pb)) if a < b else ((b, pb), (a, pa))
-            observations[key + (hid,)].add(a[0])
+            dirs = observations[key + (hid,)]
+            if a[0] in dirs:
+                raise ValueError("Duplicate directed record")
+            dirs.add(a[0])
+    if member_keys is not None and observations.keys() != member_keys.keys():
+        raise ValueError("SQL and TSV protein orthologues disagree")
     old = {graph.find(a) for a in graph.parent if a[0] in OLD}
     seen = {graph.find(a) for a in prior if a in graph.parent}
     counts = []
@@ -129,25 +134,41 @@ def summarize(stream, prior):
         for ((a, _), (b, _), _), dirs in observations.items():
             if (a[0], b[0]) == pair:
                 candidates[a, b].append(dirs)
-        both = [(a, b) for (a, b), dirs in candidates.items() if dirs == [set(pair)]]
+        if member_keys is None:
+            both = [(a, b) for (a, b), dirs in candidates.items() if dirs == [set(pair)]]
+        else:
+            if any(len(dirs) != 1 for dirs in candidates.values()):
+                raise ValueError("Conflicting evidence for the same gene pair")
+            both = list(candidates)
         for j in (0, 1):
             if len({p[j] for p in both}) != len(both):
                 raise ValueError("Conflicting one-to-one assignments")
         ids = [graph.find(a) for a, b in both]
-        counts.append(dict(left=left, right=right, reported=len(candidates), reciprocal=len(ids),
+        status = "reciprocal" if member_keys is None else "sql_verified"
+        counts.append(dict(left=left, right=right, reported=len(candidates), **{status: len(ids)},
                            components=len(set(ids)), retained_pairs=sum(k not in seen for k in ids),
                            outside_panels=len(set(ids)-seen), outside_nine_species=len(set(ids)-old)))
     return counts, len(prior - graph.parent.keys())
 
 
-def run(base, root, out):
+def run(base, root, out, *, members=None, catalog=None):
     files, hashes = sources(base, root)
     prior = history(base)
-    rows, unresolved = summarize(edges(files), prior)
+    sql, receipts = None, {}
+    if (members is None) != (catalog is None):
+        raise ValueError("Specify both SQL and catalog directories")
+    if members is not None:
+        from liver_members import load
+        sql, receipts = load(members, root, catalog)
+    rows, unresolved = summarize(edges(files), prior, sql)
+    if sql is None and any(not r["reciprocal"] and r["reported"] for r in rows):
+        raise ValueError("No matching reverse rows. Verify SQL members before counting families.")
+    if unresolved:
+        raise ValueError("Unresolved historical IDs")
     if any(not r["reported"] for r in rows):
         raise ValueError("Missing species pair")
     out.mkdir()
-    save(out, rows, prior_genes=len(prior), unresolved=unresolved, inputs=hashes, old=OLD, panels=PANELS,
+    save(out, rows, prior_genes=len(prior), unresolved=unresolved, inputs=hashes, old=OLD, panels=PANELS, sql=receipts,
          note="Protein graph screen only. No promoters, donor, sequence, or pretraining clearance.")
 
 
@@ -155,4 +176,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("base", "root", "out"):
         p.add_argument(name, type=Path)
+    p.add_argument("--members", type=Path)
+    p.add_argument("--catalog", type=Path)
     run(**vars(p.parse_args()))
