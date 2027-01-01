@@ -445,3 +445,5 @@ For #1726 use Ensembl Compara 113's archive for the two exact assemblies. Its RE
 For #1727 separate standalone snATAC from Multiome, spatial and RNA-only studies. Compare declared individual labels across nonhuman liver SDRFs after stripping surrounding whitespace and checking species and sex. Do not infer independence from a label mismatch. Use study-level counts only for human samples. Group shared animals across assays before any split.
 
 For #1728 keep both Ensembl 113 top-level genomes intact, including non-autosomal contigs. Check published checksum receipts, SHA256, sequence lengths, annotation accessions, every feature bound and every MAF axis before reverse mapping. Any mismatch requires investigation before selecting windows.
+
+For #1730 use an independent cat-query placement against the full dog genome with minimap2 2.31, asm20 and one reference index. Retain secondary and inverted records. Validate every PAF interval and CIGAR against #1728 before joining to the dog-reference net. Missing or ambiguous alignments do not establish absence of homology. Keep measurements sealed.
