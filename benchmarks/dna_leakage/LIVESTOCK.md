@@ -101,3 +101,9 @@ Run `canine_groups.py AXES REFS BACK PAIRED PARENTS RECOUNT OUT`. BACK contains 
 Use 239 groups as the necessary design floor before reserve allocation under the earlier fractions. Report 34 low-identity groups as a separate planning diagnostic. This does not count affected groups or establish power. Historical contacts, related donors and pretraining remain separate checks.
 
 To generate RECOUNT from a run directory containing chain1736/blocks.tsv, geometry1726/ with the Compara archive, paired1731 and parents1736, copy the files from `checks/chain1736/` into the run's chain1736 directory. The cluster job uses SLURM_SUBMIT_DIR as the run directory and Python from the local Miniconda installation. Submit `sbatch --cpus-per-task=3 --mem=4G chain1736/recount.sh` from the run directory after the parent join. The verifier parses the original MAF column by column, recovers centers in forward coordinates on both axes, checks the order and strand of every parent, and checks all counts against both ledgers. The resulting receipt is chain1736/recount.json.
+
+## Recounting the positional screen
+
+Use Python 3.11 or newer with assertions enabled. From the directory containing axes1728, scan1726, reverse1730, direct1731 and paired1731, run `python /path/to/checks/check_windows.py --server`. This reads both position ledgers, reconstructs the ordered filters and checks all stratified counts. To check a copy of the summaries alone, place the script beside the five directories and omit `--server`. The summary check cannot verify individual positions.
+
+For the initial 300 bp screen the reverse step retained 0/43, 356/3,364 and 50,058/81,009 forward-unique pairs in ascending identity bands. Only one 2,048 bp pair and no 8,192 bp pairs survived. Keep the 300 bp screen separate from any future alternative mapping design. It cannot evaluate recovery of relatives below 70% identity.
