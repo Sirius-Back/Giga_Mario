@@ -127,7 +127,8 @@ def evaluate(bank,archs):
         if joint is not None:
             for j,(mode,arm) in enumerate(order):
                 x,y=[series[a][j][joint] for a in archs]
-                yield dict(tag,arch="gc_minus_bpnet",stage="across",epochs=str(joint),
+                require(x["epoch"] == y["epoch"] == joint + 1, "Mismatched architecture epoch")
+                yield dict(tag,arch="gc_minus_bpnet",stage="across",epochs=str(x["epoch"]),
                            axis="architecture",condition=mode+"_"+arm,filters="",modes="",
                            **pair(x,y),**{"reduction_"+k:"" for k in OUTCOMES})
 
