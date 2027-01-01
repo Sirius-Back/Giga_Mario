@@ -24,3 +24,11 @@ def test_gap_magnitude_before_contrast():
     assert r["family_test_constant"]==pytest.approx(.15)
     with pytest.raises(ValueError):
         ranges(np.zeros(REPEATS))
+
+
+def test_training_frequency_checks_integer_counts_before_conversion():
+    from ph_draw_intervals import training_frequency
+    assert training_frequency("336.0")==training_frequency("336")==336/550
+    for value in ("3.5","nan","-1","551","inf"):
+        with pytest.raises(ValueError):
+            training_frequency(value)

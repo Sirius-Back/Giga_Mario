@@ -435,3 +435,5 @@ For #1720 lock the 44 allocations to #1640. Fit only draws 1 through 10, never r
 For #1721 verify both RNA and ATAC links to the same liver specimen using the assay-specific ENA identifiers. Keep negative intervals and the reported dates unchanged. Chronology conflicts preclude age-matched confirmation until independently resolved. No assay values enter this check.
 
 For #1722 use identical ordered query groups and 5,000 paired draws per role across all frozen PH training resamples. Recompute the mean-prediction constant inside each bootstrap draw. Check the original point estimates for both stops and both filters. These post hoc intervals condition on the trained fits and do not adjust for the grid search.
+
+For #1723 allow integer-valued float strings for PH training counts and reject fractional, missing, nonfinite or out-of-range values before normalizing by 550. Validate against the stored null on each role.

@@ -19,6 +19,12 @@ STAGES = ("selected","last")
 METRICS = ("zsv","gap","test_gap","absolute_gap","absolute_test_gap")
 
 
+def training_frequency(value):
+    count = float(value)
+    require(count.is_integer() and 0 <= count <= 550, "Invalid training count")
+    return count/550
+
+
 def constant_loss(y_mean, p_mean):
     """Mean squared error of a constant prediction on binary labels."""
     return y_mean*(1-y_mean)+(y_mean-p_mean)**2
@@ -57,7 +63,7 @@ def fetch(folder, source, labels):
                     require(len(ids)==len(labels[role]) and set(ids)==labels[role].keys(), "Roster mismatch")
                     y = np.array([[int(labels[role][i][assay+"_"+t]) for t in TISSUES] for i in ids])
                     p = pack[assay+"_"+stage][ix]
-                    freq = np.array([int(records[t]["train_positives"])/550 for t in TISSUES])
+                    freq = np.array([training_frequency(records[t]["train_positives"]) for t in TISSUES])
                     loss = (p-y)**2
                     null = (freq-y)**2
                     for k,values in ((role,loss),(role+"_null",null)):
