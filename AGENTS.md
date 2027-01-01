@@ -453,3 +453,5 @@ For #1731 use one centered 300 bp window per canonical span. Treat 2,048 and 8,1
 For #1733 localize every NCBI FCS report interval using its exact GenBank sequence accession and length. Keep unlocalized scaffolds distinct from their associated chromosomes. Do not select any flagged axis as a model input. Keep all contigs as competitors when checking alignment ambiguity. A report without rows gives no guarantee of purity.
 
 For #1736 use genomic_align_block.group_id from Ensembl Compara 113 MLSS 1985. Join every block by the MAF header ID and verify both aligned lengths. Reject missing or duplicated records. Mark entire groups with inconsistent axes, orientation, overlap or order unresolved. Keep the parent ledger on CTLab. A count of chains is an upper bound on groups remaining after merging contacts.
+
+For #1737 match the four GenBank assemblies to their versioned RefSeq counterparts in the reports. Join mammal names by accession before reading positions in each public NT list. Distinguish missing accessions, listed relatives, public validation and the unknown training history of the checkpoint. Do not infer independence from a missing accession.
