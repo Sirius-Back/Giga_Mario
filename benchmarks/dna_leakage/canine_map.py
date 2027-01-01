@@ -17,19 +17,24 @@ GAPS = re.compile(b"-+")
 NONBASE = re.compile(b"[^ACGTacgt]+")
 
 
-def spans(x,y,pattern):
-    """Report contiguous lengths on the alignment axis, breaking on either row."""
+def intervals(x,y,pattern):
+    """Report half-open ranges on the alignment axis, breaking on either row."""
     require(len(x)==len(y), "Different alignment lengths")
     pos=0
     for start,end in sorted(m.span() for seq in (x,y) for m in pattern.finditer(seq)):
         if start>pos:
-            yield start-pos
+            yield pos,start
         pos=max(pos,end)
     if pos<len(x):
-        yield len(x)-pos
+        yield pos,len(x)
 
 
-def parse(data,sizes):
+def spans(x,y,pattern):
+    for start,end in intervals(x,y,pattern):
+        yield end-start
+
+
+def parse(data,sizes,*,coordinates=False):
     pair={}
     for line in data.splitlines():
         if line.startswith(b"a#"):
@@ -45,7 +50,7 @@ def parse(data,sizes):
             require(0<=start and n>0 and start+n<=total and strand in (b"+",b"-")
                     and len(seq)-seq.count(b"-")==n and sizes.setdefault((sp,chrom),total)==total,
                     "Invalid chromosome coordinates or ungapped size")
-            pair[sp]=(chrom,seq)
+            pair[sp]=(chrom,seq,start,n,strand==b"-",total) if coordinates else (chrom,seq)
         else:
             require(not line.strip() or line.startswith((b"#",b" score=")), "Unexpected MAF format")
     if pair:
