@@ -441,3 +441,5 @@ For #1723 allow integer-valued float strings for PH training counts and reject f
 For #1724 count the E-MTAB-15542 biological unit by cross-linked individual, preserving all technical groups. Keep all libraries and runs from one donor together. The snATAC study is a separate candidate, with no confirmed transfer or relationship to bulk cohorts. Require exact assembly and historical-overlap checks before any use of measurements.
 
 For #1726 use Ensembl Compara 113's archive for the two exact assemblies. Its README identifies the data as release 106 with dog as reference. Verify the archive and each MAF digest. Never count blocks or tiled lengths as independent units. Both reciprocal mapping and full-context exclusion remain open before using labels.
+
+For #1727 separate standalone snATAC from Multiome, spatial and RNA-only studies. Compare declared individual labels across nonhuman liver SDRFs after stripping surrounding whitespace and checking species and sex. Do not infer independence from a label mismatch. Use study-level counts only for human samples. Group shared animals across assays before any split.
