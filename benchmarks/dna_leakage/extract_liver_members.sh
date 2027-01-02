@@ -4,13 +4,18 @@ set -euo pipefail
 export LC_ALL=C
 test ! -e selected.sha256
 test "$(wc -l < verified.sha256)" = 5
+if command -v pigz >/dev/null 2>&1; then
+    decompress=(pigz -dc -p 2)
+else
+    decompress=(gzip -dc)
+fi
 sha256sum -c verified.sha256
 extract() {
     local table="$1" program="$2"
     local target="$table.selected.tsv"
     test ! -e "$target"
     date -Is
-    pigz -dc -p 2 "$table.txt.gz" | awk -F '\t' -v OFS='\t' "$program" > "$target.part"
+    "${decompress[@]}" "$table.txt.gz" | awk -F '\t' -v OFS='\t' "$program" > "$target.part"
     test -s "$target.part"
     mv -T "$target.part" "$target"
     wc -l "$target"
