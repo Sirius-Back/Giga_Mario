@@ -1,0 +1,17 @@
+experiment	file	tissue	species	assay	md5	qc
+ENCSR337UIU	ENCFF244DRQ	stomach	human	atac	2645b576fccaaba0c99e683437142735	none
+ENCSR185CCV	ENCFF900APQ	stomach	human	ctcf	6e6a2aa605bbe654e18d81a5e22925ce	none
+ENCSR597BGP	ENCFF324JWA	stomach	mouse	atac	06331e515f9a0b25fc3665d75ba301d8	low FRiP score|low TSS enrichment
+ENCSR104QEN	ENCFF907XEG	stomach	mouse	ctcf	cd4e3e2745ff4ef7d867567cd1fe3425	none
+ENCSR647AOY	ENCFF068ZZZ	lung	human	atac	6587e331b5212ec13c0bda4781b7a45b	insufficient read depth|low FRiP score
+ENCSR000DMH	ENCFF263REK	lung	human	ctcf	a6544658b69d1253f8714a8b34d67fba	none
+ENCSR102NGD	ENCFF793OOO	lung	mouse	atac	7bb81a207f9477cd65bb3e944551f8a4	none
+ENCSR418SBY	ENCFF198SSR	lung	mouse	ctcf	82d3f0d7afcf169d751435e3ae31691e	none
+ENCSR297VGU	ENCFF886PWO	kidney	human	atac	90b6f6bb68e128f6d3844c8e0f21ae2c	low FRiP score
+ENCSR000DMC	ENCFF498EED	kidney	human	ctcf	4cbef9718675a366b81af479e69f250a	insufficient read depth
+ENCSR389CLN	ENCFF055HYI	kidney	mouse	atac	61726885607f32cfa8f89faff483c9f6	low FRiP score
+ENCSR143WOK	ENCFF024JOZ	kidney	mouse	ctcf	bd6d63099c10f0d7faee788b4aaa3f48	none
+ENCSR124NNL	ENCFF654SUU	liver	human	atac	b3efc79092b2d7d9228422a2915c411c	low FRiP score
+ENCSR254YRM	ENCFF095QMD	liver	human	ctcf	19740f6a5ae94c4d4d315c448085b0da	missing input control
+ENCSR609OHJ	ENCFF168WUC	liver	mouse	atac	8adec9acf6d0a6c0c0317a92bfd56800	none
+ENCSR041SMK	ENCFF589ZBJ	liver	mouse	ctcf	8a3c88a8289d89a30314fed3743dde5c	none

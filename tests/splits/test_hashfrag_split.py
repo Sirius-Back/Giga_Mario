@@ -193,3 +193,41 @@ def test_split_predict_type_hashfrag(tmp_path: Path) -> None:
     rows = read_csv(out)
     assert rows[0].keys() >= {"ID", "train_test", "fold"}
     assert any(r["train_test"] == "zsv" for r in rows)
+
+
+def test_group_validation_contract():
+    from src.splits.hashfrag import carve_group_validation
+
+    pool = [str(i) for i in range(20)]
+    groups = {i: str(int(i)//2) for i in pool} | {"t": "test"}
+    result = carve_group_validation(pool, ["t"], groups, 42)
+    assert result == carve_group_validation(pool[::-1], ["t"], groups, 42)
+    assert list(result.values()).count("val") == 2
+    assert len({(groups[i], r) for i, r in result.items()}) == 10
+    for bad in [groups | {"t": "1"}, groups | {"0": ""},
+                {i: g for i, g in groups.items() if i != "1"},
+                dict.fromkeys(pool, "one") | {"t": "test"}]:
+        with pytest.raises(ValueError):
+            carve_group_validation(pool, ["t"], bad, 42)
+
+
+@pytest.mark.skipif(not _hashfrag_available(), reason="hashFrag/BLAST+ not on PATH")
+def test_hashfrag_group_validation(tmp_path):
+    marked, ids, folds = _mock_panel(tmp_path, n=20)
+    # The historical fixture has just two groups and cannot yield three intact roles.
+    with pytest.raises(ValueError, match="quota"):
+        run_split_predict(outdir=tmp_path/"impossible", type="hashfrag", id_csv=ids,
+                          fold_csv=folds, marked_fasta=marked, threshold=40,
+                          seed=42, threads=2, force=True, hashfrag_validation="group")
+    import random
+    rng = random.Random(4901)
+    for path in sorted(marked.glob("*.fa")):
+        header = path.read_text().splitlines()[0]
+        seq = "".join(rng.choices("ACGT", k=80))
+        path.write_text(f"{header}\n{seq}\n")
+    out = run_split_predict(outdir=tmp_path/"group", type="hashfrag", id_csv=ids,
+                            fold_csv=folds, marked_fasta=marked, threshold=40,
+                            seed=42, threads=2, force=True, hashfrag_validation="group")
+    rows = read_csv(out)
+    assert {r["train_test"] for r in rows} == {"train","val","test","zsv"}
+    assert len({(r["fold"],r["train_test"]) for r in rows}) == len({r["fold"] for r in rows})

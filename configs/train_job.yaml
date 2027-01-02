@@ -25,6 +25,7 @@ early_stopping_patience: 10
 min_epochs: 25
 n_devices: 1
 batch_size: 1024
+max_length: 512  # Match configs/pipeline.yaml for Hydra Caduceus jobs.
 num_workers: 8
 smoke: false
 zsv: false

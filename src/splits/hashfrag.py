@@ -132,6 +132,8 @@ def parse_homologous_groups_tsv(path: Path | None) -> dict[str, str]:
             rid = from_fasta_token(parts[0])
             if rid is None:
                 continue
+            if rid in out:
+                raise ValueError(f"Duplicate hashFrag ID {rid}")
             out[rid] = parts[1].strip()
     return out
 
@@ -399,6 +401,29 @@ def _carve_val_from_train(
     return labels
 
 
+def carve_group_validation(
+    pool: list[str], test: list[str], groups: dict[str, str], seed: int,
+) -> dict[str, str]:
+    """Allocate whole groups in the same seeded order as the benchmark replay."""
+    ids = pool + test
+    if len(set(ids)) != len(ids) or set(groups) != set(ids) or not all(groups.values()):
+        raise ValueError("Missing, duplicate or unexpected group assignments")
+    if not test or {groups[i] for i in pool}.intersection(groups[i] for i in test):
+        raise ValueError("Test group missing or shared with the development pool")
+    members: dict[str, list[str]] = defaultdict(list)
+    for i in pool:
+        members[groups[i]].append(i)
+    blocks = sorted(sorted(v) for v in members.values())
+    random.Random(seed).shuffle(blocks)
+    target = max(1, round(len(pool) * VAL_FRACTION_OF_TRAINPOOL))
+    val: set[str] = set()
+    while blocks and len(val) < target:
+        val.update(blocks.pop())
+    if not blocks or len(val) - target > max(1, int(0.01 * len(pool))):
+        raise ValueError("Whole groups cannot meet validation quota in this order")
+    return {i: "val" if i in val else "train" for i in pool}
+
+
 def _load_zsv_ids(fold_csv: Path | None, id_set: set[str]) -> set[str]:
     if fold_csv is None:
         return set()
@@ -430,6 +455,7 @@ def run_hashfrag_split_assign(
     p_test: float | None = None,
     threads: int = 2,
     force: bool = False,
+    hashfrag_validation: str = "legacy",
 ) -> dict[str, Any]:
     """MARKED → hashFrag orthogonal splits → ``outdir/split.csv``.
 
@@ -470,7 +496,11 @@ def run_hashfrag_split_assign(
     if max_ids is not None:
         ids = ids[: int(max_ids)]
 
+    if hashfrag_validation not in ("legacy", "group"):
+        raise ValueError("Expected hashfrag_validation=legacy or group")
     id_set = set(ids)
+    if len(id_set) != len(ids):
+        raise ValueError("Duplicate input IDs")
     zsv_ids = sorted(_load_zsv_ids(fold_csv, id_set))
     zsv_set = set(zsv_ids)
     assignable = [i for i in ids if i not in zsv_set]
@@ -528,9 +558,11 @@ def run_hashfrag_split_assign(
 
     train_pool = sorted(i for i, lab in hf_labels.items() if lab == "train")
     test_ids = sorted(i for i, lab in hf_labels.items() if lab == "test")
-    carved = _carve_val_from_train(train_pool, seed=seed)
-
     groups = parse_homologous_groups_tsv(groups_path)
+    if hashfrag_validation == "group":
+        carved = carve_group_validation(train_pool, test_ids, groups, seed)
+    else:
+        carved = _carve_val_from_train(train_pool, seed=seed)
 
     rows: list[dict[str, str]] = []
     for rid in ids:
@@ -570,6 +602,7 @@ def run_hashfrag_split_assign(
         "n_ids": len(ids),
         "n_assignable": len(assignable),
         "counts": counts,
+        "hashfrag_validation": hashfrag_validation,
         "assigner": "src.splits.hashfrag.assign_orthogonal_from_groups",
         "tools": {
             "hashFrag": _tool_version(hashfrag_bin),

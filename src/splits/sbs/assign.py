@@ -15,7 +15,7 @@ import numpy as np
 
 from src.pipeline.common import write_csv
 from src.pipeline.generate_fold import is_zsv_fold, normalize_fold_label
-from src.splits.common import assign_folds_random, assign_folds_stratified
+from src.splits.common import assign_folds_random
 from src.splits.sbs.features import FeatureTable
 
 ASSIGNMENT_COLUMNS = ["region", "cluster", "train_test", "fold", "additional"]
@@ -868,40 +868,39 @@ def _assign_folds_to_train_test(
             out[fid] = labels[i % 3]
         return out
     rng = random.Random(seed)
-    if fold_strata:
-        strata = [fold_strata[f] for f in fold_ids]
-        labels = assign_folds_stratified(fold_ids, strata, rng, ratios=ratios)
-        return dict(zip(fold_ids, labels))
-    if fold_sizes:
-        # Same contract as assign_folds_random / hydra: ratios are train:test:val.
+    if fold_sizes or fold_strata:
         from src.splits.common import train_test_val_weights
 
-        w = train_test_val_weights(ratios)
-        tw = sum(w.values()) or 1.0
-        target = {k: w[k] / tw for k in w}
-        totals = {"train": 0, "val": 0, "test": 0}
-        out: dict[str, str] = {}
-        order = sorted(fold_ids, key=lambda f: (-int(fold_sizes.get(f, 1)), f))
-        for fid in order:
-            size = int(fold_sizes.get(fid, 1))
-            grand = sum(totals.values()) + size
-            # pick split minimizing max deviation from target fractions after add
-            best = "train"
-            best_score = float("inf")
-            for lab in ("train", "val", "test"):
-                trial = dict(totals)
-                trial[lab] += size
-                g = sum(trial.values()) or 1
-                score = sum(abs(trial[x] / g - target[x]) for x in trial)
-                if score < best_score - 1e-15 or (
-                    abs(score - best_score) <= 1e-15 and lab < best
-                ):
-                    best_score = score
-                    best = lab
-            out[fid] = best
-            totals[best] += size
-        _ = rng  # seed retained for API parity when sizes path used
-        return out
+        sizes = fold_sizes or dict.fromkeys(fold_ids, 1)
+        if any(sizes[f] <= 0 for f in fold_ids):
+            raise ValueError("Fold sizes must be positive")
+        weights = train_test_val_weights(ratios)
+        total = sum(sizes[f] for f in fold_ids)
+        targets = {k: total*w/sum(weights.values()) for k,w in weights.items()}
+        totals = dict.fromkeys(weights, 0)
+        strata = fold_strata or dict.fromkeys(fold_ids, "")
+        by_stratum = defaultdict(lambda: dict.fromkeys(weights, 0))
+        order = sorted(fold_ids)
+        rng.shuffle(order)
+        order.sort(key=lambda f: -sizes[f])
+        result = {}
+        for j, fid in enumerate(order):
+            size = sizes[fid]
+            local = by_stratum[strata[fid]]
+            empty = [k for k in weights if not totals[k]]
+            choices = empty if len(empty)==len(order)-j else list(weights)
+            # Use local proportional deficits to prioritize underrepresented
+            # strata among roles with enough remaining global capacity.
+            feasible = [k for k in choices if totals[k]+size <= targets[k]+1e-9]
+            def priority(k):
+                deficit = (sum(local.values())+size)*targets[k]/total - local[k]
+                return (deficit, targets[k]-totals[k])
+            role = (max(feasible, key=priority) if feasible else
+                    max(choices, key=lambda k: targets[k]-totals[k]))
+            totals[role] += size
+            local[role] += size
+            result[fid] = role
+        return result
     order = list(fold_ids)
     rng.shuffle(order)
     labels = assign_folds_random(len(order), ratios=ratios)

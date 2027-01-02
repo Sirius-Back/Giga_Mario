@@ -1,0 +1,15 @@
+# Optional additions to the existing CPU environment on CTLab-phylo.
+# Installed into an isolated site directory, without changing the base prefix.
+pyfaidx==0.9.5
+absl-py==2.5.1
+grpcio==1.86.1
+huggingface-hub==0.36.2
+lightning-utilities==0.15.3
+Markdown==3.11.5
+regex==2026.12.31
+safetensors==0.8.0
+tensorboard==2.22.0
+tensorboard-data-server==0.7.2
+tokenizers==0.21.4
+torchmetrics==1.9.0
+transformers==4.48.3

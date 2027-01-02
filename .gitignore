@@ -370,3 +370,7 @@ venv/
 # Accidental duplicate filenames from GUI copy
 **/end_emb copy.py
 **/* copy.py
+
+# Public assay manifests required by the DNA leakage benchmark
+!/benchmarks/dna_leakage/tracks.tsv
+!/benchmarks/dna_leakage/profile_inputs.tsv

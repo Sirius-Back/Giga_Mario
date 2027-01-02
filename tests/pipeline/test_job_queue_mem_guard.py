@@ -20,7 +20,12 @@ def test_ram_snapshot_sane() -> None:
     assert snap["mem_total_bytes"] > 0
     assert snap["mem_available_bytes"] > 0
     assert 0.0 <= snap["mem_used_fraction"] <= 1.0
-    assert abs(ram_used_fraction() - snap["mem_used_fraction"]) < 1e-9
+
+
+def test_ram_used_fraction_from_same_snapshot(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("src.pipeline.mem_guard.read_meminfo",
+                        lambda: {"MemTotal": 4096, "MemAvailable": 1024})
+    assert ram_snapshot()["mem_used_fraction"] == ram_used_fraction() == 0.75
 
 
 def test_assert_and_wait_headroom_current() -> None:
